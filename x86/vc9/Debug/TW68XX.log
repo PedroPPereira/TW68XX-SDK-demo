@@ -1,0 +1,457 @@
+﻿  stdafx.cpp
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(178,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(178,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(178,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(179,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(179,12): error C2144: syntax error: 'void' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(179,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(180,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(180,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(180,12): error C2146: syntax error: missing ';' before identifier 'ULONG'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(182,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(182,12): error C2144: syntax error: 'int' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(182,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(183,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(183,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(183,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(184,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(184,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(184,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(185,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(185,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(185,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(186,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(186,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(186,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(188,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(188,12): error C2144: syntax error: 'int' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(188,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(189,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(189,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(189,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(190,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(190,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(190,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(192,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(192,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(192,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(193,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(193,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(193,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(194,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(194,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(194,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(195,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(195,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(195,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(196,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(196,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(196,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(197,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(197,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(197,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(198,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(198,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(198,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(199,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(199,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(199,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(200,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(200,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(200,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(202,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(202,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(202,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(203,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(203,12): error C2144: syntax error: 'void' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(203,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(204,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(204,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(204,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(205,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(205,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(205,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(206,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(206,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(206,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(207,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(207,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(207,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(208,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(208,12): error C2144: syntax error: 'void' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(208,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(209,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(209,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(209,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(210,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(210,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(210,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(211,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(211,12): error C2144: syntax error: 'void' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(211,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(213,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(213,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(213,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(214,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(214,12): error C2144: syntax error: 'void' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(214,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(215,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(215,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(215,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(216,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(216,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(216,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(217,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(217,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(217,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(219,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(219,12): error C2144: syntax error: 'int' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(219,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(220,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(220,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(220,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(221,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(221,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(221,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(222,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(222,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(222,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(223,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(223,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(223,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(225,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(225,12): error C2144: syntax error: 'int' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(225,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(226,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(226,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(226,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(227,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(227,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(227,12): error C2146: syntax error: missing ';' before identifier 'HANDLE'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(228,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(228,12): error C2144: syntax error: 'void' should be preceded by ';'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(228,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(229,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(229,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(229,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(230,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(230,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(230,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(231,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(231,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(231,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(232,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(232,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(232,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(233,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(233,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(233,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(234,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(234,1): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(234,12): error C2146: syntax error: missing ';' before identifier 'BOOL'
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(235,1): error C3690: expected a string literal, but found a user-defined string literal instead
+  (compiling source file 'stdafx.cpp')
+  
+C:\Users\Pedro\Downloads\TW6865_EVBs (2)\SDK\Windows\PCI+DirectDraw\TW68xx SDK v1.2.1.0\TW68xx SDK v1.2.1.0\demo\TWSDK.h(235,1): error C1003: error count exceeds 100; stopping compilation
+  (compiling source file 'stdafx.cpp')
+  

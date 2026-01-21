@@ -1,0 +1,1464 @@
+//Microsoft Developer Studio generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Chinese (P.R.C.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+#ifdef _WIN32
+LANGUAGE LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED
+#pragma code_page(936)
+#endif //_WIN32
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE MOVEABLE PURE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE MOVEABLE PURE 
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE MOVEABLE PURE 
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)\r\n"
+    "LANGUAGE 4, 2\r\n"
+    "#pragma code_page(936)\r\n"
+    "#include ""res\\TW68XX.rc2""  // 非 Microsoft Visual C++ 编辑的资源\r\n"
+    "#include ""l.CHS\\afxres.rc""      // 标准组件\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDR_MAINFRAME           ICON    DISCARDABLE     "res\\TW68XX.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 170, 62
+STYLE DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "关于 TW68XX"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,14,14,20,20
+    LTEXT           "TW68XX SDK Demo application",IDC_STATIC,42,14,114,8,
+                    SS_NOPREFIX
+    LTEXT           "Copyright (C) 2010",IDC_STATIC,42,28,69,8
+    DEFPUSHBUTTON   "确定",IDOK,113,41,50,14,WS_GROUP
+END
+
+IDD_TW68XX_DIALOG DIALOGEX 0, 0, 605, 379
+STYLE WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "TW68XX Application Demo"
+FONT 9, "宋体", 0, 0, 0x1
+BEGIN
+    GROUPBOX        "",IDC_STATIC_VIDEOPARA,1,333,219,46
+    LTEXT           "B",IDC_STATIC_BRIGHT,5,348,8,8
+    CONTROL         "Slider1",IDC_SLIDER_BRIGHT,"msctls_trackbar32",TBS_BOTH | 
+                    TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,14,348,40,
+                    9
+    LTEXT           "S",IDC_STATIC_SATURATION,61,349,8,8
+    CONTROL         "Slider1",IDC_SLIDER_SATURATION,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,
+                    71,349,40,9
+    PUSHBUTTON      "默认",IDC_BTN_DEFAULT,178,347,36,12,BS_FLAT
+    LTEXT           "C",IDC_STATIC_CONTRAST,5,363,8,8
+    CONTROL         "Slider1",IDC_SLIDER_CONTRAST,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,
+                    14,364,40,9
+    LTEXT           "H",IDC_STATIC_HUE,61,363,8,8
+    CONTROL         "Slider1",IDC_SLIDER_HUE,"msctls_trackbar32",TBS_BOTH | 
+                    TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,71,364,40,
+                    9
+    PUSHBUTTON      "所有相同",IDC_BTN_APPLY2ALL,178,361,36,12,BS_FLAT
+    GROUPBOX        "",IDC_STATIC_LAYOUT,224,333,157,46,WS_GROUP
+    CONTROL         "04画面",IDC_RADIO_4VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,236,343,38,14
+    CONTROL         "09画面",IDC_RADIO_9VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,285,343,38,14
+    CONTROL         "16画面",IDC_RADIO_16VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,332,343,38,14
+    CONTROL         "25画面",IDC_RADIO_25VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,236,360,38,14
+    CONTROL         "36画面",IDC_RADIO_36VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_TABSTOP,285,360,38,14
+    CONTROL         "保存到文件",IDC_CHECK_SAVE,"Button",BS_AUTOCHECKBOX | 
+                    BS_PUSHLIKE | WS_TABSTOP,506,337,48,20,WS_EX_STATICEDGE
+    PUSHBUTTON      "Field 2",IDC_BTN_FIELD2,456,359,48,20,BS_FLAT | 
+                    WS_DISABLED
+    CONTROL         "声音",IDC_CHECK_AUDIO,"Button",BS_AUTOCHECKBOX | 
+                    BS_PUSHLIKE | WS_TABSTOP,506,359,48,20,WS_EX_STATICEDGE
+    PUSHBUTTON      "设置",IDC_BTN_OPTION,556,359,48,20,BS_FLAT
+    PUSHBUTTON      "抓图",IDC_BTN_SNAP,555,337,48,19,BS_FLAT
+    LTEXT           "SH",IDC_STATIC_SHARPNESS,118,349,8,8
+    CONTROL         "Slider1",IDC_SLIDER_SHARPNESS,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,
+                    131,349,40,9
+    PUSHBUTTON      "源图像",IDC_BTN_2SRCSIZE,331,360,37,14,WS_DISABLED
+    PUSHBUTTON      "图像位置微调",IDC_BTN_BLACKSTRIPE,456,337,48,20,BS_FLAT
+END
+
+IDD_OPTION_DIALOG DIALOGEX 0, 0, 526, 339
+STYLE WS_POPUP | WS_CAPTION
+CAPTION "设置..."
+FONT 9, "宋体"
+BEGIN
+    DEFPUSHBUTTON   "应用",IDC_BTN_APPLY,144,298,66,24,BS_FLAT
+    PUSHBUTTON      "应用到...",IDC_BTN_APPLY2,230,298,66,24,BS_FLAT
+    PUSHBUTTON      "关闭",IDC_BTN_CLOSE,349,298,66,24,BS_FLAT
+    LTEXT           "保存路径",IDC_STATIC_PATH,188,131,35,11
+    EDITTEXT        IDC_EDIT_SAVEPATH,228,126,181,18,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "浏览",IDC_BTN_BROWSE,420,126,47,18,BS_FLAT
+    CONTROL         "Tree1",IDC_TREE_BOARD,"SysTreeView32",TVS_HASBUTTONS | 
+                    TVS_HASLINES | TVS_LINESATROOT | WS_BORDER | WS_TABSTOP,
+                    7,7,106,269
+    GROUPBOX        "",IDC_STATIC_OPTION,121,3,394,274
+    CONTROL         "帧率显示",IDC_CHECK_SHOWTITLE,"Button",BS_AUTOCHECKBOX | 
+                    WS_TABSTOP,187,90,64,15
+    PUSHBUTTON      "全部启动",IDC_BTN_STARTALL,189,197,48,20
+    PUSHBUTTON      "全部停止",IDC_BTN_STOPALL,248,197,48,20
+    PUSHBUTTON      "PCI优化开",IDC_BTN_OPTIMIZEON,304,197,48,20
+    PUSHBUTTON      "PCI优化关",IDC_BTN_OPTIMIZEOFF,359,197,48,20
+END
+
+IDD_DEVICE_PAGE DIALOGEX 0, 0, 394, 274
+STYLE WS_CHILD
+FONT 9, "宋体", 0, 0, 0x1
+BEGIN
+    GROUPBOX        "I2C测试",IDC_STATIC,0,0,194,182
+    PUSHBUTTON      "写入",IDC_BTN_I2CWRITE,13,14,34,15,BS_FLAT
+    EDITTEXT        IDC_EDIT_I2CWRITE,55,14,128,15,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "读取地址",IDC_STATIC,13,43,33,11
+    EDITTEXT        IDC_EDIT_I2CREAD_ADDR,56,39,128,15,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "读取字节数",IDC_STATIC,13,65,40,12
+    EDITTEXT        IDC_EDIT_I2CREAD_BYTES,56,63,128,15,ES_AUTOHSCROLL | 
+                    ES_NUMBER | NOT WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "读取",IDC_BTN_I2CREAD,13,89,77,15,BS_FLAT
+    PUSHBUTTON      "读取24C02",IDC_BTN_READ24C02,99,89,85,15,BS_FLAT
+    EDITTEXT        IDC_EDIT_I2CREAD_DATA,13,115,171,15,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER,
+                    WS_EX_STATICEDGE
+    LTEXT           "说明:读取地址中包含设备地址,子地址及读取字节数等。写入数据中包含设备地址，子地址以及要写入的数据。数据以16进制输入，字节之间以空格隔开。",
+                    IDC_STATIC,13,136,173,34
+    GROUPBOX        "GPIO测试",IDC_STATIC,0,184,194,89,WS_GROUP
+    LTEXT           "GPIO",IDC_STATIC,13,207,21,12
+    COMBOBOX        IDC_COMBO_GPIO,39,205,57,109,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    CONTROL         "输入",IDC_RADIO_GPIO_INPUT,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,13,230,33,11
+    CONTROL         "输出0",IDC_RADIO_GPIO_OUT0,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,61,230,32,11
+    CONTROL         "输出1",IDC_RADIO_GPIO_OUT1,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,110,229,32,11
+    PUSHBUTTON      "读取",IDC_BTN_GPIO_READ,12,249,35,17,BS_FLAT
+    EDITTEXT        IDC_EDIT_GPIO,57,249,35,17,ES_AUTOHSCROLL | ES_READONLY | 
+                    ES_NUMBER | NOT WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "视频设备寄存器读写测试",IDC_STATIC,200,0,194,136
+    LTEXT           "寄存器地址",IDC_STATIC,225,22,43,9
+    EDITTEXT        IDC_EDIT_VIDEO_REG_ADDR,275,18,80,14,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "寄存器值",IDC_STATIC,225,44,32,13
+    EDITTEXT        IDC_EDIT_VIDEO_REG_VALUE,275,42,80,14,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "音频设备寄存器读写测试",IDC_STATIC,200,138,194,135
+    LTEXT           "寄存器地址",IDC_STATIC,225,162,43,9
+    EDITTEXT        IDC_EDIT_AUDIO_REG_ADDR,275,158,80,14,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "寄存器值",IDC_STATIC,225,184,32,13
+    EDITTEXT        IDC_EDIT_AUDIO_REG_VALUE,275,182,80,14,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "写寄存器",IDC_BTN_VIDEO_REG_WRITE,225,70,56,20,BS_FLAT
+    PUSHBUTTON      "读寄存器",IDC_BTN_VIDEO_REG_READ,300,70,56,20,BS_FLAT
+    PUSHBUTTON      "写寄存器",IDC_BTN_AUDIO_REG_WRITE,226,205,56,20,BS_FLAT
+    PUSHBUTTON      "读寄存器",IDC_BTN_AUDIO_REG_READ,300,205,56,20,BS_FLAT
+    PUSHBUTTON      "写配置空间",IDC_BTN_VIDEO_CFG_WRITE,225,99,56,20,
+                    BS_FLAT
+    PUSHBUTTON      "读配置空间",IDC_BTN_VIDEO_CFG_READ,300,100,56,20,
+                    BS_FLAT
+    PUSHBUTTON      "写配置空间",IDC_BTN_AUDIO_CFG_WRITE,226,236,56,20,
+                    BS_FLAT
+    PUSHBUTTON      "读配置空间",IDC_BTN_AUDIO_CFG_READ,301,237,56,20,
+                    BS_FLAT
+END
+
+IDD_SUBDEVICE_PAGE DIALOG DISCARDABLE  0, 0, 394, 274
+STYLE WS_CHILD
+FONT 9, "宋体"
+BEGIN
+    GROUPBOX        "视频设备",IDC_STATIC,0,0,194,274
+    GROUPBOX        "音频设备",IDC_STATIC,200,0,194,274
+    CONTROL         "复合视频输入1",IDC_CHK_VIDEO_INPUT1,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,109,68,21
+    CONTROL         "复合视频输入2",IDC_CHK_VIDEO_INPUT2,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,140,68,21
+    CONTROL         "复合视频输入3",IDC_CHK_VIDEO_INPUT3,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,173,68,21
+    CONTROL         "复合视频输入4",IDC_CHK_VIDEO_INPUT4,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,204,68,21
+    CONTROL         "两场数据独立采集",IDC_CHECK_FIELD2,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,39,78,18
+    LTEXT           "有音频设备",IDC_STATIC_SUBDEVICE_AUDIO,271,122,42,9,
+                    WS_DISABLED
+END
+
+IDD_CHANNEL_PAGE DIALOGEX 0, 0, 394, 274
+STYLE WS_CHILD
+FONT 9, "宋体"
+BEGIN
+    GROUPBOX        "视频制式",IDC_STATIC,0,0,72,99,WS_GROUP
+    CONTROL         "PAL",IDC_RADIO_PAL,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,13,23,31,19
+    CONTROL         "NTSC",IDC_RADIO_NTSC,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,13,66,35,15
+    GROUPBOX        "分辨率",IDC_STATIC,78,0,116,99,WS_GROUP
+    CONTROL         "QCIF",IDC_RADIO_QCIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,89,12,30,11
+    CONTROL         "QVGA",IDC_RADIO_QVGA,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,140,12,30,11
+    CONTROL         "CIF",IDC_RADIO_CIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,89,28,30,11
+    CONTROL         "2CIF",IDC_RADIO_2CIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,140,28,30,11
+    CONTROL         "VGA",IDC_RADIO_VGA,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,89,43,30,11
+    CONTROL         "4CIF",IDC_RADIO_4CIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,140,43,30,11
+    CONTROL         "Half D1",IDC_RADIO_HALFD1,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,89,58,44,11
+    CONTROL         "D1",IDC_RADIO_D1,"Button",BS_AUTORADIOBUTTON | BS_FLAT,
+                    140,58,28,11
+    EDITTEXT        IDC_EDIT_WIDTH,90,76,35,14,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "X",IDC_STATIC,131,80,8,8
+    EDITTEXT        IDC_EDIT_HEIGHT,141,76,35,14,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "Field 2 帧率",IDC_STATIC,200,0,96,99
+    EDITTEXT        IDC_EDIT_FRAMERATE_2,221,43,42,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "音频参数",IDC_STATIC,302,0,92,99
+    CONTROL         "采集音频",IDC_CHECK_AUDIO,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,324,41,46,15
+    GROUPBOX        "帧率",IDC_STATIC,0,102,72,43
+    EDITTEXT        IDC_EDIT_FRAMERATE,11,119,42,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "场",IDC_STATIC,1,149,71,54,WS_GROUP
+    CONTROL         "偶场",IDC_RADIO_EVEN,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,13,164,36,12
+    CONTROL         "奇场",IDC_RADIO_ODD,"Button",BS_AUTORADIOBUTTON,13,183,
+                    36,12
+    CONTROL         "Deinterlace",IDC_CHECK_DEINTERLACE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,7,211,63,13
+    CONTROL         "Optimize CIF",IDC_CHECK_OPTMIZECIF,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,7,226,63,18
+    GROUPBOX        "像素格式",IDC_STATIC,78,102,116,172,WS_GROUP
+    CONTROL         "YUY2(4:2:2 Packet)",IDC_RADIO_YUY2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_GROUP,90,125,89,14
+    CONTROL         "YV12(4:2:0 Planar)",IDC_RADIO_YV12,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT,90,147,88,14
+    CONTROL         "Y41P(4:1:1 Packet)",IDC_RADIO_Y41P,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT,90,170,88,14
+    CONTROL         "RGB555",IDC_RADIO_RGB555,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,90,195,32,14
+    CONTROL         "RGB565",IDC_RADIO_RGB565,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,90,220,37,13
+    CONTROL         "RGB24",IDC_RADIO_RGB24,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,90,243,36,14
+    GROUPBOX        "Field 2 像素格式",IDC_STATIC,200,102,96,172,WS_GROUP
+    CONTROL         "YUY2(4:2:2 Packet)",IDC_RADIO_YUY2_2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_DISABLED | WS_GROUP,
+                    205,125,87,14
+    CONTROL         "YV12(4:2:0 Planar)",IDC_RADIO_YV12_2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_DISABLED,205,147,85,14
+    CONTROL         "Y41P(4:1:1 Packet)",IDC_RADIO_Y41P_2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_DISABLED,205,170,88,14
+    CONTROL         "RGB555",IDC_RADIO_RGB555_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,205,195,43,14
+    CONTROL         "RGB565",IDC_RADIO_RGB565_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,205,220,44,14
+    CONTROL         "RGB24",IDC_RADIO_RGB24_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,205,243,36,14
+    GROUPBOX        "Field 2 分辨率",IDC_STATIC,302,102,92,172,WS_GROUP
+    CONTROL         "QCIF",IDC_RADIO_QCIF_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,318,125,41,14
+    CONTROL         "QVGA",IDC_RADIO_QVGA_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,318,148,37,14
+    CONTROL         "CIF",IDC_RADIO_CIF_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,318,171,35,14
+    CONTROL         "2CIF",IDC_RADIO_2CIF_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,318,193,34,14
+    CONTROL         "Half D1",IDC_RADIO_HALFD1_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,318,215,55,14
+    EDITTEXT        IDC_EDIT_WIDTH_2,308,244,32,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "X",IDC_STATIC,346,246,8,10
+    EDITTEXT        IDC_EDIT_HEIGHT_2,355,244,32,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "启动",IDC_BTN_STARTCHANNEL,7,250,29,16
+    PUSHBUTTON      "停止",IDC_BTN_STOPCHANNEL,40,250,29,16
+END
+
+IDD_COPYTO_DIALOG DIALOG DISCARDABLE  0, 0, 178, 312
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "应用到..."
+FONT 9, "宋体"
+BEGIN
+    DEFPUSHBUTTON   "确定",IDOK,28,293,50,14,BS_FLAT
+    PUSHBUTTON      "取消",IDCANCEL,101,293,50,14,BS_FLAT
+    CONTROL         "子设备01",IDC_CHK_CHANNEL1,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,7,45,15
+    CONTROL         "子设备02",IDC_CHK_CHANNEL2,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,23,45,15
+    CONTROL         "子设备03",IDC_CHK_CHANNEL3,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,38,45,15
+    CONTROL         "子设备04",IDC_CHK_CHANNEL4,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,53,45,15
+    CONTROL         "子设备05",IDC_CHK_CHANNEL5,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,68,45,15
+    CONTROL         "子设备06",IDC_CHK_CHANNEL6,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,84,45,15
+    CONTROL         "子设备07",IDC_CHK_CHANNEL7,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,99,45,15
+    CONTROL         "子设备08",IDC_CHK_CHANNEL8,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,114,45,15
+    CONTROL         "子设备09",IDC_CHK_CHANNEL9,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,129,45,15
+    CONTROL         "子设备10",IDC_CHK_CHANNEL10,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,146,45,15
+    CONTROL         "子设备11",IDC_CHK_CHANNEL11,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,161,45,15
+    CONTROL         "子设备12",IDC_CHK_CHANNEL12,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,178,45,15
+    CONTROL         "子设备13",IDC_CHK_CHANNEL13,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,193,45,15
+    CONTROL         "子设备14",IDC_CHK_CHANNEL14,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,209,45,15
+    CONTROL         "子设备15",IDC_CHK_CHANNEL15,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,226,45,15
+    CONTROL         "子设备16",IDC_CHK_CHANNEL16,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,30,244,45,15
+    CONTROL         "子设备17",IDC_CHK_CHANNEL17,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,7,45,15
+    CONTROL         "子设备18",IDC_CHK_CHANNEL18,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,23,45,15
+    CONTROL         "子设备19",IDC_CHK_CHANNEL19,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,38,45,15
+    CONTROL         "子设备20",IDC_CHK_CHANNEL20,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,53,45,15
+    CONTROL         "子设备21",IDC_CHK_CHANNEL21,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,68,45,15
+    CONTROL         "子设备22",IDC_CHK_CHANNEL22,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,84,45,15
+    CONTROL         "子设备23",IDC_CHK_CHANNEL23,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,99,45,15
+    CONTROL         "子设备24",IDC_CHK_CHANNEL24,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,114,45,15
+    CONTROL         "子设备25",IDC_CHK_CHANNEL25,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,129,45,15
+    CONTROL         "子设备26",IDC_CHK_CHANNEL26,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,146,45,15
+    CONTROL         "子设备27",IDC_CHK_CHANNEL27,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,161,45,15
+    CONTROL         "子设备28",IDC_CHK_CHANNEL28,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,178,45,15
+    CONTROL         "子设备29",IDC_CHK_CHANNEL29,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,193,45,15
+    CONTROL         "子设备30",IDC_CHK_CHANNEL30,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,209,45,15
+    CONTROL         "子设备31",IDC_CHK_CHANNEL31,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,226,45,15
+    CONTROL         "子设备32",IDC_CHK_CHANNEL32,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,111,244,45,15
+    CONTROL         "全选",IDC_CHK_CHANNEL_ALL,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,68,264,45,16
+    GROUPBOX        "",IDC_STATIC,7,0,164,284
+END
+
+IDD_FIELD2_DIALOG DIALOG DISCARDABLE  0, 0, 605, 379
+STYLE WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU | 
+    WS_THICKFRAME
+CAPTION "Field 2 预览"
+FONT 9, "宋体"
+BEGIN
+    GROUPBOX        "",IDC_STATIC_LAYOUT,1,338,267,38,WS_GROUP
+    CONTROL         "04画面",IDC_RADIO_4VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,9,353,38,14
+    CONTROL         "09画面",IDC_RADIO_9VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,60,353,38,14
+    CONTROL         "16画面",IDC_RADIO_16VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,111,353,38,14
+    CONTROL         "25画面",IDC_RADIO_25VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,160,353,38,14
+    CONTROL         "36画面",IDC_RADIO_36VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,213,353,38,14
+    CONTROL         "开启",IDC_CHECK_STARTFIELD2,"Button",BS_AUTOCHECKBOX | 
+                    BS_PUSHLIKE | WS_TABSTOP,504,340,99,36
+END
+
+IDD_BORDER_DIALOG DIALOG DISCARDABLE  0, 0, 187, 13
+STYLE WS_POPUP | WS_DISABLED
+FONT 9, "MS Shell Dlg"
+BEGIN
+END
+
+IDD_BLACKSTRIPE DIALOG DISCARDABLE  0, 0, 105, 241
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "图像位置微调"
+FONT 9, "宋体"
+BEGIN
+    DEFPUSHBUTTON   "确定",IDOK,20,213,68,18
+    PUSHBUTTON      "左移",IDC_BTN_LEFT,20,29,30,18
+    PUSHBUTTON      "右移",IDC_BTN_RIGHT,58,29,30,18
+    PUSHBUTTON      "默认",IDC_BTN_DELAY_DEFAULT,20,74,68,18
+    LTEXT           "左边截掉",IDC_STATIC,19,114,33,11
+    LTEXT           "右边截掉",IDC_STATIC,19,132,33,12
+    COMBOBOX        IDC_COMBO_VLEFT,53,112,35,54,CBS_DROPDOWNLIST | 
+                    WS_DISABLED | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_VRIGHT,53,130,35,54,CBS_DROPDOWNLIST | 
+                    WS_DISABLED | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_CHANNEL,35,7,53,73,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "应用到所有通道",IDC_BTN_ALL,20,186,68,18
+    LTEXT           "通道:",IDC_STATIC,7,8,22,11
+    PUSHBUTTON      "默认",IDC_BTN_STRIPE_DEFAULT,20,148,68,18,WS_DISABLED
+    PUSHBUTTON      "上移",IDC_BTN_UP,20,52,30,18
+    PUSHBUTTON      "下移",IDC_BTN_DOWN,58,52,30,18
+END
+
+IDD_BOARD_PAGE DIALOGEX 0, 0, 394, 264
+STYLE WS_CHILD
+FONT 9, "宋体", 0, 0, 0x1
+BEGIN
+    LTEXT           "硬件ID",IDC_STATIC,59,42,32,12
+    EDITTEXT        IDC_EDIT_VENDER,95,39,56,18,ES_AUTOHSCROLL | ES_READONLY | 
+                    NOT WS_BORDER,WS_EX_STATICEDGE
+    EDITTEXT        IDC_EDIT_DEVICEID,161,39,56,18,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "配置空间",IDC_STATIC,59,80,36,12
+    EDITTEXT        IDC_EDIT_OFFSET,95,118,56,18,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    EDITTEXT        IDC_EDIT_VALUE,161,118,56,18,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    PUSHBUTTON      "读取",IDC_BTN_READ,95,151,56,16,WS_DISABLED
+    PUSHBUTTON      "写入",IDC_BTN_WRITE,161,151,56,16,WS_DISABLED
+    GROUPBOX        "桥片",IDC_STATIC,31,14,268,174
+    LTEXT           "偏移地址",IDC_STATIC,95,100,55,12
+    LTEXT           "值",IDC_STATIC,162,100,55,13
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,2,0,0
+ PRODUCTVERSION 1,2,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080403a8"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "Techwell\0"
+            VALUE "FileDescription", "TW68XX Application\0"
+            VALUE "FileVersion", "1, 2, 0, 0\0"
+            VALUE "InternalName", "TW68XX.exe\0"
+            VALUE "LegalCopyright", "(C) Techwell，保留所有权利。\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "TW68XX.exe\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "TW68XX Application\0"
+            VALUE "ProductVersion", "1, 2, 0, 0\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 936
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO MOVEABLE PURE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 163
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 55
+    END
+
+    IDD_OPTION_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 519
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 322
+    END
+
+    IDD_COPYTO_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 171
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 307
+    END
+
+    IDD_BLACKSTRIPE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 98
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 234
+    END
+
+    IDD_BOARD_PAGE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 387
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 257
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_DEVICE_PAGE DLGINIT
+BEGIN
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0030, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0031, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0032, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0033, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0034, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0036, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0037, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0038, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0039, 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3131, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3231, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3331, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3431, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3531, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3631, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3731, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3831, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3931, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3032, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3132, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3232, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3332, "\000" 
+    0
+END
+
+IDD_BLACKSTRIPE DLGINIT
+BEGIN
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0030, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0031, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0032, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0033, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0034, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0036, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0037, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0038, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0039, 
+    IDC_COMBO_VLEFT, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0030, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0031, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0032, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0033, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0034, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0036, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0037, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0038, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0039, 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3131, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3231, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3331, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3431, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3531, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3631, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3731, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3831, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3931, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3032, "\000" 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_ABOUTBOX            "关于 TW68XX(&A)..."
+    IDS_ERR_SINGLE_INSTANCE "程序已经在运行！"
+    IDS_ERR_INITSDK         "初始化ＳＤＫ失败，程序将退出！"
+    IDS_ERR_LOADTW68XX      "加载TW68XX.dll文件失败！"
+    IDS_ERR_SDKFILE         "SDK文件错误！"
+    IDS_ERR_NOBOARD         "没有可用的板卡！"
+    IDS_ERR_NODEVICE        "没有可用的设备!"
+    IDS_BOARD_ID            "卡%d(PCI Slot %d)"
+    IDS_DEVICE_ID           "TW%04x(总线%d,设备%d,功能%d)"
+    IDS_SUBDEVICE_ID        "子设备%d"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_CHANNEL_ID          "通道%d"
+    IDS_SUBDEVICE_AUDIO     "有音频设备"
+    IDS_SUBDEVICE_NOAUDIO   "无音频设备"
+    IDS_TITLE               "通道%02d %02d fps"
+    IDS_ERR_OPENFILE        "通道%02d打开文件%s失败！"
+    IDS_ERR_CREATEDEVICE    "创建设备失败！"
+    IDS_ERR_PIXELFORMAT     "暂不支持此视频像素格式！"
+    IDS_ERR_INITLOGO        "初始化Logo失败!"
+END
+
+#endif    // Chinese (P.R.C.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+/////////////////////////////////////////////////////////////////////////////
+// English (U.S.) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+#ifdef _WIN32
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+#pragma code_page(1252)
+#endif //_WIN32
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG DISCARDABLE  0, 0, 170, 62
+STYLE DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About TW68XX"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    ICON            IDR_MAINFRAME,IDC_STATIC,14,14,20,20
+    LTEXT           "TW68XX SDK Demo application",IDC_STATIC,42,14,114,8,
+                    SS_NOPREFIX
+    LTEXT           "Copyright (C) 2010",IDC_STATIC,42,28,69,8
+    DEFPUSHBUTTON   "OK",IDOK,113,41,50,14,WS_GROUP
+END
+
+IDD_CHANNEL_PAGE DIALOGEX 0, 0, 394, 274
+STYLE WS_CHILD
+FONT 9, "MS Shell Dlg"
+BEGIN
+    GROUPBOX        "Video standard",IDC_STATIC,0,0,72,99,WS_GROUP
+    CONTROL         "PAL",IDC_RADIO_PAL,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,13,23,31,19
+    CONTROL         "NTSC",IDC_RADIO_NTSC,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,13,66,35,15
+    GROUPBOX        "Video size",IDC_STATIC,78,0,116,99,WS_GROUP
+    CONTROL         "QCIF",IDC_RADIO_QCIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,89,13,35,11
+    CONTROL         "QVGA",IDC_RADIO_QVGA,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,140,13,41,11
+    CONTROL         "CIF",IDC_RADIO_CIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,89,28,30,11
+    CONTROL         "2CIF",IDC_RADIO_2CIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,140,28,30,11
+    CONTROL         "VGA",IDC_RADIO_VGA,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,89,43,30,11
+    CONTROL         "4CIF",IDC_RADIO_4CIF,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,140,43,30,11
+    CONTROL         "Half D1",IDC_RADIO_HALFD1,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,89,60,38,9
+    CONTROL         "D1",IDC_RADIO_D1,"Button",BS_AUTORADIOBUTTON | BS_FLAT,
+                    140,60,24,9
+    EDITTEXT        IDC_EDIT_WIDTH,90,76,35,14,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "X",IDC_STATIC,131,80,8,8
+    EDITTEXT        IDC_EDIT_HEIGHT,141,76,35,14,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "Field 2 frame rate",IDC_STATIC,200,0,96,99
+    EDITTEXT        IDC_EDIT_FRAMERATE_2,221,43,42,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "Audio",IDC_STATIC,302,0,92,99
+    CONTROL         "Capture audio",IDC_CHECK_AUDIO,"Button",BS_AUTOCHECKBOX | 
+                    BS_FLAT | WS_TABSTOP,317,41,68,15
+    GROUPBOX        "Frame rate",IDC_STATIC,0,102,72,51
+    EDITTEXT        IDC_EDIT_FRAMERATE,11,124,42,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "Field",IDC_STATIC,0,156,72,52,WS_GROUP
+    CONTROL         "Even",IDC_RADIO_EVEN,"Button",BS_AUTORADIOBUTTON | 
+                    WS_GROUP,10,174,31,10
+    CONTROL         "Odd",IDC_RADIO_ODD,"Button",BS_AUTORADIOBUTTON,10,191,
+                    31,10
+    CONTROL         "Deinterlace",IDC_CHECK_DEINTERLACE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,10,217,54,11
+    CONTROL         "Optimize CIF",IDC_CHECK_OPTMIZECIF,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,10,233,54,14
+    GROUPBOX        "Pixel format",IDC_STATIC,78,102,116,172,WS_GROUP
+    CONTROL         "YUY2(4:2:2 Packet)",IDC_RADIO_YUY2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_GROUP,90,125,89,14
+    CONTROL         "YV12(4:2:0 Planar)",IDC_RADIO_YV12,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT,90,148,88,14
+    CONTROL         "Y41P(4:1:1 Packet)",IDC_RADIO_Y41P,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT,90,173,88,14
+    CONTROL         "RGB555",IDC_RADIO_RGB555,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,90,196,45,14
+    CONTROL         "RGB565",IDC_RADIO_RGB565,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,90,220,45,13
+    CONTROL         "RGB24",IDC_RADIO_RGB24,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,90,243,54,14
+    GROUPBOX        "Field 2 pixel format",IDC_STATIC,200,102,96,172,
+                    WS_GROUP
+    CONTROL         "YUY2(4:2:2 Packet)",IDC_RADIO_YUY2_2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_DISABLED | WS_GROUP,
+                    205,125,87,14
+    CONTROL         "YV12(4:2:0 Planar)",IDC_RADIO_YV12_2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_DISABLED,205,148,85,14
+    CONTROL         "Y41P(4:1:1 Packet)",IDC_RADIO_Y41P_2,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT | WS_DISABLED,205,173,88,14
+    CONTROL         "RGB555",IDC_RADIO_RGB555_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,205,196,43,14
+    CONTROL         "RGB565",IDC_RADIO_RGB565_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,205,220,44,14
+    CONTROL         "RGB24",IDC_RADIO_RGB24_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_DISABLED,205,243,36,14
+    GROUPBOX        "Field 2 video size",IDC_STATIC,302,102,92,172,WS_GROUP
+    CONTROL         "QCIF",IDC_RADIO_QCIF_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,320,125,41,14
+    CONTROL         "QVGA",IDC_RADIO_QVGA_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,320,145,37,14
+    CONTROL         "CIF",IDC_RADIO_CIF_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,320,167,35,14
+    CONTROL         "2CIF",IDC_RADIO_2CIF_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,320,188,34,14
+    CONTROL         "Half D1",IDC_RADIO_HALFD1_2,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,320,210,47,11
+    EDITTEXT        IDC_EDIT_WIDTH_2,308,244,32,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "X",IDC_STATIC,346,246,8,10
+    EDITTEXT        IDC_EDIT_HEIGHT_2,355,244,32,13,ES_AUTOHSCROLL | NOT 
+                    WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "Start",IDC_BTN_STARTCHANNEL,10,250,25,13
+    PUSHBUTTON      "Stop",IDC_BTN_STOPCHANNEL,38,250,25,13
+END
+
+IDD_COPYTO_DIALOG DIALOG DISCARDABLE  0, 0, 190, 312
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Apply to ..."
+FONT 9, "MS Shell Dlg"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,28,293,50,14,BS_FLAT
+    PUSHBUTTON      "Cancel",IDCANCEL,101,293,50,14,BS_FLAT
+    CONTROL         "Sub device 01",IDC_CHK_CHANNEL1,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,7,65,15
+    CONTROL         "Sub device 02",IDC_CHK_CHANNEL2,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,23,65,15
+    CONTROL         "Sub device 03",IDC_CHK_CHANNEL3,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,38,65,15
+    CONTROL         "Sub device 04",IDC_CHK_CHANNEL4,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,53,65,15
+    CONTROL         "Sub device 05",IDC_CHK_CHANNEL5,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,68,65,15
+    CONTROL         "Sub device 06",IDC_CHK_CHANNEL6,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,84,65,15
+    CONTROL         "Sub device 07",IDC_CHK_CHANNEL7,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,99,65,15
+    CONTROL         "Sub device 08",IDC_CHK_CHANNEL8,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,114,65,15
+    CONTROL         "Sub device 09",IDC_CHK_CHANNEL9,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,129,65,15
+    CONTROL         "Sub device 10",IDC_CHK_CHANNEL10,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,146,65,15
+    CONTROL         "Sub device 11",IDC_CHK_CHANNEL11,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,161,65,15
+    CONTROL         "Sub device 12",IDC_CHK_CHANNEL12,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,178,65,15
+    CONTROL         "Sub device 13",IDC_CHK_CHANNEL13,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,193,65,15
+    CONTROL         "Sub device 14",IDC_CHK_CHANNEL14,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,209,65,15
+    CONTROL         "Sub device 15",IDC_CHK_CHANNEL15,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,226,65,15
+    CONTROL         "Sub device 16",IDC_CHK_CHANNEL16,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,25,244,65,15
+    CONTROL         "Sub device 17",IDC_CHK_CHANNEL17,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,6,65,15
+    CONTROL         "Sub device 18",IDC_CHK_CHANNEL18,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,23,65,15
+    CONTROL         "Sub device 19",IDC_CHK_CHANNEL19,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,38,65,15
+    CONTROL         "Sub device 20",IDC_CHK_CHANNEL20,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,53,65,15
+    CONTROL         "Sub device 21",IDC_CHK_CHANNEL21,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,68,65,15
+    CONTROL         "Sub device 22",IDC_CHK_CHANNEL22,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,84,65,15
+    CONTROL         "Sub device 23",IDC_CHK_CHANNEL23,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,99,65,15
+    CONTROL         "Sub device 24",IDC_CHK_CHANNEL24,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,114,65,15
+    CONTROL         "Sub device 25",IDC_CHK_CHANNEL25,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,129,65,15
+    CONTROL         "Sub device 26",IDC_CHK_CHANNEL26,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,146,65,15
+    CONTROL         "Sub device 27",IDC_CHK_CHANNEL27,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,161,65,15
+    CONTROL         "Sub device 28",IDC_CHK_CHANNEL28,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,178,65,15
+    CONTROL         "Sub device 29",IDC_CHK_CHANNEL29,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,193,65,15
+    CONTROL         "Sub device 30",IDC_CHK_CHANNEL30,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,209,65,15
+    CONTROL         "Sub device 31",IDC_CHK_CHANNEL31,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,226,65,15
+    CONTROL         "Sub device 32",IDC_CHK_CHANNEL32,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,106,244,65,15
+    CONTROL         "Sellect All",IDC_CHK_CHANNEL_ALL,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,63,264,65,16
+    GROUPBOX        "",IDC_STATIC,7,0,176,284
+END
+
+IDD_DEVICE_PAGE DIALOGEX 0, 0, 394, 274
+STYLE WS_CHILD
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    GROUPBOX        "I2C Test",IDC_STATIC,0,0,194,188
+    PUSHBUTTON      "Write",IDC_BTN_I2CWRITE,10,13,48,15,BS_FLAT
+    EDITTEXT        IDC_EDIT_I2CWRITE,65,13,117,15,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "Read from",IDC_STATIC,10,39,37,11
+    EDITTEXT        IDC_EDIT_I2CREAD_ADDR,65,35,119,15,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "Bytes to read",IDC_STATIC,10,59,54,12
+    EDITTEXT        IDC_EDIT_I2CREAD_BYTES,65,57,119,15,ES_AUTOHSCROLL | 
+                    ES_NUMBER | NOT WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "Normal Read",IDC_BTN_I2CREAD,10,81,77,15,BS_FLAT
+    PUSHBUTTON      "Read 24C02",IDC_BTN_READ24C02,99,81,85,15,BS_FLAT
+    EDITTEXT        IDC_EDIT_I2CREAD_DATA,10,103,174,15,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER,
+                    WS_EX_STATICEDGE
+    LTEXT           "Note:The ""Write"" including device address, sub address and the data to write. The ""Read from"" including device address,sub address,etc. All input bytes are HEX, separate by space.",
+                    IDC_STATIC,11,120,168,62
+    GROUPBOX        "GPIO Test",IDC_STATIC,0,190,194,84,WS_GROUP
+    LTEXT           "GPIO",IDC_STATIC,15,207,21,12
+    COMBOBOX        IDC_COMBO_GPIO,41,205,58,109,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Input",IDC_RADIO_GPIO_INPUT,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,14,226,33,11
+    CONTROL         "Output 0",IDC_RADIO_GPIO_OUT0,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT,61,226,40,11
+    CONTROL         "Output 1",IDC_RADIO_GPIO_OUT1,"Button",
+                    BS_AUTORADIOBUTTON | BS_FLAT,115,227,39,11
+    PUSHBUTTON      "Read",IDC_BTN_GPIO_READ,15,245,35,17,BS_FLAT
+    EDITTEXT        IDC_EDIT_GPIO,65,245,35,17,ES_AUTOHSCROLL | ES_READONLY | 
+                    ES_NUMBER | NOT WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "Video device register test",IDC_STATIC,200,0,194,136
+    LTEXT           "Register",IDC_STATIC,224,19,42,11
+    EDITTEXT        IDC_EDIT_VIDEO_REG_ADDR,271,18,82,11,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "Value",IDC_STATIC,224,42,27,11
+    EDITTEXT        IDC_EDIT_VIDEO_REG_VALUE,271,41,82,11,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    GROUPBOX        "AAudio device register test",IDC_STATIC,200,138,194,136
+    LTEXT           "Register",IDC_STATIC,225,157,41,10
+    EDITTEXT        IDC_EDIT_AUDIO_REG_ADDR,272,154,82,11,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "Value",IDC_STATIC,225,182,38,11
+    EDITTEXT        IDC_EDIT_AUDIO_REG_VALUE,272,181,82,11,ES_UPPERCASE | 
+                    ES_AUTOHSCROLL | NOT WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "Write",IDC_BTN_VIDEO_REG_WRITE,225,74,64,16,BS_FLAT
+    PUSHBUTTON      "Read",IDC_BTN_VIDEO_REG_READ,294,74,64,16,BS_FLAT
+    PUSHBUTTON      "Write",IDC_BTN_AUDIO_REG_WRITE,225,212,64,16,BS_FLAT
+    PUSHBUTTON      "Read",IDC_BTN_AUDIO_REG_READ,294,212,64,16,BS_FLAT
+    PUSHBUTTON      "Write Config Space",IDC_BTN_VIDEO_CFG_WRITE,225,98,64,
+                    16,BS_FLAT
+    PUSHBUTTON      "Read Config Space",IDC_BTN_VIDEO_CFG_READ,294,98,64,16,
+                    BS_FLAT
+    PUSHBUTTON      "Write Config Space",IDC_BTN_AUDIO_CFG_WRITE,225,238,64,
+                    16,BS_FLAT
+    PUSHBUTTON      "Read Config Space",IDC_BTN_AUDIO_CFG_READ,295,238,64,16,
+                    BS_FLAT
+END
+
+IDD_FIELD2_DIALOG DIALOG DISCARDABLE  0, 0, 605, 379
+STYLE WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU | 
+    WS_THICKFRAME
+CAPTION "Field 2 Preview"
+FONT 9, "MS Shell Dlg"
+BEGIN
+    GROUPBOX        "",IDC_STATIC_LAYOUT,1,338,267,38,WS_GROUP
+    CONTROL         "04 Video",IDC_RADIO_4VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,9,353,39,14
+    CONTROL         "09 Video",IDC_RADIO_9VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,60,353,38,14
+    CONTROL         "16 Video",IDC_RADIO_16VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,111,353,38,14
+    CONTROL         "25 Video",IDC_RADIO_25VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,160,353,38,14
+    CONTROL         "36 Video",IDC_RADIO_36VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,213,353,38,14
+    CONTROL         "Enable",IDC_CHECK_STARTFIELD2,"Button",BS_AUTOCHECKBOX | 
+                    BS_PUSHLIKE | WS_TABSTOP,504,340,99,36
+END
+
+IDD_OPTION_DIALOG DIALOGEX 0, 0, 526, 339
+STYLE WS_POPUP | WS_CAPTION
+CAPTION "Option ..."
+FONT 9, "MS Shell Dlg"
+BEGIN
+    DEFPUSHBUTTON   "Apply",IDC_BTN_APPLY,144,298,66,24,BS_FLAT
+    PUSHBUTTON      "Apply to",IDC_BTN_APPLY2,230,298,66,24,BS_FLAT
+    PUSHBUTTON      "Close",IDC_BTN_CLOSE,349,298,66,24,BS_FLAT
+    CONTROL         "Tree1",IDC_TREE_BOARD,"SysTreeView32",TVS_HASBUTTONS | 
+                    TVS_HASLINES | TVS_LINESATROOT | WS_BORDER | WS_TABSTOP,
+                    7,7,106,269
+    GROUPBOX        "",IDC_STATIC_OPTION,121,3,394,274
+    LTEXT           "Capture avi to",IDC_STATIC_PATH,167,93,54,9
+    EDITTEXT        IDC_EDIT_SAVEPATH,227,91,155,14,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_BORDER,WS_EX_STATICEDGE
+    PUSHBUTTON      "Browse",IDC_BTN_BROWSE,392,91,41,14,BS_FLAT
+    CONTROL         "Show framerate",IDC_CHECK_SHOWTITLE,"Button",
+                    BS_AUTOCHECKBOX | WS_TABSTOP,166,63,73,12
+    PUSHBUTTON      "Start all",IDC_BTN_STARTALL,168,165,41,16
+    PUSHBUTTON      "Stop all",IDC_BTN_STOPALL,219,165,41,16
+    PUSHBUTTON      "Optmize On",IDC_BTN_OPTIMIZEON,269,164,60,16
+    PUSHBUTTON      "Optimize Off",IDC_BTN_OPTIMIZEOFF,336,164,60,16
+END
+
+IDD_SUBDEVICE_PAGE DIALOG DISCARDABLE  0, 0, 394, 274
+STYLE WS_CHILD
+FONT 9, "MS Shell Dlg"
+BEGIN
+    GROUPBOX        "Video device",IDC_STATIC,0,0,194,274
+    GROUPBOX        "Audio device",IDC_STATIC,200,0,194,274
+    CONTROL         "Composite input 1",IDC_CHK_VIDEO_INPUT1,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,109,100,21
+    CONTROL         "Composite input 2",IDC_CHK_VIDEO_INPUT2,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,140,100,21
+    CONTROL         "Composite input 3",IDC_CHK_VIDEO_INPUT3,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,173,100,21
+    CONTROL         "Composite input 4",IDC_CHK_VIDEO_INPUT4,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,204,100,21
+    CONTROL         "Enable filed 2",IDC_CHECK_FIELD2,"Button",
+                    BS_AUTOCHECKBOX | BS_FLAT | WS_TABSTOP,24,39,100,18
+    LTEXT           "Audio available",IDC_STATIC_SUBDEVICE_AUDIO,254,122,76,
+                    9,WS_DISABLED
+END
+
+IDD_TW68XX_DIALOG DIALOGEX 0, 0, 605, 379
+STYLE WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_VISIBLE | WS_CAPTION | 
+    WS_SYSMENU | WS_THICKFRAME
+EXSTYLE WS_EX_APPWINDOW
+CAPTION "TW68XX Application Demo"
+FONT 9, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    GROUPBOX        "",IDC_STATIC_VIDEOPARA,1,333,219,46
+    LTEXT           "B",IDC_STATIC_BRIGHT,5,348,8,8
+    CONTROL         "Slider1",IDC_SLIDER_BRIGHT,"msctls_trackbar32",TBS_BOTH | 
+                    TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,14,348,40,
+                    9
+    LTEXT           "S",IDC_STATIC_SATURATION,61,349,8,8
+    CONTROL         "Slider1",IDC_SLIDER_SATURATION,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,
+                    72,349,40,9
+    LTEXT           "C",IDC_STATIC_CONTRAST,5,363,8,8
+    CONTROL         "Slider1",IDC_SLIDER_CONTRAST,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,
+                    14,364,40,9
+    LTEXT           "H",IDC_STATIC_HUE,61,363,8,8
+    CONTROL         "Slider1",IDC_SLIDER_HUE,"msctls_trackbar32",TBS_BOTH | 
+                    TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,72,364,40,
+                    9
+    PUSHBUTTON      "Default",IDC_BTN_DEFAULT,178,347,36,12,BS_FLAT
+    PUSHBUTTON      "All same",IDC_BTN_APPLY2ALL,178,361,36,12,BS_FLAT
+    GROUPBOX        "",IDC_STATIC_LAYOUT,224,333,157,46,WS_GROUP
+    CONTROL         "04 Video",IDC_RADIO_4VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_GROUP,236,343,38,14
+    CONTROL         "09 Video",IDC_RADIO_9VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,285,343,38,14
+    CONTROL         "16 Video",IDC_RADIO_16VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,332,343,38,14
+    CONTROL         "25 Video",IDC_RADIO_25VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT,236,360,38,14
+    CONTROL         "36 Video",IDC_RADIO_36VIDEO,"Button",BS_AUTORADIOBUTTON | 
+                    BS_FLAT | WS_TABSTOP,285,360,38,14
+    PUSHBUTTON      "Field 2",IDC_BTN_FIELD2,439,359,55,20,BS_FLAT | 
+                    WS_DISABLED
+    CONTROL         "Audio",IDC_CHECK_AUDIO,"Button",BS_AUTOCHECKBOX | 
+                    BS_PUSHLIKE | WS_TABSTOP,494,359,55,20,WS_EX_STATICEDGE
+    PUSHBUTTON      "Option",IDC_BTN_OPTION,549,359,55,20,BS_FLAT
+    CONTROL         "Capture into avi",IDC_CHECK_SAVE,"Button",
+                    BS_AUTOCHECKBOX | BS_PUSHLIKE | WS_TABSTOP,494,337,55,21,
+                    WS_EX_STATICEDGE
+    PUSHBUTTON      "Snap",IDC_BTN_SNAP,549,337,55,20,BS_FLAT
+    LTEXT           "SH",IDC_STATIC_SHARPNESS,119,348,10,7
+    CONTROL         "Slider1",IDC_SLIDER_SHARPNESS,"msctls_trackbar32",
+                    TBS_BOTH | TBS_NOTICKS | TBS_ENABLESELRANGE | WS_TABSTOP,
+                    133,349,40,9
+    PUSHBUTTON      "Original",IDC_BTN_2SRCSIZE,333,359,38,15,WS_DISABLED
+    PUSHBUTTON      "Image position",IDC_BTN_BLACKSTRIPE,439,337,55,21,
+                    BS_FLAT
+END
+
+IDD_BLACKSTRIPE DIALOG DISCARDABLE  0, 0, 106, 246
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Image position adjust"
+FONT 9, "Microsoft Sans Serif"
+BEGIN
+    DEFPUSHBUTTON   "OK",IDOK,20,217,68,18
+    PUSHBUTTON      "Left",IDC_BTN_LEFT,20,29,30,18
+    PUSHBUTTON      "Right",IDC_BTN_RIGHT,58,29,30,18
+    PUSHBUTTON      "Default",IDC_BTN_DELAY_DEFAULT,20,74,68,18
+    LTEXT           "Start pos",IDC_STATIC,19,117,29,11
+    LTEXT           "End pos",IDC_STATIC,19,135,31,12
+    COMBOBOX        IDC_COMBO_VLEFT,53,115,35,54,CBS_DROPDOWNLIST | 
+                    WS_DISABLED | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_VRIGHT,53,133,35,54,CBS_DROPDOWNLIST | 
+                    WS_DISABLED | WS_VSCROLL | WS_TABSTOP
+    COMBOBOX        IDC_COMBO_CHANNEL,46,7,42,73,CBS_DROPDOWNLIST | 
+                    WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "Apply to all channels",IDC_BTN_ALL,20,190,68,18
+    LTEXT           "Channel",IDC_STATIC,7,8,32,11
+    PUSHBUTTON      "Default",IDC_BTN_STRIPE_DEFAULT,20,151,68,18,
+                    WS_DISABLED
+    PUSHBUTTON      "Up",IDC_BTN_UP,20,52,30,18
+    PUSHBUTTON      "Down",IDC_BTN_DOWN,58,52,30,18
+END
+
+IDD_BOARD_PAGE DIALOGEX 0, 0, 394, 274
+STYLE WS_CHILD
+FONT 9, "Microsoft Sans Serif", 0, 0, 0x1
+BEGIN
+    LTEXT           "HardwareId",IDC_STATIC,59,39,43,12
+    EDITTEXT        IDC_EDIT_VENDER,103,36,56,18,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_BORDER,WS_EX_STATICEDGE
+    EDITTEXT        IDC_EDIT_DEVICEID,169,36,56,18,ES_AUTOHSCROLL | 
+                    ES_READONLY | NOT WS_BORDER,WS_EX_STATICEDGE
+    LTEXT           "PCI Configuration Space",IDC_STATIC,59,75,89,12
+    EDITTEXT        IDC_EDIT_OFFSET,103,105,56,18,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    EDITTEXT        IDC_EDIT_VALUE,169,105,56,18,ES_AUTOHSCROLL | 
+                    WS_DISABLED
+    PUSHBUTTON      "Read",IDC_BTN_READ,102,137,56,16,WS_DISABLED
+    PUSHBUTTON      "Write",IDC_BTN_WRITE,169,137,56,16,WS_DISABLED
+    GROUPBOX        "Bridge chip",IDC_STATIC,39,17,247,155
+    LTEXT           "Offset",IDC_STATIC,102,91,31,11
+    LTEXT           "Value",IDC_STATIC,169,91,54,11
+END
+
+
+#ifndef _MAC
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,2,0,0
+ PRODUCTVERSION 1,2,0,0
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040903a8"
+        BEGIN
+            VALUE "Comments", "\0"
+            VALUE "CompanyName", "Techwell\0"
+            VALUE "FileDescription", "TW68XX Application\0"
+            VALUE "FileVersion", "1, 2, 0, 0\0"
+            VALUE "InternalName", "TW68XX.exe\0"
+            VALUE "LegalCopyright", "(C) Techwell, all rights reserved\0"
+            VALUE "LegalTrademarks", "\0"
+            VALUE "OriginalFilename", "TW68XX.exe\0"
+            VALUE "PrivateBuild", "\0"
+            VALUE "ProductName", "TW68XX Application\0"
+            VALUE "ProductVersion", "1, 2, 0, 0\0"
+            VALUE "SpecialBuild", "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 936
+    END
+END
+
+#endif    // !_MAC
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// DESIGNINFO
+//
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO DISCARDABLE 
+BEGIN
+    IDD_ABOUTBOX, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 163
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 55
+    END
+
+    IDD_COPYTO_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 183
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 307
+    END
+
+    IDD_OPTION_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 519
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 322
+    END
+
+    IDD_BLACKSTRIPE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 99
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 239
+    END
+
+    IDD_BOARD_PAGE, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 387
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 267
+    END
+END
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog Info
+//
+
+IDD_DEVICE_PAGE DLGINIT
+BEGIN
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0030, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0031, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0032, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0033, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0034, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0036, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0037, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0038, 
+    IDC_COMBO_GPIO, 0x403, 2, 0
+0x0039, 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3131, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3231, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3331, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3431, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3531, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3631, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3731, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3831, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3931, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3032, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3132, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3232, "\000" 
+    IDC_COMBO_GPIO, 0x403, 3, 0
+0x3332, "\000" 
+    0
+END
+
+IDD_BLACKSTRIPE DLGINIT
+BEGIN
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0030, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0031, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0032, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0033, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0034, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0036, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0037, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0038, 
+    IDC_COMBO_VLEFT, 0x403, 2, 0
+0x0039, 
+    IDC_COMBO_VLEFT, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0030, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0031, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0032, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0033, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0034, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0035, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0036, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0037, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0038, 
+    IDC_COMBO_VRIGHT, 0x403, 2, 0
+0x0039, 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3031, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3131, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3231, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3331, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3431, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3531, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3631, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3731, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3831, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3931, "\000" 
+    IDC_COMBO_VRIGHT, 0x403, 3, 0
+0x3032, "\000" 
+    0
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_ABOUTBOX            "About TW68XX(&A)..."
+    IDS_ERR_SINGLE_INSTANCE "The application is running!"
+    IDS_ERR_INITSDK         "Failed to initialize SDK!"
+    IDS_ERR_LOADTW68XX      "Load TW68XX.dll failed!"
+    IDS_ERR_SDKFILE         "SDK file is invalide!"
+    IDS_ERR_NOBOARD         "No available board!"
+    IDS_ERR_NODEVICE        "No available device!"
+    IDS_BOARD_ID            "Board%d(PCI Slot %d)"
+    IDS_DEVICE_ID           "TW%04x(Bus %d,Device %d,Function %d)"
+    IDS_SUBDEVICE_ID        "Sub device %d"
+END
+
+STRINGTABLE DISCARDABLE 
+BEGIN
+    IDS_CHANNEL_ID          "Channel %d"
+    IDS_SUBDEVICE_AUDIO     "Audio available"
+    IDS_SUBDEVICE_NOAUDIO   "No audio"
+    IDS_TITLE               "Camera %02d %02d fps"
+    IDS_ERR_OPENFILE        "Channel %0d open file %s failed!"
+    IDS_ERR_CREATEDEVICE    "Failed to create device!"
+    IDS_ERR_PIXELFORMAT     "This pixel format is not supported!"
+    IDS_ERR_INITLOGO        "Failed to initialize logo!"
+END
+
+#endif    // English (U.S.) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_CHS)
+LANGUAGE 4, 2
+#pragma code_page(936)
+#include "res\TW68XX.rc2"  // 非 Microsoft Visual C++ 编辑的资源
+#include "l.CHS\afxres.rc"      // 标准组件
+#endif
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

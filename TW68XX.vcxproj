@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{2913CCBF-0745-4396-AF45-15D1EB196626}</ProjectGuid>
+    <RootNamespace>TW68XX</RootNamespace>
+    <Keyword>MFCProj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <UseOfMfc>Static</UseOfMfc>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <LinkIncremental>true</LinkIncremental>
+    <OutDir>x86\vc9\$(Configuration)\</OutDir>
+    <IntDir>x86\vc9\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>
+      </AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>
+      </AdditionalLibraryDirectories>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <IgnoreSpecificDefaultLibraries>
+      </IgnoreSpecificDefaultLibraries>
+      <PerUserRedirection>true</PerUserRedirection>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+      <CLRThreadAttribute>
+      </CLRThreadAttribute>
+      <OutputFile>..\bin\vc9\x86\$(TargetName)$(TargetExt)</OutputFile>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;_WINDOWS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+    </Link>
+    <Midl>
+      <MkTypLibCompatible>false</MkTypLibCompatible>
+      <ValidateAllParameters>true</ValidateAllParameters>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </Midl>
+    <ResourceCompile>
+      <Culture>0x0804</Culture>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="ReadMe.txt" />
+    <None Include="res\TW68XX.ico" />
+    <None Include="res\TW68XX.rc2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AviWriter.h" />
+    <ClInclude Include="BlackStripeDlg.h" />
+    <ClInclude Include="BoardPage.h" />
+    <ClInclude Include="Border.h" />
+    <ClInclude Include="Channel.h" />
+    <ClInclude Include="ChannelPage.h" />
+    <ClInclude Include="ConvertYuvRgb.h" />
+    <ClInclude Include="CopyToDlg.h" />
+    <ClInclude Include="DevicePage.h" />
+    <ClInclude Include="Dinterlace.h" />
+    <ClInclude Include="Field2.h" />
+    <ClInclude Include="field2dlg.h" />
+    <ClInclude Include="Fk68.h" />
+    <ClInclude Include="inifile.h" />
+    <ClInclude Include="LogoWnd.h" />
+    <ClInclude Include="OptionDlg.h" />
+    <ClInclude Include="OptionPage.h" />
+    <ClInclude Include="PlayWave.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="ScopedLock.h" />
+    <ClInclude Include="stdafx.h" />
+    <ClInclude Include="SubDevicePage.h" />
+    <ClInclude Include="Surface.h" />
+    <ClInclude Include="targetver.h" />
+    <ClInclude Include="Thread.h" />
+    <ClInclude Include="Title.h" />
+    <ClInclude Include="TW68XX.h" />
+    <ClInclude Include="TW68XXDlg.h" />
+    <ClInclude Include="VideoOut.h" />
+    <ClInclude Include="VideoWnd.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AviWriter.cpp" />
+    <ClCompile Include="BlackStripeDlg.cpp" />
+    <ClCompile Include="BoardPage.cpp" />
+    <ClCompile Include="Border.cpp" />
+    <ClCompile Include="Channel.cpp" />
+    <ClCompile Include="ChannelPage.cpp" />
+    <ClCompile Include="ConvertYuvRgb.cpp" />
+    <ClCompile Include="CopyToDlg.cpp" />
+    <ClCompile Include="DevicePage.cpp" />
+    <ClCompile Include="Dinterlace.cpp" />
+    <ClCompile Include="Field2.cpp" />
+    <ClCompile Include="Field2Dlg.cpp" />
+    <ClCompile Include="Fk68.cpp" />
+    <ClCompile Include="LogoWnd.cpp" />
+    <ClCompile Include="OptionDlg.cpp" />
+    <ClCompile Include="PlayWave.cpp" />
+    <ClCompile Include="stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="SubDevicePage.cpp" />
+    <ClCompile Include="Surface.cpp" />
+    <ClCompile Include="Thread.cpp" />
+    <ClCompile Include="Title.cpp" />
+    <ClCompile Include="TW68XX.cpp" />
+    <ClCompile Include="TW68XXDlg.cpp" />
+    <ClCompile Include="VideoOut.cpp" />
+    <ClCompile Include="VideoWnd.cpp" />
+    <ClCompile Include="WavePacket.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="TW68XX.rc" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
