@@ -56,25 +56,25 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CField2Dlg message handlers
 
-void CField2Dlg::OnOK() 
+void CField2Dlg::OnOK()
 {
 }
 
-void CField2Dlg::OnCancel() 
+void CField2Dlg::OnCancel()
 {
 }
 
-BOOL CField2Dlg::OnInitDialog() 
+BOOL CField2Dlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	CRect rcClient;
 	int	  nLeft, nTop;
 	GetClientRect(&rcClient);
-	
+
 	nLeft = rcClient.left + 10;
 	nTop  = rcClient.bottom - 50;
-	
+
 	GetDlgItem(IDC_CHECK_STARTFIELD2)->MoveWindow(rcClient.right-122, nTop-9, 120, 54);
 	GetDlgItem(IDC_STATIC_LAYOUT)->MoveWindow(rcClient.left+2, nTop-15, 420, 60);
 	GetDlgItem(IDC_RADIO_4VIDEO)->MoveWindow(nLeft+12, nTop+10, 65, 19);
@@ -82,7 +82,7 @@ BOOL CField2Dlg::OnInitDialog()
 	GetDlgItem(IDC_RADIO_16VIDEO)->MoveWindow(nLeft+172, nTop+10, 65, 19);
 	GetDlgItem(IDC_RADIO_25VIDEO)->MoveWindow(nLeft+252, nTop+10, 65, 19);
 	GetDlgItem(IDC_RADIO_36VIDEO)->MoveWindow(nLeft+332, nTop+10, 65, 19);
-	
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// EXCEPTION: OCX Property Pages should return FALSE
 }
@@ -91,13 +91,13 @@ void CField2Dlg::Init()
 {
 	CRect rcClient;
 	GetClientRect(&rcClient);
-	
+
 	int i,  k = 0;
 	int nChannel = (int)m_chlList.size();
 	int nCurrent = -1;
 
 	if(nChannel <= 0) return;
-	
+
 	if(nChannel==1)						{ k = 1; }
 	else if(nChannel>1 && nChannel<=4)	{ k = 2; }
 	else if(nChannel>4 && nChannel<=9)	{ k = 3; }
@@ -145,7 +145,7 @@ void CField2Dlg::UpdateVideoWnds()
 	if(nChannel > 0) {
 		CRect rcClient;
 		int i, k = 0;
-		
+
 		if(nChannel==1)						{ k = 1; }
 		else if(nChannel>1 && nChannel<=4)	{ k = 2; }
 		else if(nChannel>4 && nChannel<=9)	{ k = 3; }
@@ -155,11 +155,11 @@ void CField2Dlg::UpdateVideoWnds()
 		else if(nChannel>26&& nChannel<=49)	{ k = 7; }
 		else								{ k = 8; }
 		GetClientRect(&rcClient);
-		
+
 		int nWidth = rcClient.Width() / k;
 		int nHeight= (rcClient.Height()-65) / k;
 		int nRightMax = rcClient.right-1;
-		
+
 		for(i=0; i<nChannel; i++) {
 			rcClient.left  = 1 + nWidth*(i%k);
 			rcClient.top   = 1 + nHeight*(i/k);
@@ -169,7 +169,7 @@ void CField2Dlg::UpdateVideoWnds()
 				m_chlShow[i]->MoveVideo(rcClient);
 			}
 		}
-		
+
 		if(m_bLarge) {
 			GetClientRect(&rcClient);
 			nWidth = rcClient.Width();
@@ -202,10 +202,10 @@ VOID CField2Dlg::SetCurrentChannel(int channel)
 	}
 }
 
-VOID CField2Dlg::ShowVideoWnds(int channel, BOOL bShow)
+VOID CField2Dlg::ShowVideoWnds(int channel, bool bShow)
 {
 	CRect rcClient;
-	
+
 	if(channel==-1) {
 		for(UINT i=0; i<m_chlShow.size(); i++)
 		{
@@ -224,7 +224,7 @@ VOID CField2Dlg::ShowVideoWnds(int channel, BOOL bShow)
 		if(bShow) {
 			int cxScreen = GetSystemMetrics(SM_CXSCREEN);
 			int cyScreen = GetSystemMetrics(SM_CYSCREEN);
-			
+
 			GetWindowRect(&rc);
 			m_rcNormal= rc;
 			rc.top	  = -30;
@@ -253,38 +253,38 @@ VOID CField2Dlg::ShowVideoWnds(int channel, BOOL bShow)
 	}
 }
 
-void CField2Dlg::OnGetMinMaxInfo(MINMAXINFO FAR* lpMMI) 
+void CField2Dlg::OnGetMinMaxInfo(MINMAXINFO FAR* lpMMI)
 {
 	int cxScreen = GetSystemMetrics(SM_CXSCREEN);
 	int cyScreen = GetSystemMetrics(SM_CYSCREEN);
-	
+
 	lpMMI->ptMinTrackSize.x = 920;
 	lpMMI->ptMinTrackSize.y = 550;
 	lpMMI->ptMaxSize.x		= cxScreen + 10;
 	lpMMI->ptMaxSize.y		= cyScreen + 90;
 	lpMMI->ptMaxTrackSize.x = cxScreen + 120;
 	lpMMI->ptMaxTrackSize.y = cyScreen + 120;
-	
+
 	CDialog::OnGetMinMaxInfo(lpMMI);
 }
 
-void CField2Dlg::OnSize(UINT nType, int cx, int cy) 
+void CField2Dlg::OnSize(UINT nType, int cx, int cy)
 {
 	CDialog::OnSize(nType, cx, cy);
 
 	if(nType==SIZE_MINIMIZED) {
 		return;
 	}
-	
+
 	CWnd* pField2 = GetDlgItem(IDC_CHECK_STARTFIELD2);
 	if(pField2) {
 		CRect rcClient;
 		int	  nLeft, nTop;
 		GetClientRect(&rcClient);
-		
+
 		nLeft = rcClient.left + 10;
 		nTop  = rcClient.bottom - 50;
-		
+
 		pField2->MoveWindow(rcClient.right-122, nTop-9, 120, 54);
 		GetDlgItem(IDC_STATIC_LAYOUT)->MoveWindow(rcClient.left+2, nTop-15, 420, 60);
 		GetDlgItem(IDC_RADIO_4VIDEO)->MoveWindow(nLeft+12, nTop+10, 65, 19);
@@ -300,10 +300,10 @@ void CField2Dlg::OnSize(UINT nType, int cx, int cy)
 	}
 }
 
-void CField2Dlg::OnMove(int x, int y) 
+void CField2Dlg::OnMove(int x, int y)
 {
 	CDialog::OnMove(x, y);
-	
+
 	UINT i;
 	for(i=0; i<m_chlShow.size(); i++) {
 		if(m_chlShow[i] != NULL) {
@@ -313,7 +313,7 @@ void CField2Dlg::OnMove(int x, int y)
 	}
 }
 
-void CField2Dlg::OnClose() 
+void CField2Dlg::OnClose()
 {
 	UINT i;
 	for(i=0; i<m_chlShow.size(); i++) {
@@ -340,27 +340,27 @@ void CField2Dlg::Show()
 	SetCurrentChannel(m_chlList[m_current]->ChannelId());
 }
 
-void CField2Dlg::OnCheckStartfield2() 
+void CField2Dlg::OnCheckStartfield2()
 {
-	BOOL bStart = ((CButton*)GetDlgItem(IDC_CHECK_STARTFIELD2))->GetCheck();
+	bool bStart = ((CButton*)GetDlgItem(IDC_CHECK_STARTFIELD2))->GetCheck();
 	if(m_chlList[m_current] != NULL) {
 		m_chlList[m_current]->Run(bStart);
 	}
 }
 
-void CField2Dlg::OnRadio4video() 
+void CField2Dlg::OnRadio4video()
 {
 	UINT i;
 	UINT nOut = 4;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		if(m_chlList[i] != NULL) {
 			m_chlList[i]->ShowVideo(FALSE);
 		}
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -401,19 +401,19 @@ void CField2Dlg::OnRadio4video()
 	}
 }
 
-void CField2Dlg::OnRadio9video() 
+void CField2Dlg::OnRadio9video()
 {
 	UINT i;
 	UINT nOut = 9;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		if(m_chlList[i] != NULL) {
 			m_chlList[i]->ShowVideo(FALSE);
 		}
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -447,26 +447,26 @@ void CField2Dlg::OnRadio9video()
 
 	m_nLayout = 1;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	if((UINT)m_current<m_chlList.size() && m_chlList[m_current]!=NULL) {
 		m_chlList[m_current]->ShowBorder(TRUE);
 	}
 }
 
-void CField2Dlg::OnRadio16video() 
+void CField2Dlg::OnRadio16video()
 {
 	UINT i;
 	UINT nOut = 16;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		if(m_chlList[i] != NULL) {
 			m_chlList[i]->ShowVideo(FALSE);
 		}
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -500,26 +500,26 @@ void CField2Dlg::OnRadio16video()
 
 	m_nLayout = 2;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	if((UINT)m_current<m_chlList.size() && m_chlList[m_current]!=NULL) {
 		m_chlList[m_current]->ShowBorder(TRUE);
 	}
 }
 
-void CField2Dlg::OnRadio25video() 
+void CField2Dlg::OnRadio25video()
 {
 	UINT i;
 	UINT nOut = 25;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		if(m_chlList[i] != NULL) {
 			m_chlList[i]->ShowVideo(FALSE);
 		}
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -550,29 +550,29 @@ void CField2Dlg::OnRadio25video()
 			}
 		}
 	}
-	
+
 	m_nLayout = 3;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	if((UINT)m_current<m_chlList.size() && m_chlList[m_current]!=NULL) {
 		m_chlList[m_current]->ShowBorder(TRUE);
 	}
 }
 
-void CField2Dlg::OnRadio36video() 
+void CField2Dlg::OnRadio36video()
 {
 	UINT i;
 	UINT nOut = 36;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		if(m_chlList[i] != NULL) {
 			m_chlList[i]->ShowVideo(FALSE);
 		}
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -606,23 +606,23 @@ void CField2Dlg::OnRadio36video()
 
 	m_nLayout = 4;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	if((UINT)m_current<m_chlList.size() && m_chlList[m_current]!=NULL) {
 		m_chlList[m_current]->ShowBorder(TRUE);
 	}
 }
 
-void CField2Dlg::EnableTitle(BOOL bEnable)
+void CField2Dlg::EnableTitle(bool bEnable)
 {
-	UINT i=0; 
-	
+	UINT i=0;
+
 	for(i=0; i<m_chlList.size(); i++) {
 		if(m_chlList[i] != NULL) {
 			m_chlList[i]->EnableTitle(bEnable);
 		}
 	}
-	
+
 	for(i=0; i<m_chlShow.size(); i++) {
 		if((m_chlShow[i] != NULL) && m_chlShow[i]->IsVisible()) {
 			m_chlShow[i]->ShowTitle(bEnable, TRUE);

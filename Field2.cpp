@@ -33,7 +33,7 @@ CField2::~CField2()
 	Close();
 }
 
-BOOL CField2::Open(int width, int height, int pxlFormat, BOOL bY41P)
+bool CField2::Open(int width, int height, int pxlFormat, bool bY41P)
 {
 	if(FAILED(CSurface::Create(m_vOut->GetDDraw(), width, height, pxlFormat))) {
 		//return FALSE;
@@ -41,7 +41,7 @@ BOOL CField2::Open(int width, int height, int pxlFormat, BOOL bY41P)
 
 	m_nPixelFormat = bY41P ? PIX_FMT_Y41P : pxlFormat;
 	m_bufTemp = new BYTE[width*height*3];
-	
+
 	return TRUE;
 }
 
@@ -63,7 +63,7 @@ void CField2::OnShowNormal()
 {
 	CRect rcPos, rcTemp;
 	CField2Dlg* pParentDlg = (CField2Dlg*)GetParent();
-	
+
 	pParentDlg->ShowVideoWnds(-2, FALSE);
 	pParentDlg->ShowVideoWnds(-1, TRUE);
 }
@@ -72,7 +72,7 @@ void CField2::OnShowLarge()
 {
 	CRect rcPos, rcTemp;
 	CField2Dlg* pParentDlg = (CField2Dlg*)GetParent();
-	
+
 	pParentDlg->ShowVideoWnds(-1, FALSE);
 	pParentDlg->ShowVideoWnds(-2, TRUE);
 }
@@ -81,29 +81,29 @@ void CField2::OnShowFull()
 {
 	CRect rcPos, rcTemp;
 	CField2Dlg* pParentDlg = (CField2Dlg*)GetParent();
-	
+
 	pParentDlg->ShowVideoWnds(-3, m_bFull);
 }
 
-void CField2::ShowVideo(BOOL bShow)
+void CField2::ShowVideo(bool bShow)
 {
-	ShowWindow(bShow?SW_SHOW:SW_HIDE); 
+	ShowWindow(bShow?SW_SHOW:SW_HIDE);
 	ShowTitle(bShow);
-	m_bVisible=bShow; 
+	m_bVisible=bShow;
 	if(!bShow) {
 		ShowBorder(bShow);
 	}
 }
 
-BOOL CField2::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts)
+bool CField2::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts)
 {
 	m_nFrames++;
-	
+
 	if(m_bVisible) {
 		CRect rc;
-		
+
 		GetWindowRect(&rc);
-		
+
 		if(m_nPixelFormat==PIX_FMT_Y41P) {
 #if(DISPLAY_Y41P_TO_YUY2)
 			Y41PToYuy2((PBYTE)DataBuf, m_bufTemp, width, height);
@@ -112,7 +112,7 @@ BOOL CField2::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts)
 #endif
 			DataBuf = m_bufTemp;
 		}
-		
+
 		if(SUCCEEDED(Draw((PBYTE)DataBuf))) {
 			m_vOut->Draw(GetDDrawSurface(), GetSafeHwnd(), rc, NULL);
 		}
@@ -133,7 +133,7 @@ BOOL CField2::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts)
 	return TRUE;
 }
 
-BOOL CField2::Run(BOOL bRun)
+bool CField2::Run(bool bRun)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
@@ -161,6 +161,6 @@ void CField2::UpdateStatus()
 	CString strTitle;
 	strTitle.Format(IDS_TITLE, m_nChannel+1, m_nFrames);
 	UpdateTitle(strTitle);
-	
+
 	m_nFrames = 0;
 }

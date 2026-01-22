@@ -23,7 +23,7 @@ public:
 
 // Operations
 public:
-	BOOL CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex);
+	bool CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex);
 
 // Overrides
 	// ClassWizard generated virtual function overrides

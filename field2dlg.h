@@ -39,7 +39,7 @@ protected:
 	vector<CField2*>&	m_chlList;
 	vector<CField2*>	m_chlShow;
 	int					m_current;
-	BOOL				m_bLarge;
+	bool				m_bLarge;
 	CRect				m_rcNormal;
 
 	// Generated message map functions
@@ -63,7 +63,7 @@ protected:
 public:
 	void Init();
 	void UpdateVideoWnds();
-	void EnableTitle(BOOL bEnable);
+	void EnableTitle(bool bEnable);
 	int	 ChannelIndex(int chlId) {
 		for(ULONG i=0; i<m_chlList.size(); i++) {
 			if(m_chlList[i] && (m_chlList[i]->ChannelId()==chlId)) {
@@ -74,7 +74,7 @@ public:
 	}
 
 	void SetCurrentChannel(int channel);
-	VOID ShowVideoWnds(int channel, BOOL bShow);
+	VOID ShowVideoWnds(int channel, bool bShow);
 	void Show();
 };
 

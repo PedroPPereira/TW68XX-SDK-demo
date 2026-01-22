@@ -33,29 +33,29 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CLogoWnd message handlers
 
-BOOL CLogoWnd::CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex)
+bool CLogoWnd::CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex)
 {
-	BOOL ret = CStatic::CreateEx( /*WS_EX_STATICEDGE|*/WS_EX_NOPARENTNOTIFY, 
-		_T("STATIC"), 
-		NULL, 
-		WS_CHILD|WS_VISIBLE|SS_NOTIFY, 
-		rc, 
+	bool ret = CStatic::CreateEx( /*WS_EX_STATICEDGE|*/WS_EX_NOPARENTNOTIFY,
+		_T("STATIC"),
+		NULL,
+		WS_CHILD|WS_VISIBLE|SS_NOTIFY,
+		rc,
 		pParentWnd,
-		IDC_LOGOWND+nIndex, 
+		IDC_LOGOWND+nIndex,
 		NULL);
-	
+
 	return ret;
 }
 
-void CLogoWnd::OnPaint() 
+void CLogoWnd::OnPaint()
 {
 	CPaintDC dc(this); // device context for painting
 	CRect rc;
-	
+
 	GetWindowRect(&rc);
 	CField2::m_vOut->Draw(((CTW68XXDlg*)AfxGetMainWnd())->LogoSurface()->GetDDrawSurface(), GetSafeHwnd(), rc, NULL);
 
 	//TRACE(TEXT("CLogoWnd OnPaint()...\n"));
-	
+
 	// Do not call CStatic::OnPaint() for painting messages
 }

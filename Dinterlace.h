@@ -5,7 +5,7 @@
 #if !defined(__DEINTERLACE_H_)
 #define __DEINTERLACE_H_
 
-class CDinterlace  
+class CDinterlace
 {
 public:
 	typedef void (__cdecl  MEMCPY_FUNC)(void* pOutput, void* pInput, size_t nSize);
@@ -26,7 +26,7 @@ public:
 		long CpuFeatureFlags;
 		long InputPitch;
 	} DeinterlaceInfo;
-	
+
 protected:
 	DeinterlaceInfo	m_dtInfo;
 
@@ -34,10 +34,10 @@ public:
 	CDinterlace();
 	virtual ~CDinterlace();
 
-	void Init(int nWidth=704, int nHeight=576, 
+	void Init(int nWidth=704, int nHeight=576,
 			  int nBitCount=16, int nDestPitch=0);
 	void Uninit();
-	BOOL Deinterlace(PBYTE inData, PBYTE outData);
+	bool Deinterlace(PBYTE inData, PBYTE outData);
 
 protected:
 	static UINT TestCpu();

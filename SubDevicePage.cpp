@@ -60,15 +60,15 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CSubDevicePage message handlers
 
-void CSubDevicePage::OnOK() 
+void CSubDevicePage::OnOK()
 {
 }
 
-void CSubDevicePage::OnCancel() 
+void CSubDevicePage::OnCancel()
 {
 }
 
-void CSubDevicePage::OnCheckField2() 
+void CSubDevicePage::OnCheckField2()
 {
 	UpdateData(TRUE);
 	if(m_bField2) {
@@ -88,9 +88,9 @@ void CSubDevicePage::OnCheckField2()
 	}
 }
 
-void CSubDevicePage::OnChkVideoInput1() 
+void CSubDevicePage::OnChkVideoInput1()
 {
-	BOOL bInput = m_bInput1;
+	int bInput = m_bInput1;
 
 	UpdateData(TRUE);
 	if(bInput != m_bInput1) {
@@ -114,10 +114,10 @@ void CSubDevicePage::OnChkVideoInput1()
 	}
 }
 
-void CSubDevicePage::OnChkVideoInput2() 
+void CSubDevicePage::OnChkVideoInput2()
 {
-	BOOL bInput = m_bInput2;
-	
+	int bInput = m_bInput2;
+
 	UpdateData(TRUE);
 	if(bInput != m_bInput2) {
 		if(m_bInput2) {
@@ -140,10 +140,10 @@ void CSubDevicePage::OnChkVideoInput2()
 	}
 }
 
-void CSubDevicePage::OnChkVideoInput3() 
+void CSubDevicePage::OnChkVideoInput3()
 {
-	BOOL bInput = m_bInput3;
-	
+	int bInput = m_bInput3;
+
 	UpdateData(TRUE);
 	if(bInput != m_bInput3) {
 		if(m_bInput3) {
@@ -166,10 +166,10 @@ void CSubDevicePage::OnChkVideoInput3()
 	}
 }
 
-void CSubDevicePage::OnChkVideoInput4() 
+void CSubDevicePage::OnChkVideoInput4()
 {
-	BOOL bInput = m_bInput4;
-	
+	int bInput = m_bInput4;
+
 	UpdateData(TRUE);
 	if(bInput != m_bInput4) {
 		if(m_bInput4) {
@@ -192,7 +192,7 @@ void CSubDevicePage::OnChkVideoInput4()
 	}
 }
 
-BOOL CSubDevicePage::SetId(int nId)
+bool CSubDevicePage::SetId(int nId)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE		hSdk = pMainDlg->SdkHandle();
@@ -201,7 +201,7 @@ BOOL CSubDevicePage::SetId(int nId)
 	if(fTwGetSubDeviceHandle == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetSubDeviceDetail fTwGetSubDeviceDetail = (TF_TwGetSubDeviceDetail)GetProcAddress(hSdk, "TwGetSubDeviceDetail");
 	if(fTwGetSubDeviceDetail == NULL) {
 		return FALSE;
@@ -240,14 +240,14 @@ BOOL CSubDevicePage::SetId(int nId)
 	return TRUE;
 }
 
-BOOL CSubDevicePage::Apply()
+bool CSubDevicePage::Apply()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	COptionDlg* pParent  = (COptionDlg*)GetParent();
 
 	CString  strPath;
 	CIniFile iniFile;
-	
+
 	pMainDlg->GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 	strPath.ReleaseBuffer();
 	iniFile.Create(strPath + OPTION_FILE);
@@ -265,29 +265,29 @@ BOOL CSubDevicePage::Apply()
 	return pParent->LoadBoard(MAKEITEM(ITEM_SUBDEVICE, m_nId));
 }
 
-BOOL CSubDevicePage::Apply2()
+bool CSubDevicePage::Apply2()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwGetSubDeviceCount fTwGetSubDeviceCount = (TF_TwGetSubDeviceCount)GetProcAddress(hSdk, "TwGetSubDeviceCount");
 	if(fTwGetSubDeviceCount == NULL) {
 		return FALSE;
 	}
-	
+
 	int nDevices = fTwGetSubDeviceCount();
-	
+
 	CCopyToDlg dlg(ITEM_SUBDEVICE, nDevices);
 	if(dlg.DoModal() == IDOK) {
 		CString  strPath;
 		CIniFile iniFile;
 		int		 i;
 		COptionDlg* pParent  = (COptionDlg*)GetParent();
-		
+
 		pMainDlg->GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 		strPath.ReleaseBuffer();
 		iniFile.Create(strPath + OPTION_FILE);
-		
+
 		for(i=0; i<nDevices; i++) {
 			if(dlg.m_CopyTo[i]) {
 				strPath.Format(SECTION_SUBDEVICE, i);
@@ -298,10 +298,10 @@ BOOL CSubDevicePage::Apply2()
 				iniFile.WriteInt(strPath, KEY_COMPOSITE4, m_bInput4);
 			}
 		}
-		
+
 		pMainDlg->UninitSDK();
 		pMainDlg->InitSDK();
-		
+
 		return pParent->LoadBoard(MAKEITEM(ITEM_SUBDEVICE, m_nId));
 	}
 

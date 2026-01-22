@@ -68,8 +68,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 public:
-	BOOL LoadBoard(ULONG item);
-	static BOOL SelFolder(HWND hParent, CString &strFolder);
+	bool LoadBoard(ULONG item);
+	static bool SelFolder(HWND hParent, CString &strFolder);
 };
 
 //{{AFX_INSERT_LOCATION}}

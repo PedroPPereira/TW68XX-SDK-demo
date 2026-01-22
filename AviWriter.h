@@ -4,7 +4,7 @@
  *  All rights reserved.
  *
  *  @file 		AviWriter.h
- *  @brief		Ð´AVIÎÄ¼þµÄÀàCAviWriterÉùÃ÷
+ *  @brief		Ð´AVIï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½CAviWriterï¿½ï¿½ï¿½ï¿½
  *
  *  @version	0.1
  *  @author		liran
@@ -23,7 +23,7 @@
 #include <vfw.h>
 
 class CLockCS;
-class CAviWriter  
+class CAviWriter
 {
 public:
 	typedef struct tagVideoStreamInfo {
@@ -32,7 +32,7 @@ public:
 		ULONG frame_rate;
 		ULONG fccHandler;
 	}TVideoStreamInfo, *PVideoStreamInfo;
-	
+
 	typedef struct tagAudioStreamInfo {
 		WAVEFORMATEX wfx;
 		ULONG		 sample_size;
@@ -44,16 +44,16 @@ public:
 	CAviWriter();
 	virtual ~CAviWriter();
 
-	BOOL Open(LPCTSTR szFileName, PVideoStreamInfo vsi, PAudioStreamInfo asi);
+	bool Open(LPCTSTR szFileName);
+	bool Open(LPCTSTR szFileName, PVideoStreamInfo pVideoInfo, PAudioStreamInfo pAudioInfo);
 	VOID Close();
 	LONG WriteVideo(BYTE *pData, ULONG dwSize, ULONGLONG pts, ULONG duration);
 	LONG WriteAudio(BYTE *pData, ULONG dwSize);
 	LONG GetSize();
 
 protected:
-	BOOL Open(LPCTSTR szFileName);
-	BOOL CreateVideoStream(ULONG dwWidth, ULONG dwHeight, ULONG dwFrmRate, ULONG fccHandler);
-	BOOL CreateAudioStream(WAVEFORMATEX wfx, ULONG nSampleSize, ULONG fccHandler);
+	bool CreateVideoStream(ULONG dwWidth, ULONG dwHeight, ULONG dwFrmRate, ULONG fccHandler);
+	bool CreateAudioStream(WAVEFORMATEX wfx, ULONG nSampleSize, ULONG fccHandler);
 
 	PAVIFILE    m_pAviFile;
 	PAVISTREAM  m_pStreamV;
@@ -65,7 +65,7 @@ protected:
 	ULONG		m_iSamplesV;
 	ULONG		m_iSamplesA;
 	ULONG		m_iLength;
-	BOOL		m_bKeyFramed;
+	bool		m_bKeyFramed;
 	TCHAR		m_szFileName[MAX_PATH];
 	CrLockCS		m_csWrite;
 	static int  m_iAviRef;

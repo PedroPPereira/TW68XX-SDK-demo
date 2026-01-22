@@ -20,30 +20,30 @@ tw_malloc(size_t size,
 		   size_t alignment)
 {
 	BYTE *mem_ptr;
-	
+
 	if (!alignment) {
-		
+
 		/* We have not to satisfy any alignment */
 		if ((mem_ptr = (BYTE *) malloc(size + 1)) != NULL) {
-			
+
 			/* Store (mem_ptr - "real allocated memory") in *(mem_ptr-1) */
 			*mem_ptr = (BYTE)1;
-			
+
 			/* Return the mem_ptr pointer */
 			return ((void *)(mem_ptr+1));
 		}
 	} else {
 		BYTE *tmp;
-		
+
 		/* Allocate the required size memory + alignment so we
 		* can realign the data if necessary */
 		if ((tmp = (BYTE *) malloc(size + alignment)) != NULL) {
-			
+
 			/* Align the tmp pointer */
 			mem_ptr =
 				(BYTE *) ((long) (tmp + alignment - 1) &
 				(~(long) (alignment - 1)));
-			
+
 				/* Special case where malloc have already satisfied the alignment
 				* We must add alignment to mem_ptr because we must store
 				* (mem_ptr - tmp) in *(mem_ptr-1)
@@ -51,22 +51,22 @@ tw_malloc(size_t size,
 			* to a forbidden memory space */
 			if (mem_ptr == tmp)
 				mem_ptr += alignment;
-			
+
 				/* (mem_ptr - tmp) is stored in *(mem_ptr-1) so we are able to retrieve
 			* the real malloc block allocated and free it in xvid_free */
 			*(mem_ptr - 1) = (BYTE) (mem_ptr - tmp);
-			
+
 			/* Return the aligned pointer */
 			return ((void *)mem_ptr);
 		}
 	}
-	
+
 	return(NULL);
 }
 
 /*!
 ********************************************************************************************
-* \brief 
+* \brief
 *	  Free a previously 'xvid_malloc' allocated block. Does not free NULL references.
 *
 ********************************************************************************************
@@ -75,19 +75,19 @@ tw_malloc(size_t size,
 void
 tw_free(void *mem_ptr)
 {
-	
+
 	BYTE *ptr;
-	
+
 	if (mem_ptr == NULL)
 		return;
-	
+
 	/* Aligned pointer */
 	ptr = (BYTE*)mem_ptr;
-	
+
 	/* *(ptr - 1) holds the offset to the real allocated block
 	* we sub that offset os we free the real pointer */
 	ptr -= *(ptr - 1);
-	
+
 	/* Free the memory */
 	free(ptr);
 }
@@ -113,7 +113,7 @@ CChannel::~CChannel(void)
 	Close();
 }
 
-BOOL CChannel::Open(int width, int height, int pxlFormat, BOOL bY41P, BOOL bDeinterlace)
+bool CChannel::Open(int width, int height, int pxlFormat, bool bY41P, bool bDeinterlace)
 {
 	if(FAILED(CSurface::Create(m_vOut.GetDDraw(), width, height, pxlFormat))) {
 		//return FALSE;
@@ -139,10 +139,10 @@ void CChannel::Close()
 	}
 }
 
-void CChannel::EnableDeinterlace(BOOL bEnable)
+void CChannel::EnableDeinterlace(bool bEnable)
 {
 	if(bEnable) {
-		BOOL bY41P = (m_nPixelFormat==PIX_FMT_Y41P);
+		bool bY41P = (m_nPixelFormat==PIX_FMT_Y41P);
 		if(bY41P) {
 			bEnable = DISPLAY_Y41P_TO_YUY2;
 		}
@@ -178,7 +178,7 @@ CVideoOut* CChannel::InitRender()
 	}
 
 	//m_aOut.Init(AUDIO_SAMPLE_RATE, 1, AUDIO_SAMPLE_BIT);
-	
+
 	return &m_vOut;
 }
 
@@ -198,7 +198,7 @@ void CChannel::UninitSound()
 	m_aOut.Uninit();
 }
 
-BOOL CChannel::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts, PVOID ctx)
+bool CChannel::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts, PVOID ctx)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)ctx;
 	if(m_nSnap > 0) {
@@ -235,7 +235,7 @@ BOOL CChannel::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts, 
 			}
 			rawFile.Close();
 		}
-		
+
 		/*
 		 * write video raw data to bmp file
 		 */
@@ -319,7 +319,7 @@ BOOL CChannel::OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts, 
 	return TRUE;
 }
 
-BOOL CChannel::OnAudioStream(VOID *DataBuf, LONG Length, __int64 pts)
+bool CChannel::OnAudioStream(VOID *DataBuf, LONG Length, __int64 pts)
 {
 	if(m_bSound) {
 		m_aOut.Play((PBYTE)DataBuf, Length);
@@ -332,17 +332,17 @@ BOOL CChannel::OnAudioStream(VOID *DataBuf, LONG Length, __int64 pts)
 		m_aFrameData.pData= DataBuf;
 		SetEvent(DataEvent());
 	}
-	
+
 //	TRACE("audio buf %08X\n", DataBuf);
 
 	return TRUE;
 }
 
-void CChannel::ShowVideo(BOOL bShow)
+void CChannel::ShowVideo(bool bShow)
 {
-	ShowWindow(bShow?SW_SHOW:SW_HIDE); 
+	ShowWindow(bShow?SW_SHOW:SW_HIDE);
 	ShowTitle(bShow);
-	m_bVisible=bShow; 
+	m_bVisible=bShow;
 	if(!bShow) {
 		ShowBorder(bShow);
 	}
@@ -357,7 +357,7 @@ void CChannel::UpdateStatus()
 	m_nFrames = 0;
 }
 
-BOOL CChannel::Save(BOOL bSave, ULONG nFrameRate)
+bool CChannel::Save(bool bSave, ULONG nFrameRate)
 {
 	if(m_bSaving==bSave) {
 		return TRUE;
@@ -371,7 +371,7 @@ BOOL CChannel::Save(BOOL bSave, ULONG nFrameRate)
 		CString  strPath, strTemp;
 		CIniFile iniFile;
 		CTime	 tNow;
-		
+
 		pMainDlg->GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 		strPath.ReleaseBuffer();
 		iniFile.Create(strPath + OPTION_FILE);
@@ -418,7 +418,7 @@ BOOL CChannel::Save(BOOL bSave, ULONG nFrameRate)
 		CAviWriter::Close();
 	}
 	m_bSaving = bSave;
-	
+
 	return TRUE;
 }
 

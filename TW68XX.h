@@ -1,17 +1,17 @@
-// TW68XX.h : PROJECT_NAME Ó¦ÓÃ³ÌÐòµÄÖ÷Í·ÎÄ¼þ
+// TW68XX.h : PROJECT_NAME Ó¦ï¿½Ã³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í·ï¿½Ä¼ï¿½
 //
 
 #pragma once
 
 #ifndef __AFXWIN_H__
-	#error "ÔÚ°üº¬´ËÎÄ¼þÖ®Ç°°üº¬¡°stdafx.h¡±ÒÔÉú³É PCH ÎÄ¼þ"
+	#error "ï¿½Ú°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½Ö®Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½stdafx.hï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ PCH ï¿½Ä¼ï¿½"
 #endif
 
-#include "resource.h"		// Ö÷·ûºÅ
+#include "resource.h"		// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 
 // CTW68XXApp:
-// ÓÐ¹Ø´ËÀàµÄÊµÏÖ£¬Çë²ÎÔÄ TW68XX.cpp
+// ï¿½Ð¹Ø´ï¿½ï¿½ï¿½ï¿½Êµï¿½Ö£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ TW68XX.cpp
 //
 
 class CTW68XXApp : public CWinApp
@@ -19,12 +19,12 @@ class CTW68XXApp : public CWinApp
 public:
 	CTW68XXApp();
 
-// ÖØÐ´
+// ï¿½ï¿½Ð´
 	public:
 	virtual BOOL InitInstance();
 	virtual int ExitInstance(); // return app exit code
 
-// ÊµÏÖ
+// Êµï¿½ï¿½
 
 	DECLARE_MESSAGE_MAP()
 };

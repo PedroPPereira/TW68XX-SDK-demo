@@ -36,8 +36,8 @@ protected:
 public:
 	virtual ~CBorder();
 
-	BOOL CreateWnd(CWnd* pParentWnd, int bsType, COLORREF color);
-	BOOL MoveTo(CRect rc);
+	bool CreateWnd(CWnd* pParentWnd, int bsType, COLORREF color);
+	bool MoveTo(CRect rc);
 
 	// Generated message map functions
 protected:

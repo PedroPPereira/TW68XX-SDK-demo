@@ -111,49 +111,49 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CChannelPage message handlers
 
-void CChannelPage::OnCancel() 
+void CChannelPage::OnCancel()
 {
 }
 
-void CChannelPage::OnOK() 
+void CChannelPage::OnOK()
 {
 }
 
-BOOL CChannelPage::SetId(int nId)
+bool CChannelPage::SetId(int nId)
 {
 	m_nId = nId;
 
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwChannelOpen fTwChannelOpen = (TF_TwChannelOpen)GetProcAddress(hSdk, "TwChannelOpen");
 	if(fTwChannelOpen == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetVideoPara fTwGetVideoPara = (TF_TwGetVideoPara)GetProcAddress(hSdk, "TwGetVideoPara");
 	if(fTwGetVideoPara == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetChannelCount fTwGetChannelCount = (TF_TwGetChannelCount)GetProcAddress(hSdk, "TwGetChannelCount");
 	if(fTwGetChannelCount == NULL) {
 		return FALSE;
 	}
-	
+
 	int nChannel = fTwGetChannelCount();
 	if(m_nId >= nChannel) {
 		return FALSE;
 	}
-	
+
 	HANDLE hChannel = fTwChannelOpen(m_nId);
 	if(hChannel == NULL) {
 		return FALSE;
 	}
-	
+
 	CString  strPath;
 	CIniFile iniFile;
-	
+
 	pMainDlg->GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 	strPath.ReleaseBuffer();
 	iniFile.Create(strPath + OPTION_FILE);
@@ -283,7 +283,7 @@ BOOL CChannelPage::SetId(int nId)
 		GetDlgItem(IDC_CHECK_AUDIO)->EnableWindow(chlDesc.nAudio);
 		hSubDev = fTwGetSubDeviceHandle(chlDesc.nSubDeviceId);
 		if(fTwGetSubDeviceDetail(hSubDev, &subDesc)) {
-			BOOL bField2 = subDesc.bField2;
+			bool bField2 = subDesc.bField2;
 			if(bField2) {
 				fTwGetVideoPara(hChannel, vpPixelFormat2, &nValue);
 				switch(nValue) {
@@ -370,13 +370,13 @@ BOOL CChannelPage::SetId(int nId)
 	return TRUE;
 }
 
-BOOL CChannelPage::DoApply(int nId) 
+bool CChannelPage::DoApply(int nId)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	CString  strPath;
 	CIniFile iniFile;
-	
+
 	pMainDlg->GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 	strPath.ReleaseBuffer();
 	iniFile.Create(strPath + OPTION_FILE);
@@ -387,7 +387,7 @@ BOOL CChannelPage::DoApply(int nId)
 	if(fTwChannelOpen == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwSetVideoPara fTwSetVideoPara = (TF_TwSetVideoPara)GetProcAddress(hSdk, "TwSetVideoPara");
 	if(fTwSetVideoPara == NULL) {
 		return FALSE;
@@ -480,7 +480,7 @@ BOOL CChannelPage::DoApply(int nId)
 			nPixelFormat = vpfRGB24;
 			break;
 		}
-		
+
 		fTwSetVideoPara(hChannel, vpPixelFormat2, nPixelFormat);
 		fTwSetVideoPara(hChannel, vpWidth2, m_nWidth2);
 		fTwSetVideoPara(hChannel, vpHeight2, m_nHeight2);
@@ -502,12 +502,12 @@ BOOL CChannelPage::DoApply(int nId)
 	return pMainDlg->StartChannel(nId, m_bAudio, m_bDeinterlace);
 }
 
-BOOL CChannelPage::Apply()
+bool CChannelPage::Apply()
 {
 	return DoApply(m_nId);
 }
 
-BOOL CChannelPage::Apply2()
+bool CChannelPage::Apply2()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
@@ -550,7 +550,7 @@ BOOL CChannelPage::Apply2()
 	return TRUE;
 }
 
-void CChannelPage::OnRadioPal() 
+void CChannelPage::OnRadioPal()
 {
 	UpdateData(TRUE);
 
@@ -581,17 +581,17 @@ void CChannelPage::OnRadioPal()
 		m_nHeight2 = 288;
 		break;
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioNtsc() 
+void CChannelPage::OnRadioNtsc()
 {
 	UpdateData(TRUE);
-	
+
 	m_nFrameRate = (m_nFrameRate==25) ? 30 : m_nFrameRate;
 	m_nFrameRate2= (m_nFrameRate2==25) ? 30 : m_nFrameRate2;
-	
+
 	if(m_nVideoSize < 0) {
 		m_nHeight = min(m_nHeight, 480);
 	}
@@ -610,7 +610,7 @@ void CChannelPage::OnRadioNtsc()
 			m_nHeight = 480;
 		}
 	}
-	
+
 	if(m_nVideoSize2 < 0) {
 		m_nHeight2 = min(m_nHeight2, 240);
 	}
@@ -626,65 +626,65 @@ void CChannelPage::OnRadioNtsc()
 			break;
 		}
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioQcif() 
+void CChannelPage::OnRadioQcif()
 {
 	UpdateData(TRUE);
 
 	m_nWidth = 176;
 	m_nHeight= (m_nStandard==0) ? 144 : 120;
-	
+
 	GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(FALSE);
 	GetDlgItem(IDC_CHECK_OPTMIZECIF)->EnableWindow(FALSE);
 	if(!m_bField2) {
 		GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(TRUE);
 		GetDlgItem(IDC_RADIO_ODD)->EnableWindow(TRUE);
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioQvga() 
+void CChannelPage::OnRadioQvga()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth = 320;
 	m_nHeight= 240;
-	
+
 	GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(m_bOptimizeCIF==TRUE);
 	if(!m_bField2) {
 		GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(TRUE);
 		GetDlgItem(IDC_RADIO_ODD)->EnableWindow(TRUE);
 		GetDlgItem(IDC_CHECK_OPTMIZECIF)->EnableWindow(!m_bSwitch);
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioCif() 
+void CChannelPage::OnRadioCif()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth = 352;
 	m_nHeight= (m_nStandard==0) ? 288 : 240;
-	
+
 	GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(m_bOptimizeCIF==TRUE);
 	if(!m_bField2) {
 		GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(TRUE);
 		GetDlgItem(IDC_RADIO_ODD)->EnableWindow(TRUE);
 		GetDlgItem(IDC_CHECK_OPTMIZECIF)->EnableWindow(!m_bSwitch);
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadio2cif() 
+void CChannelPage::OnRadio2cif()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth = 704;
 	m_nHeight= (m_nStandard==0) ? 288 : 240;
 
@@ -694,17 +694,17 @@ void CChannelPage::OnRadio2cif()
 		GetDlgItem(IDC_RADIO_ODD)->EnableWindow(TRUE);
 		GetDlgItem(IDC_CHECK_OPTMIZECIF)->EnableWindow(!m_bSwitch);
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioVga() 
+void CChannelPage::OnRadioVga()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth = 640;
 	m_nHeight= 480;
-	
+
 	GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(FALSE);
 	GetDlgItem(IDC_RADIO_ODD)->EnableWindow(FALSE);
 	GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(TRUE);
@@ -713,13 +713,13 @@ void CChannelPage::OnRadioVga()
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadio4cif() 
+void CChannelPage::OnRadio4cif()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth = 704;
 	m_nHeight= (m_nStandard==0) ? 576 : 480;
-	
+
 	GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(FALSE);
 	GetDlgItem(IDC_RADIO_ODD)->EnableWindow(FALSE);
 	GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(TRUE);
@@ -728,39 +728,39 @@ void CChannelPage::OnRadio4cif()
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioHalfd1() 
+void CChannelPage::OnRadioHalfd1()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth = 720;
 	m_nHeight= (m_nStandard==0) ? 288 : 240;
-	
+
 	if(!m_bField2) {
 		GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(TRUE);
 		GetDlgItem(IDC_RADIO_ODD)->EnableWindow(TRUE);
 		GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(m_bOptimizeCIF==TRUE);
 		GetDlgItem(IDC_CHECK_OPTMIZECIF)->EnableWindow(!m_bSwitch);
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioD1() 
+void CChannelPage::OnRadioD1()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth = 720;
 	m_nHeight= (m_nStandard==0) ? 576 : 480;
-	
+
 	GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(FALSE);
 	GetDlgItem(IDC_RADIO_ODD)->EnableWindow(FALSE);
 	GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(TRUE);
 	GetDlgItem(IDC_CHECK_OPTMIZECIF)->EnableWindow(FALSE);
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnChangeEditHeight() 
+void CChannelPage::OnChangeEditHeight()
 {
 	UpdateData(TRUE);
 
@@ -824,7 +824,7 @@ void CChannelPage::OnChangeEditHeight()
 	}
 
 	if(!m_bField2) {
-		BOOL bEnable = (m_nStandard == 0) ? (m_nHeight>288) : (m_nHeight>240);
+		bool bEnable = (m_nStandard == 0) ? (m_nHeight>288) : (m_nHeight>240);
 		GetDlgItem(IDC_RADIO_EVEN)->EnableWindow(bEnable);
 		GetDlgItem(IDC_RADIO_ODD)->EnableWindow(bEnable);
 		GetDlgItem(IDC_CHECK_DEINTERLACE)->EnableWindow(bEnable && !m_bSwitch);
@@ -834,7 +834,7 @@ void CChannelPage::OnChangeEditHeight()
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnChangeEditWidth() 
+void CChannelPage::OnChangeEditWidth()
 {
 	UpdateData(TRUE);
 
@@ -884,65 +884,65 @@ void CChannelPage::OnChangeEditWidth()
 			m_nVideoSize = -1;
 		}
 	}
-	
+
 	UpdateData(FALSE);
 }
 
 
-void CChannelPage::OnRadioQcif2() 
+void CChannelPage::OnRadioQcif2()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth2 = 176;
 	m_nHeight2= (m_nStandard==0) ? 144 : 120;
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioQvga2() 
+void CChannelPage::OnRadioQvga2()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth2 = 320;
 	m_nHeight2= 240;
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioCif2() 
+void CChannelPage::OnRadioCif2()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth2 = 352;
 	m_nHeight2= (m_nStandard==0) ? 288 : 240;
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadio2cif2() 
+void CChannelPage::OnRadio2cif2()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth2 = 704;
 	m_nHeight2= (m_nStandard==0) ? 288 : 240;
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioHalfd12() 
+void CChannelPage::OnRadioHalfd12()
 {
 	UpdateData(TRUE);
-	
+
 	m_nWidth2 = 720;
 	m_nHeight2= (m_nStandard==0) ? 288 : 240;
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnChangeEditHeight2() 
+void CChannelPage::OnChangeEditHeight2()
 {
 	UpdateData(TRUE);
-	
+
 	if(m_nStandard == 0) {
 		if((m_nWidth2 == 176) && (m_nHeight2==144)) {
 			m_nVideoSize2 = 0;
@@ -983,14 +983,14 @@ void CChannelPage::OnChangeEditHeight2()
 			m_nVideoSize2 = -1;
 		}
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnChangeEditWidth2() 
+void CChannelPage::OnChangeEditWidth2()
 {
 	UpdateData(TRUE);
-	
+
 	if(m_nStandard == 0) {
 		if((m_nWidth2 == 176) && (m_nHeight2==144)) {
 			m_nVideoSize2 = 0;
@@ -1031,11 +1031,11 @@ void CChannelPage::OnChangeEditWidth2()
 			m_nVideoSize2 = -1;
 		}
 	}
-	
+
 	UpdateData(FALSE);
 }
 
-void CChannelPage::EnableField2(BOOL bEnable, BOOL b4Cif, BOOL bSwitch)
+void CChannelPage::EnableField2(bool bEnable, bool b4Cif, bool bSwitch)
 {
 	//GetDlgItem(IDC_RADIO_YUY2_2)->EnableWindow(bEnable);
 	//GetDlgItem(IDC_RADIO_YV12_2)->EnableWindow(bEnable);
@@ -1066,104 +1066,104 @@ void CChannelPage::EnableField2(BOOL bEnable, BOOL b4Cif, BOOL bSwitch)
 	m_bSwitch = bSwitch;
 }
 
-void CChannelPage::OnRadioYv12() 
+void CChannelPage::OnRadioYv12()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat2 = m_nPixelFormat;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioYv122() 
+void CChannelPage::OnRadioYv122()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat = m_nPixelFormat2;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioYuy2() 
+void CChannelPage::OnRadioYuy2()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat2 = m_nPixelFormat;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioYuy22() 
+void CChannelPage::OnRadioYuy22()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat = m_nPixelFormat2;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioRgb555() 
+void CChannelPage::OnRadioRgb555()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat2 = m_nPixelFormat;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioRgb565() 
+void CChannelPage::OnRadioRgb565()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat2 = m_nPixelFormat;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioRgb24() 
+void CChannelPage::OnRadioRgb24()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat2 = m_nPixelFormat;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnRadioY41p() 
+void CChannelPage::OnRadioY41p()
 {
 	UpdateData(TRUE);
 	m_nPixelFormat2 = m_nPixelFormat;
 	UpdateData(FALSE);
 }
 
-void CChannelPage::OnBtnStartchannel() 
+void CChannelPage::OnBtnStartchannel()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwChannelOpen fTwChannelOpen = (TF_TwChannelOpen)GetProcAddress(hSdk, "TwChannelOpen");
 	if(fTwChannelOpen == NULL) {
 		return;
 	}
-	
+
 	TF_TwStartVideoCapture fTwStartVideoCapture = (TF_TwStartVideoCapture)GetProcAddress(hSdk, "TwStartVideoCapture");
 	if(fTwStartVideoCapture == NULL) {
 		return;
 	}
-	
+
 	HANDLE hChannel = fTwChannelOpen(m_nId);
 	if(hChannel == NULL) {
 		return;
 	}
-	
+
 	fTwStartVideoCapture(hChannel);
 }
 
-void CChannelPage::OnBtnStopchannel() 
+void CChannelPage::OnBtnStopchannel()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwChannelOpen fTwChannelOpen = (TF_TwChannelOpen)GetProcAddress(hSdk, "TwChannelOpen");
 	if(fTwChannelOpen == NULL) {
 		return;
 	}
-	
+
 	TF_TwStopVideoCapture fTwStopVideoCapture = (TF_TwStopVideoCapture)GetProcAddress(hSdk, "TwStopVideoCapture");
 	if(fTwStopVideoCapture == NULL) {
 		return;
 	}
-	
+
 	HANDLE hChannel = fTwChannelOpen(m_nId);
 	if(hChannel == NULL) {
 		return;
 	}
-	
+
 	fTwStopVideoCapture(hChannel);
 }

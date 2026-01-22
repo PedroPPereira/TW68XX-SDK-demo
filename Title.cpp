@@ -48,10 +48,10 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CTitle message handlers
 
-BOOL CTitle::CreateWnd(CWnd* pParentWnd, COLORREF color)
+bool CTitle::CreateWnd(CWnd* pParentWnd, COLORREF color)
 {
 	m_bkBrush.CreateSolidBrush(color);
-	
+
 	if(!Create(IDD_BORDER_DIALOG, pParentWnd)) {
 		return FALSE;
 	}
@@ -60,7 +60,7 @@ BOOL CTitle::CreateWnd(CWnd* pParentWnd, COLORREF color)
 	CString  strTitle;
 	CSize	 siz;
 	CRect	 rc;
-	
+
 	strTitle.Format(IDS_TITLE, 0, 0);
 	siz = dc.GetTextExtent(strTitle);
 	GetWindowRect(&rc);
@@ -71,20 +71,20 @@ BOOL CTitle::CreateWnd(CWnd* pParentWnd, COLORREF color)
 	return TRUE;
 }
 
-HBRUSH CTitle::CtlColor(CDC* pDC, UINT nCtlColor) 
+HBRUSH CTitle::CtlColor(CDC* pDC, UINT nCtlColor)
 {
 	return m_bkBrush;
 }
 
-void CTitle::OnOK() 
+void CTitle::OnOK()
 {
 }
 
-void CTitle::OnCancel() 
+void CTitle::OnCancel()
 {
 }
 
-void CTitle::OnPaint() 
+void CTitle::OnPaint()
 {
 	CPaintDC dc(this); // device context for painting
 

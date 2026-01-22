@@ -12,9 +12,9 @@ public:
 	COptionPage(UINT nIDTemplate, CWnd* pParentWnd = NULL) : CDialog(nIDTemplate, pParentWnd) {}
 	virtual ~COptionPage() {}
 
-	virtual BOOL SetId(int nId) = 0;
-	virtual BOOL Apply() = 0;
-	virtual BOOL Apply2() = 0;
+	virtual bool SetId(int nId) = 0;
+	virtual bool Apply() = 0;
+	virtual bool Apply2() = 0;
 
 protected:
 	int m_nId;

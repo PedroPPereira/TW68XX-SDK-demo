@@ -1,6 +1,6 @@
 //////////////////////////////////////////////////////////////////////
 // WavePacket.cpp: implementation of the CWavePacket class.
-// ÒôÆµÖ¡
+// ï¿½ï¿½ÆµÖ¡
 //////////////////////////////////////////////////////////////////////
 
 #include "stdafx.h"
@@ -29,29 +29,29 @@ CWavePacket::~CWavePacket()
 //---------------------------------------------------------------
 // Append Buffer
 //---------------------------------------------------------------
-BOOL CWavePacket::Initialize(PBYTE pBuff, ULONG len)
+bool CWavePacket::Initialize(PBYTE pBuff, ULONG len)
 {
-	if((m_pBuff != NULL) || (pBuff == NULL)) { 
-		return FALSE; 
+	if((m_pBuff != NULL) || (pBuff == NULL)) {
+		return FALSE;
 	}
-	
+
 	m_hdr.lpData = (LPSTR)pBuff;
 	m_pBuff = pBuff;
 	m_isAlloc = FALSE;
-	
+
 	memset(m_pBuff, 0, len);
 	m_bufLen = len;
-	
+
 	return TRUE;
 }
 
 //---------------------------------------------------------------
-// ·ÖÅäÄÚ´æ
+// ï¿½ï¿½ï¿½ï¿½ï¿½Ú´ï¿½
 //---------------------------------------------------------------
-BOOL CWavePacket::Initialize(ULONG len)
+bool CWavePacket::Initialize(ULONG len)
 {
-	if(m_pBuff != NULL) { 
-		return FALSE; 
+	if(m_pBuff != NULL) {
+		return FALSE;
 	}
 
 	m_pBuff = (PBYTE)VirtualAlloc(NULL, len, MEM_RESERVE|MEM_COMMIT, PAGE_READWRITE);
@@ -69,7 +69,7 @@ BOOL CWavePacket::Initialize(ULONG len)
 }
 
 //---------------------------------------------------------------
-// ÊÍ·ÅÄÚ´æ
+// ï¿½Í·ï¿½ï¿½Ú´ï¿½
 //---------------------------------------------------------------
 void CWavePacket::Invalidate()
 {

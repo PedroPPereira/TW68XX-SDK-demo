@@ -4,7 +4,7 @@
  *  All rights reserved.
  *
  *  @file 		AviWriter.cpp
- *  @brief		Ð´AVIÎÄ¼þµÄÀàCAviWriterÊµÏÖ
+ *  @brief		Ð´AVIï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½CAviWriterÊµï¿½ï¿½
  *
  *  @version	0.1
  *  @author		liran
@@ -26,9 +26,9 @@ int CAviWriter::m_iAviRef = 0;
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-/** 
+/**
  ***************************************************************************************
- *  ¹¹Ôìº¯Êý
+ *  ï¿½ï¿½ï¿½ìº¯ï¿½ï¿½
  ***************************************************************************************
  */
 CAviWriter::CAviWriter() :
@@ -45,9 +45,9 @@ m_iFramesCnt(0),m_iLength(0)
 	m_iAviRef++;
 }
 
-/** 
+/**
  ***************************************************************************************
- *  Îö¹¹º¯Êý
+ *  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
  ***************************************************************************************
  */
 CAviWriter::~CAviWriter()
@@ -60,20 +60,20 @@ CAviWriter::~CAviWriter()
 	}
 }
 
-/** 
+/**
  ***************************************************************************************
- *  ´ò¿ªÎÄ¼þ
- *  @param[in] szFileName ÎÄ¼þÃû
- *  @param[in] vsi ÊÓÆµÁ÷ÐÅÏ¢£¬Èç¹ûÎªNULL±íÊ¾Ã»ÓÐÊÓÆµÁ÷
- *  @param[in] asi ÒôÆµÁ÷ÐÅÏ¢£¬Èç¹ûÎªNULL±íÊ¾Ã»ÓÐÒôÆµÁ÷
- *  @return ³É¹¦·µ»ØTRUE£¬·ñÔòFALSE
+ *  ï¿½ï¿½ï¿½Ä¼ï¿½
+ *  @param[in] szFileName ï¿½Ä¼ï¿½ï¿½ï¿½
+ *  @param[in] vsi ï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½ï¿½ÎªNULLï¿½ï¿½Ê¾Ã»ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½
+ *  @param[in] asi ï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½ï¿½ÎªNULLï¿½ï¿½Ê¾Ã»ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½
+ *  @return ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½TRUEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FALSE
  *
- *  @pre \e szFileName±äÁ¿±ØÐëÊÇÓÐÐ§µÄÂ·¾¶+ÎÄ¼þÃû£¬²»ÄÜÎªNULL
- *  @note ÎÄ¼þ´ò¿ª³É¹¦ºó£¬²»ÓÃÊ±ÐèÒªClose
+ *  @pre \e szFileNameï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½Â·ï¿½ï¿½+ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎªNULL
+ *  @note ï¿½Ä¼ï¿½ï¿½ò¿ª³É¹ï¿½ï¿½ó£¬²ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ÒªClose
  *  @see ::WriteVideo ::WriteAudio ::Close
  ***************************************************************************************
  */
-BOOL CAviWriter::Open(LPCTSTR szFileName, PVideoStreamInfo vsi, PAudioStreamInfo asi)
+bool CAviWriter::Open(LPCTSTR szFileName, PVideoStreamInfo vsi, PAudioStreamInfo asi)
 {
 	CrScopedLock autoLock(&m_csWrite);
 
@@ -84,7 +84,7 @@ BOOL CAviWriter::Open(LPCTSTR szFileName, PVideoStreamInfo vsi, PAudioStreamInfo
 	if((vsi!=NULL) && !CreateVideoStream(vsi->width, vsi->height, vsi->frame_rate, vsi->fccHandler)) {
 		return FALSE;
 	}
-	
+
 	if((asi!=NULL) && !CreateAudioStream(asi->wfx, asi->sample_size, asi->fccHandler)) {
 		return FALSE;
 	}
@@ -92,39 +92,39 @@ BOOL CAviWriter::Open(LPCTSTR szFileName, PVideoStreamInfo vsi, PAudioStreamInfo
 	return TRUE;
 }
 
-/** 
+/**
  ***************************************************************************************
- *  ´ò¿ªÎÄ¼þ
- *  @param[in] szFileName ÎÄ¼þÃû
- *  @return ³É¹¦·µ»ØTRUE£¬·ñÔòFALSE
+ *  ï¿½ï¿½ï¿½Ä¼ï¿½
+ *  @param[in] szFileName ï¿½Ä¼ï¿½ï¿½ï¿½
+ *  @return ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½TRUEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FALSE
  *
- *  @pre \e szFileName±äÁ¿±ØÐëÊÇÓÐÐ§µÄÂ·¾¶+ÎÄ¼þÃû£¬²»ÄÜÎªNULL
- *  @note ÎÄ¼þ´ò¿ª³É¹¦ºó£¬²»ÓÃÊ±ÐèÒªClose
+ *  @pre \e szFileNameï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð§ï¿½ï¿½Â·ï¿½ï¿½+ï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎªNULL
+ *  @note ï¿½Ä¼ï¿½ï¿½ò¿ª³É¹ï¿½ï¿½ó£¬²ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ÒªClose
  *  @see ::WriteVideo ::WriteAudio ::Close
  ***************************************************************************************
  */
-inline BOOL CAviWriter::Open(LPCTSTR szFileName)
+inline bool CAviWriter::Open(LPCTSTR szFileName)
 {
 	if(m_pAviFile != NULL) {
 		return FALSE;
 	}
-	
+
 	m_iLastPtsV = 0;
 	m_iSamplesA= m_iSamplesV = 0;
 	m_pStreamA = m_pStreamV  =NULL;
 	m_iLength  = m_iFramesCnt= 0;
 	m_bKeyFramed = FALSE;
-	
-	/*Í¬²½±äÁ¿³õÊ¼»¯½áÊø*/
+
+	/*Í¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½*/
 	ZeroMemory(m_szFileName, MAX_PATH*sizeof(TCHAR));
 	lstrcpy(m_szFileName, szFileName);
-	
+
 	return (AVIFileOpen(&m_pAviFile, szFileName, OF_CREATE|OF_WRITE|OF_SHARE_DENY_WRITE, NULL)==0);
 }
 
-/** 
+/**
  ***************************************************************************************
- *  ¹Ø±ÕÎÄ¼þ
+ *  ï¿½Ø±ï¿½ï¿½Ä¼ï¿½
  *
  *  @see ::WriteVideo ::WriteAudio ::Open
  ***************************************************************************************
@@ -132,7 +132,7 @@ inline BOOL CAviWriter::Open(LPCTSTR szFileName)
 VOID CAviWriter::Close()
 {
 	CrScopedLock autoLock(&m_csWrite);
-	
+
 	if(m_pStreamV) {
 		AVIStreamRelease(m_pStreamV);
 		m_pStreamV = NULL;
@@ -147,31 +147,31 @@ VOID CAviWriter::Close()
 	}
 }
 
-/** 
+/**
  ***************************************************************************************
- *  ´´½¨ÊÓÆµÁ÷
- *  @param[in] dwWidthÊÓÆµÍ¼Ïñ¿í¶È
- *  @param[in] dwHeightÊÓÆµÍ¼Ïñ¸ß¶È
- *  @param[in] dwFrmRateÊÓÆµÍ¼ÏñÖ¡ÂÊ
- *  @param[in] fccHandlerÊÓÆµ±àÂëÆ÷FOURCC
- *  @return ³É¹¦·µ»ØTRUE£¬·ñÔòFALSE
+ *  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½
+ *  @param[in] dwWidthï¿½ï¿½ÆµÍ¼ï¿½ï¿½ï¿½ï¿½ï¿½
+ *  @param[in] dwHeightï¿½ï¿½ÆµÍ¼ï¿½ï¿½ß¶ï¿½
+ *  @param[in] dwFrmRateï¿½ï¿½ÆµÍ¼ï¿½ï¿½Ö¡ï¿½ï¿½
+ *  @param[in] fccHandlerï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FOURCC
+ *  @return ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½TRUEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FALSE
  *
- *  @pre \e ÎÄ¼þ´ò¿ª³É¹¦ºó²ÅÄÜµ÷ÓÃ¸Ãº¯Êý
+ *  @pre \e ï¿½Ä¼ï¿½ï¿½ò¿ª³É¹ï¿½ï¿½ï¿½ï¿½ï¿½Üµï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½
  *  @see ::Open ::CreateAudioStream ::WriteVideo ::WriteAudio ::Close
  ***************************************************************************************
  */
-inline BOOL CAviWriter::CreateVideoStream(ULONG dwWidth, ULONG dwHeight, ULONG dwFrmRate, ULONG fccHandler)
+inline bool CAviWriter::CreateVideoStream(ULONG dwWidth, ULONG dwHeight, ULONG dwFrmRate, ULONG fccHandler)
 {
 	if((m_pAviFile==NULL) || (m_pStreamV!=NULL)) {
 		return FALSE;
 	}
 	if(dwFrmRate != 0) m_iFrameRate=dwFrmRate;
-	
+
 	AVISTREAMINFO aviStreamInfo;	/*AVIStreamHeader aviStreamInfo;*/
 	BITMAPINFOHEADER bmiHeader;
 	ZeroMemory(&aviStreamInfo,sizeof(AVISTREAMINFO));
 	ZeroMemory(&bmiHeader,sizeof(BITMAPINFOHEADER));
-	
+
 	aviStreamInfo.fccType				= streamtypeVIDEO;//mmioFOURCC('v','i','d','s');
 	aviStreamInfo.fccHandler			= fccHandler;
 	aviStreamInfo.dwRate				= m_iFrameRate;
@@ -182,7 +182,7 @@ inline BOOL CAviWriter::CreateVideoStream(ULONG dwWidth, ULONG dwHeight, ULONG d
 	aviStreamInfo.rcFrame.right			= dwWidth;
 	aviStreamInfo.rcFrame.bottom		= dwHeight;
 	aviStreamInfo.dwQuality				= -1;
-	
+
 	if(AVIFileCreateStream(m_pAviFile, &m_pStreamV, &aviStreamInfo) != 0) {
 		return FALSE;
 	}
@@ -199,30 +199,30 @@ inline BOOL CAviWriter::CreateVideoStream(ULONG dwWidth, ULONG dwHeight, ULONG d
 		m_pStreamV = NULL;
 		return FALSE;
 	}
-	
+
 	return TRUE;
 }
 
-/** 
+/**
  ***************************************************************************************
- *  ´´½¨ÒôÆµÁ÷
- *  @param[in] wfxÒôÆµÁ÷¸ñÊ½
- *  @param[in] nSampleSizeÒ»¸öÒôÆµ°ü´óÐ¡
- *  @param[in] fccHandlerÒôÆµ±àÂëÆ÷FOURCC
- *  @return ³É¹¦·µ»ØTRUE£¬·ñÔòFALSE
+ *  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½
+ *  @param[in] wfxï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½Ê½
+ *  @param[in] nSampleSizeÒ»ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½Ð¡
+ *  @param[in] fccHandlerï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FOURCC
+ *  @return ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½TRUEï¿½ï¿½ï¿½ï¿½ï¿½ï¿½FALSE
  *
- *  @pre \e ÎÄ¼þ´ò¿ª³É¹¦ºó²ÅÄÜµ÷ÓÃ¸Ãº¯Êý
+ *  @pre \e ï¿½Ä¼ï¿½ï¿½ò¿ª³É¹ï¿½ï¿½ï¿½ï¿½ï¿½Üµï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½
  *  @see ::Open ::CreateVideoStream ::WriteVideo ::WriteAudio ::Close
  ***************************************************************************************
  */
-inline BOOL CAviWriter::CreateAudioStream(WAVEFORMATEX wfx, ULONG nSampleSize, ULONG fccHandler)
+inline bool CAviWriter::CreateAudioStream(WAVEFORMATEX wfx, ULONG nSampleSize, ULONG fccHandler)
 {
 	if((m_pAviFile==NULL) || (m_pStreamA!=NULL)) {
 		return FALSE;
 	}
-	
+
 	AVISTREAMINFO aviStreamInfo;	/*AVIStreamHeader aviStreamInfo;*/
-	
+
 	ZeroMemory(&aviStreamInfo,sizeof(AVISTREAMINFO));
 	aviStreamInfo.fccType		= streamtypeAUDIO;
 	aviStreamInfo.fccHandler	= fccHandler;
@@ -249,23 +249,23 @@ inline BOOL CAviWriter::CreateAudioStream(WAVEFORMATEX wfx, ULONG nSampleSize, U
 			m_pStreamA = NULL;
 		}
 	}
-	
-	return TRUE;	
+
+	return TRUE;
 }
 
-/** 
+/**
  ***************************************************************************************
- *  Ð´ÊÓÆµÖ¡µ½ÎÄ¼þ
- *  @param[in] pDataÖ¸ÏòÊÓÆµÍ¼ÏñÊý¾Ý»º³åµÄÖ¸Õë
- *  @param[in] dwSizeÍ¼ÏñÊý¾Ý´óÐ¡
- *  @param[in] isKeyFrmÊÇ·ñÊÇ¹Ø¼üÖ¡(IÖ¡)
- *  @param[in] ptsµ±Ç°Ö¡µÄÊ±¼ä´Á£¬ÓÃÓÚÍ¬²½
- *  @param[in] durationµ±Ç°Ö¡Ê±¼ä³¤¶È
- *  @return ³É¹¦·µ»ØdwSize£¬·ñÔò·µ»Ø0 -- ÎÄ¼þÔÚµÈ´ýIÖ¡£¬µ«´ËÖ¡²»ÊÇIÖ¡£»
- *          ·µ»Ø-1 -- ÊÓÆµÁ÷Î´´´½¨£»·µ»Ø-2 -- Ð´¿Õ°×Ö¡µ½ÎÄ¼þÊ§°Ü£»
- *			·µ»Ø-3 -- Ð´Ö¡Êý¾Ýµ½ÎÄ¼þÊ§°Ü
+ *  Ð´ï¿½ï¿½ÆµÖ¡ï¿½ï¿½ï¿½Ä¼ï¿½
+ *  @param[in] pDataÖ¸ï¿½ï¿½ï¿½ï¿½ÆµÍ¼ï¿½ï¿½ï¿½ï¿½ï¿½Ý»ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
+ *  @param[in] dwSizeÍ¼ï¿½ï¿½ï¿½ï¿½ï¿½Ý´ï¿½Ð¡
+ *  @param[in] isKeyFrmï¿½Ç·ï¿½ï¿½Ç¹Ø¼ï¿½Ö¡(IÖ¡)
+ *  @param[in] ptsï¿½ï¿½Ç°Ö¡ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¬ï¿½ï¿½
+ *  @param[in] durationï¿½ï¿½Ç°Ö¡Ê±ï¿½ä³¤ï¿½ï¿½
+ *  @return ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½dwSizeï¿½ï¿½ï¿½ï¿½ï¿½ò·µ»ï¿½0 -- ï¿½Ä¼ï¿½ï¿½ÚµÈ´ï¿½IÖ¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¡ï¿½ï¿½ï¿½ï¿½IÖ¡ï¿½ï¿½
+ *          ï¿½ï¿½ï¿½ï¿½-1 -- ï¿½ï¿½Æµï¿½ï¿½Î´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-2 -- Ð´ï¿½Õ°ï¿½Ö¡ï¿½ï¿½ï¿½Ä¼ï¿½Ê§ï¿½Ü£ï¿½
+ *			ï¿½ï¿½ï¿½ï¿½-3 -- Ð´Ö¡ï¿½ï¿½ï¿½Ýµï¿½ï¿½Ä¼ï¿½Ê§ï¿½ï¿½
  *
- *  @pre \e ´´½¨ÊÓÆµÁ÷³É¹¦ºó²Å¿Éµ÷ÓÃ¸Ãº¯Êý
+ *  @pre \e ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½Å¿Éµï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½
  *  @see ::CreateVideoStream ::WriteAudio
  ***************************************************************************************
  */
@@ -283,31 +283,31 @@ LONG CAviWriter::WriteVideo(BYTE *pData, ULONG dwSize, ULONGLONG pts, ULONG dura
 	}
 
 //	if(pts <= m_iLastPts) {
-		//Èç¹û³öÏÖÕâÖÖÇé¿ö£¬»áµ¼ÖÂÌí¼Ó¹ý¶àµÄ¿ÕÖ¡
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½áµ¼ï¿½ï¿½ï¿½ï¿½ï¿½Ó¹ï¿½ï¿½ï¿½Ä¿ï¿½Ö¡
 //		return -4;
 //	}
 
-	//µ±ÎÄ¼þÖ¡ÂÊÉèÖÃÎªÈ«Ö¡ÂÊÊ±£¬¸ù¾ÝÊ±¼ä´Á¾ö¶¨ÖÐ¼äÒª²»Òª¼ÓÉÏ¿ÕµÄÊÓÆµÖ¡
+	//ï¿½ï¿½ï¿½Ä¼ï¿½Ö¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÎªÈ«Ö¡ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¼ï¿½Òªï¿½ï¿½Òªï¿½ï¿½ï¿½Ï¿Õµï¿½ï¿½ï¿½ÆµÖ¡
 	ULONG iDiff = (ULONG)(pts - m_iLastPts);
 	ULONG iEmpty, iSamples=m_iSamplesV;
 	ULONG iSecDiff = (ULONG)(pts - m_iLastPtsV);
-		
-	duration = (duration-1) * 10000;	//»»ËãÎª°ÙÄÉÃë,ÔÊÐíµÄÎó²î·¶Î§Îª1ms
+
+	duration = (duration-1) * 10000;	//ï¿½ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½î·¶Î§Îª1ms
 	iEmpty = iDiff / duration;
 	if(iEmpty > 1) {
 		m_iFramesCnt += iEmpty-1;
 	}
 	if(iSecDiff >= 10000000) {
-		//Ê±¼ä¼ÆÊýÒÑ¾­µ½Ò»Ãë
+		//Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½Ò»ï¿½ï¿½
 		if(m_iFramesCnt < m_iFrameRate) {
-			//²»×ãÈ«Ö¡ÂÊÊ±²¹ÉÏÒ»¸ö¿ÕÖ¡
+			//ï¿½ï¿½ï¿½ï¿½È«Ö¡ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½Ö¡
 			iEmpty += m_iFrameRate - m_iFramesCnt;
 		}
 		iDiff = iSecDiff % 10000000;
 		if(iDiff >= duration) {
 			iEmpty += iDiff / duration;
 			if(iEmpty > 10) {
-				//·ÀÖ¹¼ÓÈë¹ý¶à
+				//ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 				iEmpty = min(iEmpty, m_iFrameRate);
 			}
 		}
@@ -315,9 +315,9 @@ LONG CAviWriter::WriteVideo(BYTE *pData, ULONG dwSize, ULONGLONG pts, ULONG dura
 		m_iLastPtsV+= iSecDiff;
 	}
 	if(iEmpty>1) {
-		//Õâ¸öµØ·½Ìí¼ÓÌ«¶àµÄ»°£¬ºÜ¿ÉÄÜµ¼ÖÂAVIFileReleaseº¯Êýµ÷ÓÃºÜÂý£¬¼¸ÃëÖÓ¶¼¿ÉÄÜ
-		//µ«²»Ìí¼ÓµÄ»°£¬Ö¡ÂÊ²»ÊµÊ±µÄÊ±ºòPlay sdkµÃµ½µÄÊ±¼ä³¤¶ÈÓëÊµ¼Ê³¤¶È²»Ò»ÖÂ£¬µ¼ÖÂËÑË÷²»×¼È·
-		//Ó¦¸Ã¾¡Á¿Ïë°ì·¨²»ÒªÐ´¿ÕÖ¡µ½aviÎÄ¼þ£¬¿ÉÄÜ¸ü¸Ä²¥·Å³ÌÐò¿ÉÒÔ´ïµ½Ä¿µÄ
+		//ï¿½ï¿½ï¿½ï¿½Ø·ï¿½ï¿½ï¿½ï¿½ï¿½Ì«ï¿½ï¿½Ä»ï¿½ï¿½ï¿½ï¿½Ü¿ï¿½ï¿½Üµï¿½ï¿½ï¿½AVIFileReleaseï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ãºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¶ï¿½ï¿½ï¿½ï¿½ï¿½
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÓµÄ»ï¿½ï¿½ï¿½Ö¡ï¿½Ê²ï¿½ÊµÊ±ï¿½ï¿½Ê±ï¿½ï¿½Play sdkï¿½Ãµï¿½ï¿½ï¿½Ê±ï¿½ä³¤ï¿½ï¿½ï¿½ï¿½Êµï¿½Ê³ï¿½ï¿½È²ï¿½Ò»ï¿½Â£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×¼È·
+		//Ó¦ï¿½Ã¾ï¿½ï¿½ï¿½ï¿½ï¿½ì·¨ï¿½ï¿½ÒªÐ´ï¿½ï¿½Ö¡ï¿½ï¿½aviï¿½Ä¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ü¸ï¿½ï¿½Ä²ï¿½ï¿½Å³ï¿½ï¿½ï¿½ï¿½ï¿½Ô´ïµ½Ä¿ï¿½ï¿½
 		for(iDiff=1; iDiff<iEmpty; iDiff++) {
 			if(AVIStreamWrite(m_pStreamV, m_iSamplesV++, 1, pData, 0, 0, NULL, NULL)) {
 				return -2;
@@ -335,17 +335,17 @@ LONG CAviWriter::WriteVideo(BYTE *pData, ULONG dwSize, ULONGLONG pts, ULONG dura
 	return dwSize;
 }
 
-/** 
+/**
  ***************************************************************************************
- *  Ð´ÒôÆµ°üµ½ÎÄ¼þ
- *  @param[in] pDataÖ¸ÏòÒôÆµÊý¾Ý»º³åµÄÖ¸Õë
- *  @param[in] dwSizeÊý¾Ý´óÐ¡
- *  @param[in] ptsµ±Ç°°üµÄÊ±¼ä´Á£¬ÓÃÓÚÍ¬²½
- *  @param[in] durationµ±Ç°°üÊ±¼ä³¤¶È
- *  @return ³É¹¦·µ»ØdwSize£¬·ñÔò
- *          ·µ»Ø-1 -- ÒôÆµÁ÷Î´´´½¨£»·µ»Ø-3 -- Ð´Êý¾Ýµ½ÎÄ¼þÊ§°Ü£»
+ *  Ð´ï¿½ï¿½Æµï¿½ï¿½ï¿½ï¿½ï¿½Ä¼ï¿½
+ *  @param[in] pDataÖ¸ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½Ý»ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½
+ *  @param[in] dwSizeï¿½ï¿½ï¿½Ý´ï¿½Ð¡
+ *  @param[in] ptsï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¬ï¿½ï¿½
+ *  @param[in] durationï¿½ï¿½Ç°ï¿½ï¿½Ê±ï¿½ä³¤ï¿½ï¿½
+ *  @return ï¿½É¹ï¿½ï¿½ï¿½ï¿½ï¿½dwSizeï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ *          ï¿½ï¿½ï¿½ï¿½-1 -- ï¿½ï¿½Æµï¿½ï¿½Î´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½-3 -- Ð´ï¿½ï¿½ï¿½Ýµï¿½ï¿½Ä¼ï¿½Ê§ï¿½Ü£ï¿½
  *
- *  @pre \e ´´½¨ÒôÆµÁ÷³É¹¦ºó²Å¿Éµ÷ÓÃ¸Ãº¯Êý
+ *  @pre \e ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æµï¿½ï¿½ï¿½É¹ï¿½ï¿½ï¿½Å¿Éµï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½
  *  @see ::CreateAudioStream ::WriteVideo
  ***************************************************************************************
  */
@@ -366,12 +366,12 @@ LONG CAviWriter::WriteAudio(BYTE *pData, ULONG dwSize)
 	return dwSize;
 }
 
-/** 
+/**
  ***************************************************************************************
- *  »ñÈ¡ÎÄ¼þµ±Ç°´óÐ¡
- *  @return ³É¹¦µ±Ç°ÎÄ¼þ´óÐ¡£¬Ê§°Ü·µ»Ø-1
+ *  ï¿½ï¿½È¡ï¿½Ä¼ï¿½ï¿½ï¿½Ç°ï¿½ï¿½Ð¡
+ *  @return ï¿½É¹ï¿½ï¿½ï¿½Ç°ï¿½Ä¼ï¿½ï¿½ï¿½Ð¡ï¿½ï¿½Ê§ï¿½Ü·ï¿½ï¿½ï¿½-1
  *
- *  @pre \e ´ò¿ªÎÄ¼þºó²Å¿Éµ÷ÓÃ¸Ãº¯Êý
+ *  @pre \e ï¿½ï¿½ï¿½Ä¼ï¿½ï¿½ï¿½Å¿Éµï¿½ï¿½Ã¸Ãºï¿½ï¿½ï¿½
  *  @see ::Open
  ***************************************************************************************
  */

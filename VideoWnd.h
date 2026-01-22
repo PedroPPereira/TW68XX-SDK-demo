@@ -33,39 +33,39 @@ public:
 protected:
 	HANDLE  m_hChannel;
 	int	    m_nChannel;
-	BOOL    m_bVisible;
+	bool    m_bVisible;
 	int	    m_nFrames;
 	int		m_nState;
 	CRect	m_rcNormal;
 	CBrush	m_bkBrush;
-	
+
 	CBorder	m_bdLeft;
 	CBorder	m_bdRight;
 	CBorder	m_bdTop;
 	CBorder	m_bdBottom;
 	CTitle	m_Title;
-	BOOL	m_bTitle;
+	bool	m_bTitle;
 
-	static  BOOL m_bFull;
+	static  bool m_bFull;
 
 // Operations
 public:
 	VOID Init(HANDLE hChannel, int nIndex) {m_hChannel=hChannel; m_nChannel=nIndex;}
 	HANDLE ChannelHandle(){return m_hChannel;}
 	int	   ChannelId() { return m_nChannel; }
-	BOOL CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex);
+	bool CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex);
 	RECT GetNormalRect(){return m_rcNormal;}
 	void MoveVideo(CRect rc);
-	void ShowBorder(BOOL bShow);
+	void ShowBorder(bool bShow);
 	void MoveBorder();
 	void MoveTitle();
 	void UpdateTitle(CString strTitle);
-	void ShowTitle(BOOL bShow, BOOL bForce=FALSE);
-	void EnableTitle(BOOL bEnable) { m_bTitle=bEnable; }
+	void ShowTitle(bool bShow, bool bForce=FALSE);
+	void EnableTitle(bool bEnable) { m_bTitle=bEnable; }
 	void Y41PToYuv420p(PBYTE y41p, PBYTE yuv420p, int w, int h);
 	void Y41PToYuy2(PBYTE y41p, PBYTE yuy2, int w, int h);
 	void Yuv420pToYuy2(PBYTE yuv420p, PBYTE yuy2, int w, int h);
-	virtual BOOL IsVisible(){ return ((GetSafeHwnd()==NULL) ? FALSE : IsWindowVisible()); }
+	virtual bool IsVisible(){ return ((GetSafeHwnd()==NULL) ? FALSE : IsWindowVisible()); }
 
 protected:
 	virtual void OnSetCurrent() {}

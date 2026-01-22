@@ -57,14 +57,14 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // COptionDlg message handlers
 
-BOOL COptionDlg::OnInitDialog() 
+BOOL COptionDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	CString  strPath;
 	CIniFile iniFile;
-	
+
 	pMainDlg->GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 	strPath.ReleaseBuffer();
 	iniFile.Create(strPath + OPTION_FILE);
@@ -96,39 +96,39 @@ BOOL COptionDlg::OnInitDialog()
 	              // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-BOOL COptionDlg::LoadBoard(ULONG item)
+bool COptionDlg::LoadBoard(ULONG item)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE	    hSdk = pMainDlg->SdkHandle();
 	if(hSdk == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetBoardCount fTwGetBoardCount = (TF_TwGetBoardCount)GetProcAddress(hSdk, "TwGetBoardCount");
 	if(fTwGetBoardCount == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetBoardHandle fTwGetBoardHandle = (TF_TwGetBoardHandle)GetProcAddress(hSdk, "TwGetBoardHandle");
 	if(fTwGetBoardHandle == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetBoardDetail fTwGetBoardDetail = (TF_TwGetBoardDetail)GetProcAddress(hSdk, "TwGetBoardDetail");
 	if(fTwGetBoardDetail == NULL) {
 		return FALSE;
 	}
-	
+
 	int nBoard = fTwGetBoardCount();
 	if(nBoard <= 0) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetDeviceCount fTwGetDeviceCount = (TF_TwGetDeviceCount)GetProcAddress(hSdk, "TwGetDeviceCount");
 	if(fTwGetDeviceCount == NULL) {
 		return FALSE;
 	}
-	
+
 	int nDevice = fTwGetDeviceCount();
 	if(nDevice <= 0) {
 		//return FALSE;
@@ -138,42 +138,42 @@ BOOL COptionDlg::LoadBoard(ULONG item)
 	if(fTwGetDeviceHandle == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetDeviceDetail fTwGetDeviceDetail = (TF_TwGetDeviceDetail)GetProcAddress(hSdk, "TwGetDeviceDetail");
 	if(fTwGetDeviceDetail == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetSubDeviceCount fTwGetSubDeviceCount = (TF_TwGetSubDeviceCount)GetProcAddress(hSdk, "TwGetSubDeviceCount");
 	if(fTwGetSubDeviceCount == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetSubDeviceHandle fTwGetSubDeviceHandle = (TF_TwGetSubDeviceHandle)GetProcAddress(hSdk, "TwGetSubDeviceHandle");
 	if(fTwGetSubDeviceHandle == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetSubDeviceDetail fTwGetSubDeviceDetail = (TF_TwGetSubDeviceDetail)GetProcAddress(hSdk, "TwGetSubDeviceDetail");
 	if(fTwGetSubDeviceDetail == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetChannelCount fTwGetChannelCount = (TF_TwGetChannelCount)GetProcAddress(hSdk, "TwGetChannelCount");
 	if(fTwGetChannelCount == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwChannelOpen fTwChannelOpen = (TF_TwChannelOpen)GetProcAddress(hSdk, "TwChannelOpen");
 	if(fTwChannelOpen == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetChannelDetail fTwGetChannelDetail = (TF_TwGetChannelDetail)GetProcAddress(hSdk, "TwGetChannelDetail");
 	if(fTwGetChannelDetail == NULL) {
 		return FALSE;
 	}
-	
+
 	int i = 0;
 	CString		strTemp;
 	HTREEITEM   hItemBoard=NULL, hItemDevice=NULL, hItemSubDevice=NULL, hItemChannel=NULL;
@@ -221,15 +221,15 @@ BOOL COptionDlg::LoadBoard(ULONG item)
 	return TRUE;
 }
 
-void COptionDlg::OnOK() 
+void COptionDlg::OnOK()
 {
 }
 
-void COptionDlg::OnCancel() 
+void COptionDlg::OnCancel()
 {
 }
 
-void COptionDlg::OnBtnClose() 
+void COptionDlg::OnBtnClose()
 {
 	m_devPage.DestroyWindow();
 	m_subPage.DestroyWindow();
@@ -239,7 +239,7 @@ void COptionDlg::OnBtnClose()
 	CDialog::OnOK();
 }
 
-void COptionDlg::OnSelchangedTreeBoard(NMHDR* pNMHDR, LRESULT* pResult) 
+void COptionDlg::OnSelchangedTreeBoard(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	NM_TREEVIEW* pNMTreeView = (NM_TREEVIEW*)pNMHDR;
 
@@ -300,7 +300,7 @@ void COptionDlg::OnSelchangedTreeBoard(NMHDR* pNMHDR, LRESULT* pResult)
 	*pResult = 0;
 }
 
-void COptionDlg::OnBtnApply() 
+void COptionDlg::OnBtnApply()
 {
 	if(m_curPage != NULL) {
 		m_curPage->Apply();
@@ -309,8 +309,8 @@ void COptionDlg::OnBtnApply()
 		CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 		CString  strPath;
 		CIniFile iniFile;
-		BOOL	 bShowTitle = ((CButton*)GetDlgItem(IDC_CHECK_SHOWTITLE))->GetCheck();
-		
+		bool	 bShowTitle = ((CButton*)GetDlgItem(IDC_CHECK_SHOWTITLE))->GetCheck();
+
 		pMainDlg->GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 		strPath.ReleaseBuffer();
 		iniFile.Create(strPath + OPTION_FILE);
@@ -321,7 +321,7 @@ void COptionDlg::OnBtnApply()
 	BringWindowToTop();
 }
 
-void COptionDlg::OnBtnApply2() 
+void COptionDlg::OnBtnApply2()
 {
 	if(m_curPage != NULL) {
 		m_curPage->Apply2();
@@ -332,14 +332,14 @@ void COptionDlg::OnBtnApply2()
 	}
 }
 
-BOOL COptionDlg::SelFolder(HWND hParent, CString &strFolder)
+bool COptionDlg::SelFolder(HWND hParent, CString &strFolder)
 {
     strFolder.Empty();
-	
+
     LPMALLOC lpMalloc;
-	
+
     if (::SHGetMalloc(&lpMalloc) != NOERROR) return 0;
-	
+
     TCHAR szDisplayName[_MAX_PATH];
     TCHAR szBuffer[_MAX_PATH];
     BROWSEINFO browseInfo;
@@ -350,7 +350,7 @@ BOOL COptionDlg::SelFolder(HWND hParent, CString &strFolder)
     browseInfo.ulFlags = BIF_RETURNFSANCESTORS|BIF_RETURNONLYFSDIRS;
     browseInfo.lpfn = NULL;
     browseInfo.lParam = 0;
-	
+
     LPITEMIDLIST lpItemIDList;
     if ((lpItemIDList = ::SHBrowseForFolder(&browseInfo)) != NULL)
     {
@@ -359,13 +359,13 @@ BOOL COptionDlg::SelFolder(HWND hParent, CString &strFolder)
         {
             // At this point, szBuffer contains the path the user chose.
             if (szBuffer[0] == '\0') return 0;
-			
+
             // We have a path in szBuffer! Return it.
             strFolder = szBuffer;
             return TRUE;
         }
         else return TRUE; // strResult is empty
-		
+
         lpMalloc->Free(lpItemIDList);
         lpMalloc->Release();
     }
@@ -373,36 +373,36 @@ BOOL COptionDlg::SelFolder(HWND hParent, CString &strFolder)
 	return FALSE;
 }
 
-void COptionDlg::OnBtnBrowse() 
+void COptionDlg::OnBtnBrowse()
 {
 	if(SelFolder(GetSafeHwnd(), m_strPath)) {
 		UpdateData(FALSE);
 	}
 }
 
-void COptionDlg::OnCheckShowtitle() 
+void COptionDlg::OnCheckShowtitle()
 {
 }
 
-void COptionDlg::OnBtnStartall() 
+void COptionDlg::OnBtnStartall()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	pMainDlg->TestAll(TRUE);
 }
 
-void COptionDlg::OnBtnStopall() 
+void COptionDlg::OnBtnStopall()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	pMainDlg->TestAll(FALSE);
 }
 
-void COptionDlg::OnBtnOptimizeOn() 
+void COptionDlg::OnBtnOptimizeOn()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	pMainDlg->OptimizeCIF(TRUE);
 }
 
-void COptionDlg::OnBtnOptimizeOff() 
+void COptionDlg::OnBtnOptimizeOff()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	pMainDlg->OptimizeCIF(FALSE);

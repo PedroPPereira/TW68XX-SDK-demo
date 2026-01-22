@@ -20,14 +20,14 @@ public:
 	CField2();
 	virtual ~CField2();
 
-	BOOL Open(int width, int height, int pxlFormat=1, BOOL bY41P=FALSE);
+	bool Open(int width, int height, int pxlFormat=1, bool bY41P=FALSE);
 	void Close();
-	BOOL OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts);
-	void ShowVideo(BOOL bShow);
-	BOOL Run(BOOL bRun);
-	BOOL IsRunning(){ return m_bRunning; }
+	bool OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts);
+	void ShowVideo(bool bShow);
+	bool Run(bool bRun);
+	bool IsRunning(){ return m_bRunning; }
 	void UpdateStatus();
-	virtual BOOL IsVisible(){ return m_bVisible;}
+	virtual bool IsVisible(){ return m_bVisible;}
 
 protected:
 	virtual void OnSetCurrent();
@@ -35,7 +35,7 @@ protected:
 	virtual void OnShowLarge();
 	virtual void OnShowFull();
 
-	BOOL   m_bRunning;
+	bool   m_bRunning;
 	PBYTE  m_bufTemp;
 	int	   m_nPixelFormat;
 

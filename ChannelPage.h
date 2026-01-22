@@ -32,9 +32,9 @@ public:
 	int		m_nVideoSize2;
 	int		m_nPixelFormat;
 	int		m_nPixelFormat2;
-	BOOL	m_bAudio;
-	BOOL	m_bDeinterlace;
-	BOOL	m_bOptimizeCIF;
+	int		m_bAudio;
+	int		m_bDeinterlace;
+	int		m_bOptimizeCIF;
 	int		m_nField;
 	//}}AFX_DATA
 
@@ -85,16 +85,16 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
-	void EnableField2(BOOL bEnable, BOOL b4Cif, BOOL bSwitch);
-	BOOL DoApply(int nId);
+	void EnableField2(bool bEnable, bool b4Cif, bool bSwitch);
+	bool DoApply(int nId);
 
-	BOOL m_bField2;
-	BOOL m_bSwitch;
-		
+	bool m_bField2;
+	bool m_bSwitch;
+
 public:
-	virtual BOOL SetId(int nId);
-	virtual BOOL Apply();
-	virtual BOOL Apply2();
+	virtual bool SetId(int nId);
+	virtual bool Apply();
+	virtual bool Apply2();
 };
 
 //{{AFX_INSERT_LOCATION}}

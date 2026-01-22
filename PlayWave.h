@@ -27,7 +27,7 @@ protected:
 	UINT	 m_uThreadPlayWaveId;
 	HWAVEOUT m_hOut;
 	int		 m_iAudioBuf;
-	BOOL	 m_bPlaying;
+	bool	 m_bPlaying;
 
 #ifdef USE_DSOUND
 	LPDIRECTSOUND8	m_pDSnd;
@@ -39,25 +39,25 @@ public:
 	CPlayWave();
 	virtual  ~CPlayWave();
 
-	BOOL Init(DWORD sample_rate=48000, WORD channels=2, WORD bitsPersample=16);
+	bool Init(DWORD sample_rate=48000, WORD channels=2, WORD bitsPersample=16);
 #ifdef USE_DSOUND
-	BOOL Init(DWORD sample_rate, WORD channels, HWND hWnd);
+	bool Init(DWORD sample_rate, WORD channels, HWND hWnd);
 #endif
 	void Uninit();
-	BOOL OpenDev(WAVEFORMATEX* pfmt,DWORD dwCallback,DWORD dwCallbackInstance,DWORD fdwOpen);
+	bool OpenDev(WAVEFORMATEX* pfmt,DWORD dwCallback,DWORD dwCallbackInstance,DWORD fdwOpen);
 	void CloseDev();
-	BOOL Play(BYTE* buf,UINT uSize);
+	bool Play(BYTE* buf,UINT uSize);
 	void Play();
 	void Stop();
-	BOOL IsPlaying(){return m_bPlaying;}
-	
+	bool IsPlaying(){return m_bPlaying;}
+
 	static UINT CALLBACK Thread_PlayWave(LPVOID pContext);
 
 protected:
 	void OnFramePlayDone(LPWAVEHDR hdr);
 #ifdef USE_DSOUND
-	HRESULT CreateAssistantSoundBuffer(WORD  Channels, DWORD sample_rate, 
-									   WORD  bitCount);		/*´´½¨¸¨Öú»º³åÇø*/
+	HRESULT CreateAssistantSoundBuffer(WORD  Channels, DWORD sample_rate,
+									   WORD  bitCount);		/*ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½*/
 	HRESULT SetPrimaryBufferFormat(DWORD dwPrimaryChannels,DWORD dwPrimaryFreq,
 		                           DWORD dwPrimaryBitRate);
 #endif

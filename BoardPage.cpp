@@ -56,11 +56,11 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CBoardPage message handlers
 
-BOOL CBoardPage::SetId(int nId)
+bool CBoardPage::SetId(int nId)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwGetBoardHandle fTwGetBoardHandle = (TF_TwGetBoardHandle)GetProcAddress(hSdk, "TwGetBoardHandle");
 	TF_TwGetBoardDetail fTwGetBoardDetail = (TF_TwGetBoardDetail)GetProcAddress(hSdk, "TwGetBoardDetail");
 	TF_TwGetDeviceHandle fTwGetDeviceHandle = (TF_TwGetDeviceHandle)GetProcAddress(hSdk, "TwGetDeviceHandle");
@@ -80,9 +80,9 @@ BOOL CBoardPage::SetId(int nId)
 	m_nId = nId;
 
 	ULONG venDev = 0;
-	BOOL  bBridge = FALSE;
+	bool  bBridge = FALSE;
 	fTwGetDevicePciConfigSpaceEx(m_hBoard, 0, 4, (PBYTE)&venDev);
-	
+
 	CString strInfo;
 	strInfo.Format(TEXT("%04x"), (venDev&0xFFFF));
 	GetDlgItem(IDC_EDIT_VENDER)->SetWindowText(strInfo);
@@ -101,12 +101,12 @@ BOOL CBoardPage::SetId(int nId)
 	return TRUE;
 }
 
-void CBoardPage::OnBtnRead() 
+void CBoardPage::OnBtnRead()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	TF_TwGetDevicePciConfigSpaceEx fTwGetDevicePciConfigSpaceEx = (TF_TwGetDevicePciConfigSpaceEx)GetProcAddress(hSdk, "TwGetDevicePciConfigSpaceEx");
-	
+
 	if((m_hBoard==NULL) || (fTwGetDevicePciConfigSpaceEx==NULL)) {
 		return;
 	}
@@ -128,18 +128,18 @@ void CBoardPage::OnBtnRead()
 	UpdateData(FALSE);
 }
 
-void CBoardPage::OnBtnWrite() 
+void CBoardPage::OnBtnWrite()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	TF_TwSetDevicePciConfigSpaceEx fTwSetDevicePciConfigSpaceEx = (TF_TwSetDevicePciConfigSpaceEx)GetProcAddress(hSdk, "TwSetDevicePciConfigSpaceEx");
-	
+
 	if((m_hBoard==NULL) || (fTwSetDevicePciConfigSpaceEx==NULL)) {
 		return;
 	}
 
 	UpdateData(TRUE);
-	
+
 	int val = 0;
 	int offset = 0;
 	int i;
@@ -153,6 +153,6 @@ void CBoardPage::OnBtnWrite()
 		AfxMessageBox("Invalid offset");
 		return;
 	}
-	
+
 	fTwSetDevicePciConfigSpaceEx(m_hBoard, offset, 1, (PBYTE)&val);
 }

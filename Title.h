@@ -28,7 +28,7 @@ public:
 public:
 	virtual ~CTitle();
 
-	BOOL CreateWnd(CWnd* pParentWnd, COLORREF color);
+	bool CreateWnd(CWnd* pParentWnd, COLORREF color);
 	void UpdateTitle(CString strTitle);
 
 // Overrides

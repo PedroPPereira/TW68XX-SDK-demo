@@ -74,14 +74,14 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
-	BOOL Split(CString line, CString sep, CStringArray& strArr);
+	bool Split(CString line, CString sep, CStringArray& strArr);
 	BYTE Char2Hex(TCHAR cHex);
 	BYTE Str2Byte(CString strHex);
 
 public:
-	virtual BOOL SetId(int nId);
-	virtual BOOL Apply() { return TRUE; }
-	virtual BOOL Apply2() { return TRUE; }
+	virtual bool SetId(int nId);
+	virtual bool Apply() { return TRUE; }
+	virtual bool Apply2() { return TRUE; }
 };
 
 //{{AFX_INSERT_LOCATION}}

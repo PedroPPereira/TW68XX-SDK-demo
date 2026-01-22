@@ -27,14 +27,14 @@ UINT CDinterlace::TestCpu()
 
 	UINT CpuFeatureFlags = 0;
 	UINT signature = 0;
-    char vendor[13]        = "UnknownVendr";  // Needs to be exactly 12 chars 
+    char vendor[13]        = "UnknownVendr";  // Needs to be exactly 12 chars
 
-	// Define known vendor strings here 
+	// Define known vendor strings here
 
-	char vendorAMD[13]     = "AuthenticAMD";  // Needs to be exactly 12 chars 
-	char vendorIntel[13]   = "GenuineIntel";  // Needs to be exactly 12 chars 
+	char vendorAMD[13]     = "AuthenticAMD";  // Needs to be exactly 12 chars
+	char vendorIntel[13]   = "GenuineIntel";  // Needs to be exactly 12 chars
 
-    try 
+    try
     {
         __asm xor    eax, eax
         __asm xor    ebx, ebx
@@ -46,15 +46,15 @@ UINT CDinterlace::TestCpu()
     {
         return 0;
     }
-    
+
     CpuFeatureFlags |= FEATURE_CPUID;
 
-    _asm 
+    _asm
     {
          // Step 2: Check if CPUID supports function 1 (signature/std features)
          xor     eax, eax                      // CPUID function #0
          cpuid                                 // largest std func/vendor string
-         mov     dword ptr [vendor], ebx       // save 
+         mov     dword ptr [vendor], ebx       // save
          mov     dword ptr [vendor+4], edx     //  vendor
          mov     dword ptr [vendor+8], ecx     //   string
          test    eax, eax                      // largest standard function==0?
@@ -62,7 +62,7 @@ UINT CDinterlace::TestCpu()
          or      [CpuFeatureFlags], FEATURE_STD_FEATURES// does have standard features
 
          // Step 3: Get standard feature flags and signature
-         mov     eax, 1                        // CPUID function #1 
+         mov     eax, 1                        // CPUID function #1
          cpuid                                 // get signature/std feature flgs
          mov     [signature], eax              // save processor signature
 
@@ -79,7 +79,7 @@ UINT CDinterlace::TestCpu()
          mov     ecx, CPUID_STD_MMX            // bit 23 indicates MMX support
          and     ecx, edx                      // supports MMX ? CPUID_STD_MMX:0
          neg     ecx                           // supports MMX ? CY : NC
-         sbb     ecx, ecx                      // supports MMX ? 0xffffffff:0  
+         sbb     ecx, ecx                      // supports MMX ? 0xffffffff:0
          and     ecx, FEATURE_MMX              // supports MMX ? FEATURE_MMX:0
          or      [CpuFeatureFlags], ecx                 // merge into feature flags
 
@@ -90,7 +90,7 @@ UINT CDinterlace::TestCpu()
          sbb     ecx, ecx                      // supports CMOV ? 0xffffffff:0
          and     ecx, FEATURE_CMOV             // supports CMOV ? FEATURE_CMOV:0
          or      [CpuFeatureFlags], ecx                 // merge into feature flags
-         
+
          // Check support for P6-style MTRRs
          mov     ecx, CPUID_STD_MTRR           // bit 12 indicates MTRR support
          and     ecx, edx                      // supports MTRR?CPUID_STD_MTRR:0
@@ -105,7 +105,7 @@ UINT CDinterlace::TestCpu()
          and     ecx, edx                      // supports SSE ? CPUID_STD_SSE:0
          neg     ecx                           // supports SSE ? CY : NC
          sbb     ecx, ecx                      // supports SSE ? 0xffffffff:0
-         and     ecx, (FEATURE_MMXEXT+FEATURE_SSEFP+FEATURE_SSE) // supports SSE ? 
+         and     ecx, (FEATURE_MMXEXT+FEATURE_SSEFP+FEATURE_SSE) // supports SSE ?
                                                // FEATURE_MMXEXT+FEATURE_SSEFP:0
          or      [CpuFeatureFlags], ecx                 // merge into feature flags
 
@@ -114,7 +114,7 @@ UINT CDinterlace::TestCpu()
          and     ecx, edx                      // supports SSE2 ? CPUID_STD_SSE2:0
          neg     ecx                           // supports SSE2 ? CY : NC
          sbb     ecx, ecx                      // supports SSE2 ? 0xffffffff:0
-         and     ecx, (FEATURE_SSE2)           // supports SSE2 ? 
+         and     ecx, (FEATURE_SSE2)           // supports SSE2 ?
                                                // FEATURE_SSE2:0
          or      [CpuFeatureFlags], ecx                 // merge into feature flags
 
@@ -125,11 +125,11 @@ UINT CDinterlace::TestCpu()
          jbe     $no_extended_features         // yes, no extended feature flags
          or      [CpuFeatureFlags], FEATURE_EXT_FEATURES// does have ext. feature flags
 
-         // Step 6: Get extended feature flags 
+         // Step 6: Get extended feature flags
          mov     eax, 0x80000001               // CPUID ext. function 0x80000001
          cpuid                                 // EDX = extended feature flags
-         
-         // Step 7: Extract vendor independent features from extended flags 
+
+         // Step 7: Extract vendor independent features from extended flags
          // Check for 3DNow! support (vendor independent)
          mov     ecx, CPUID_EXT_3DNOW          // bit 31 indicates 3DNow! supprt
          and     ecx, edx                      // supp 3DNow! ?CPUID_EXT_3DNOW:0
@@ -148,7 +148,7 @@ UINT CDinterlace::TestCpu()
 
          // Step 9: Check AMD specific extended features
          mov     ecx, CPUID_EXT_AMD_3DNOWEXT   // bit 30 indicates 3DNow! ext.
-         and     ecx, edx                      // 3DNow! ext? 
+         and     ecx, edx                      // 3DNow! ext?
          neg     ecx                           // 3DNow! ext ? CY : NC
          sbb     ecx, ecx                      // 3DNow! ext ? 0xffffffff : 0
          and     ecx, FEATURE_3DNOWEXT         // 3DNow! ext?FEATURE_3DNOWEXT:0
@@ -157,7 +157,7 @@ UINT CDinterlace::TestCpu()
          test    [CpuFeatureFlags], FEATURE_MMXEXT      // determined SSE MMX support?
          jnz     $has_mmxext                   // yes, don't need to check again
 
-         // Check support for AMD's multimedia instruction set additions 
+         // Check support for AMD's multimedia instruction set additions
 
          mov     ecx, CPUID_EXT_AMD_MMXEXT     // bit 22 indicates MMX extension
          and     ecx, edx                      // MMX ext?CPUID_EXT_AMD_MMXEXT:0
@@ -165,11 +165,11 @@ UINT CDinterlace::TestCpu()
          sbb     ecx, ecx                      // MMX ext? 0xffffffff : 0
          and     ecx, FEATURE_MMXEXT           // MMX ext ? FEATURE_MMXEXT:0
          or      [CpuFeatureFlags], ecx                 // merge into feature flags
-        
+
 $has_mmxext:
- 
+
          // Step 10: Check AMD-specific features not reported by CPUID
-         // Check support for AMD-K6 processor-style MTRRs          
+         // Check support for AMD-K6 processor-style MTRRs
          mov     eax, [signature]   // get processor signature
          and     eax, 0xFFF         // extract family/model/stepping
          cmp     eax, 0x588         // CPU < AMD-K6-2/CXT ? CY : NC
@@ -177,9 +177,9 @@ $has_mmxext:
          not     edx            // CPU < AMD-K6-2/CXT ? 0:0xffffffff
          cmp     eax, 0x600         // CPU < AMD Athlon ? CY : NC
          sbb     ecx, ecx       // CPU < AMD-K6 ? 0xffffffff:0
-         and     ecx, edx       // (CPU>=AMD-K6-2/CXT)&& 
+         and     ecx, edx       // (CPU>=AMD-K6-2/CXT)&&
                     // (CPU<AMD Athlon) ? 0xffffffff:0
-         and     ecx, FEATURE_K6_MTRR   // (CPU>=AMD-K6-2/CXT)&& 
+         and     ecx, FEATURE_K6_MTRR   // (CPU>=AMD-K6-2/CXT)&&
                     // (CPU<AMD Athlon) ? FEATURE_K6_MTRR:0
          or      [CpuFeatureFlags], ecx         // merge into feature flags
 
@@ -238,7 +238,7 @@ void CDinterlace::memcpySSE(void* Dest, void* Src, size_t nBytes)
 		je MemcpySSE_End
 align 8
 CopyLoop2:
-        mov dl, BYTE ptr[esi] 
+        mov dl, BYTE ptr[esi]
         mov BYTE ptr[edi], dl
         inc esi
         inc edi
@@ -284,7 +284,7 @@ CopyLoop:
         je EndCopyLoop
 align 8
 CopyLoop2:
-        mov dl, BYTE ptr[esi] 
+        mov dl, BYTE ptr[esi]
         mov BYTE ptr[edi], dl
         inc esi
         inc edi
@@ -299,9 +299,9 @@ EndCopyLoop:
 }
 
 //
-//Í¨¹ýÈ¡Æ½¾ùÖµÏû³ýË®Æ½ÎÆ
+//Í¨ï¿½ï¿½È¡Æ½ï¿½ï¿½Öµï¿½ï¿½ï¿½ï¿½Ë®Æ½ï¿½ï¿½
 //
-//È±µã£¬»á²úÉúÊúµÄ¸ÉÈÅÎÆ£¬µ«²»Ã÷ÏÔ
+//È±ï¿½ã£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä¸ï¿½ï¿½ï¿½ï¿½Æ£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 void CDinterlace::ABCD_SSE(BYTE *pIn, BYTE *pOut, LPVOID pInfo)
 {
 #ifndef WIN64
@@ -373,7 +373,7 @@ CopyLoop:
 		PAVGB MM4,MM5
 		MOVQ QWORD PTR DS:[EDI+8],MM4
 
-NoNeedAVG:	
+NoNeedAVG:
 		MOV EAX,OverLength
 		ADD DWORD PTR SS:[pOut],EAX
 		MOV ECX,LineLength
@@ -542,7 +542,7 @@ void CDinterlace::Init(int nWidth, int nHeight, int nBitCount, int nDestPitch)
 	m_dtInfo.InputPitch = m_dtInfo.LineLength;
     m_dtInfo.OverlayPitch = nDestPitch ? nDestPitch : m_dtInfo.InputPitch;
 	m_dtInfo.Overlay = NULL;
-    if (m_dtInfo.FieldHeight > MAX_INPUT_LINES_PER_FIELD) 
+    if (m_dtInfo.FieldHeight > MAX_INPUT_LINES_PER_FIELD)
     {
         m_dtInfo.FieldHeight = MAX_INPUT_LINES_PER_FIELD;
     }
@@ -567,15 +567,15 @@ void CDinterlace::Uninit()
 {
 }
 
-BOOL CDinterlace::Deinterlace(PBYTE inData, PBYTE outData)
+bool CDinterlace::Deinterlace(PBYTE inData, PBYTE outData)
 {
 	m_dtInfo.pABCD(inData,outData,&m_dtInfo);
 	m_dtInfo.pMemcpy(outData + m_dtInfo.OverlayPitch * (m_dtInfo.FrameHeight - 2),
 		inData + m_dtInfo.LineLength * (m_dtInfo.FrameHeight - 2),
-		m_dtInfo.LineLength);	//¿½±´×îºóÁ½ÐÐ
+		m_dtInfo.LineLength);	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 	m_dtInfo.pMemcpy(outData + m_dtInfo.OverlayPitch * (m_dtInfo.FrameHeight - 1),
 		inData + m_dtInfo.LineLength * (m_dtInfo.FrameHeight - 1),
-		m_dtInfo.LineLength);	//¿½±´×îºóÁ½ÐÐ
-	
+		m_dtInfo.LineLength);	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+
 	return TRUE;
 }

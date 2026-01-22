@@ -21,11 +21,11 @@ public:
 // Dialog Data
 	//{{AFX_DATA(CSubDevicePage)
 	enum { IDD = IDD_SUBDEVICE_PAGE };
-	BOOL	m_bField2;
-	BOOL	m_bInput1;
-	BOOL	m_bInput2;
-	BOOL	m_bInput3;
-	BOOL	m_bInput4;
+	int		m_bField2;
+	int		m_bInput1;
+	int		m_bInput2;
+	int		m_bInput3;
+	int		m_bInput4;
 	//}}AFX_DATA
 
 
@@ -53,9 +53,9 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 public:
-	virtual BOOL SetId(int nId);
-	virtual BOOL Apply();
-	virtual BOOL Apply2();
+	virtual bool SetId(int nId);
+	virtual bool Apply();
+	virtual bool Apply2();
 };
 
 //{{AFX_INSERT_LOCATION}}

@@ -26,7 +26,7 @@
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-CPlayWave::CPlayWave() : 
+CPlayWave::CPlayWave() :
 m_hOut(0),
 m_hThreadPlayWave(NULL),
 m_uThreadPlayWaveId(0),
@@ -45,17 +45,17 @@ CPlayWave::~CPlayWave()
 }
 
 /*------------------------------------------------------------------------------*/
-//´ò¿ªÉùÒô²¥·ÅÉè±¸
-BOOL CPlayWave::OpenDev(WAVEFORMATEX* pfmt,DWORD dwCallback,DWORD dwCallbackInstance,DWORD fdwOpen)
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½è±¸
+bool CPlayWave::OpenDev(WAVEFORMATEX* pfmt,DWORD dwCallback,DWORD dwCallbackInstance,DWORD fdwOpen)
 {
 	if(m_hOut)
 		return TRUE;
-	
-	BOOL bRet=FALSE;
+
+	bool bRet=FALSE;
 	WAVEFORMATEX wf;
-	if(!pfmt)//Ä¬ÈÏ¸ñÊ½
+	if(!pfmt)//Ä¬ï¿½Ï¸ï¿½Ê½
 	{
-		
+
 		wf.wFormatTag	= WAVE_FORMAT_PCM;
 		wf.cbSize		= 0;
 		wf.wBitsPerSample=16;
@@ -65,7 +65,7 @@ BOOL CPlayWave::OpenDev(WAVEFORMATEX* pfmt,DWORD dwCallback,DWORD dwCallbackInst
 		wf.nBlockAlign		= wf.nChannels     *(wf.wBitsPerSample/8);
 		pfmt=&wf;
 	}
-	
+
 	if(waveOutOpen(0,WAVE_MAPPER,pfmt,0,0,WAVE_FORMAT_QUERY))
 		return FALSE;
 
@@ -79,17 +79,17 @@ VOID CPlayWave::CloseDev()
 {
 	if(!m_hOut)
 		return;
-	
+
 	if(waveOutReset(m_hOut))
 		return;
-	
+
 	if(waveOutClose(m_hOut))
 		return;
 
 	m_hOut=0;
 }
 
-BOOL CPlayWave::Init(DWORD sample_rate/* =48000 */, WORD channels/* =2*/, WORD bitsPersample/* =16*/)
+bool CPlayWave::Init(DWORD sample_rate/* =48000 */, WORD channels/* =2*/, WORD bitsPersample/* =16*/)
 {
 #ifdef USE_DSOUND
 	if(m_pDSnd) return FALSE;
@@ -115,7 +115,7 @@ BOOL CPlayWave::Init(DWORD sample_rate/* =48000 */, WORD channels/* =2*/, WORD b
 		}
 		m_hdrWave.push_back(wpkt);
 	}
-	
+
 	m_iAudioBuf = 0;
 
 	WAVEFORMATEX wf;
@@ -127,7 +127,7 @@ BOOL CPlayWave::Init(DWORD sample_rate/* =48000 */, WORD channels/* =2*/, WORD b
 	wf.nBlockAlign = wf.wBitsPerSample / 8 * wf.nChannels;
 	wf.nAvgBytesPerSec = wf.nBlockAlign * wf.nSamplesPerSec;
 	wf.wFormatTag = WAVE_FORMAT_PCM;
-	
+
 	return OpenDev(&wf,m_uThreadPlayWaveId,(DWORD)this,CALLBACK_THREAD);
 }
 
@@ -137,7 +137,7 @@ void CPlayWave::Uninit()
 	{
 		int t=50;
 		DWORD ExitCode;
-		BOOL bEnd=FALSE;
+		bool bEnd=FALSE;
 		PostThreadMessage(m_uThreadPlayWaveId,WM_QUIT,0,0);
 		while(t)
 		{
@@ -176,7 +176,7 @@ void CPlayWave::Play()
 		if(m_pDSndBuff)
 			m_pDSndBuff->Play(0,0,DSBPLAY_LOOPING);
 	}
-	else 
+	else
 #endif
 	if(m_hOut)
 	{
@@ -192,7 +192,7 @@ void CPlayWave::Stop()
 		if(m_pDSndBuff)
 			m_pDSndBuff->Stop();
 	}
-	else 
+	else
 #endif
 	if(m_hOut)
 	{
@@ -203,8 +203,8 @@ void CPlayWave::Stop()
 }
 
 /*------------------------------------------------------------------------------*/
-//²¥·ÅÒ»¿éÊý¾Ý
-BOOL CPlayWave::Play(BYTE *buf, UINT uSize)
+//ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+bool CPlayWave::Play(BYTE *buf, UINT uSize)
 {
 #ifdef USE_DSOUND
 	if(m_pDSnd) {
@@ -219,7 +219,7 @@ BOOL CPlayWave::Play(BYTE *buf, UINT uSize)
 			hr = m_pDSndBuff->Lock(m_dwWritePos,uSize,
 								   &pSoundBlock,&dwBlockSize,
 								   &pSecondBlock,&dwSecondSize,0L);
-			if(FAILED(hr)) 
+			if(FAILED(hr))
 				return FALSE;
 		}
 
@@ -232,7 +232,7 @@ BOOL CPlayWave::Play(BYTE *buf, UINT uSize)
 							pSecondBlock,dwSecondSize);
 		m_dwWritePos = (m_dwWritePos+uSize) % MaxAudioBuffer;
 	}
-	else 
+	else
 #endif
 	{
 		UINT uMore = uSize % BYTES_PER_FRAME;
@@ -334,20 +334,20 @@ void CPlayWave::OnFramePlayDone(LPWAVEHDR hdr)
 }
 
 #ifdef USE_DSOUND
-BOOL CPlayWave::Init(DWORD sample_rate, WORD channels, HWND hWnd)
+bool CPlayWave::Init(DWORD sample_rate, WORD channels, HWND hWnd)
 {
 	if(m_hThreadPlayWave) return FALSE;
-	
+
     if( FAILED( DirectSoundCreate8( NULL, &m_pDSnd, NULL ) ) )
         return  FALSE;
-	
+
     if( FAILED( m_pDSnd->SetCooperativeLevel( hWnd, DSSCL_PRIORITY )) )
         return  FALSE;
-    
-    if( FAILED( SetPrimaryBufferFormat( channels, sample_rate, 16 ))) //ÉèÖÃÖ÷»º³å¸ñÊ½
+
+    if( FAILED( SetPrimaryBufferFormat( channels, sample_rate, 16 ))) //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê½
 		return  FALSE;
-	
-	if( FAILED( CreateAssistantSoundBuffer(channels, sample_rate, 16)))		//´´½¨²¢ÉèÖÃ¸¨Öú»º³åÇø
+
+	if( FAILED( CreateAssistantSoundBuffer(channels, sample_rate, 16)))		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		return  FALSE;
 
 	/*Clear null all all buffer*/
@@ -365,8 +365,8 @@ BOOL CPlayWave::Init(DWORD sample_rate, WORD channels, HWND hWnd)
 	return TRUE;
 }
 
-HRESULT CPlayWave::SetPrimaryBufferFormat(DWORD dwPrimaryChannels, 
-                                          DWORD dwPrimaryFreq, 
+HRESULT CPlayWave::SetPrimaryBufferFormat(DWORD dwPrimaryChannels,
+                                          DWORD dwPrimaryFreq,
                                           DWORD dwPrimaryBitRate)
 {
 	HRESULT             hr;
@@ -375,23 +375,23 @@ HRESULT CPlayWave::SetPrimaryBufferFormat(DWORD dwPrimaryChannels,
     if( m_pDSnd == NULL )
         return CO_E_NOTINITIALIZED;
 
-    // Get the primary buffer 
+    // Get the primary buffer
     DSBUFFERDESC dsbd;
     ZeroMemory( &dsbd, sizeof(DSBUFFERDESC) );
     dsbd.dwSize        = sizeof(DSBUFFERDESC);
     dsbd.dwFlags       = DSBCAPS_PRIMARYBUFFER;
     dsbd.dwBufferBytes = 0;						//must be for primary
     dsbd.lpwfxFormat   = NULL;					//must be for primary
-       
+
     if( FAILED( hr = m_pDSnd->CreateSoundBuffer( &dsbd, &pDSBPrimary, NULL ) ) )
         return  hr;
 
     WAVEFORMATEX wfx;
-    ZeroMemory( &wfx, sizeof(WAVEFORMATEX) ); 
-    wfx.wFormatTag      = WAVE_FORMAT_PCM; 
-    wfx.nChannels       = (WORD) dwPrimaryChannels; 
-    wfx.nSamplesPerSec  = dwPrimaryFreq; 
-    wfx.wBitsPerSample  = (WORD) dwPrimaryBitRate; 
+    ZeroMemory( &wfx, sizeof(WAVEFORMATEX) );
+    wfx.wFormatTag      = WAVE_FORMAT_PCM;
+    wfx.nChannels       = (WORD) dwPrimaryChannels;
+    wfx.nSamplesPerSec  = dwPrimaryFreq;
+    wfx.wBitsPerSample  = (WORD) dwPrimaryBitRate;
     wfx.nBlockAlign     = wfx.wBitsPerSample / 8 * wfx.nChannels;
     wfx.nAvgBytesPerSec = wfx.nSamplesPerSec * wfx.nBlockAlign;
 
@@ -403,34 +403,34 @@ HRESULT CPlayWave::SetPrimaryBufferFormat(DWORD dwPrimaryChannels,
     return S_OK;
 }
 
-/*´´½¨¸¨Öú»º³åÇø*/
+/*ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½*/
 
-HRESULT CPlayWave::CreateAssistantSoundBuffer(WORD  Channels, 
-											  DWORD sample_rate, 
+HRESULT CPlayWave::CreateAssistantSoundBuffer(WORD  Channels,
+											  DWORD sample_rate,
 											  WORD  bitCount)
 {
     HRESULT hr;
 
-    DSBPOSITIONNOTIFY*  aPosNotify = NULL; 
+    DSBPOSITIONNOTIFY*  aPosNotify = NULL;
     LPDIRECTSOUNDNOTIFY pDSNotify  = NULL;
 
     if( m_pDSnd == NULL )
         return CO_E_NOTINITIALIZED;
 
 	WAVEFORMATEX wfm;
-	ZeroMemory(&wfm, sizeof(WAVEFORMATEX)); 
-    wfm.wFormatTag      = WAVE_FORMAT_PCM; 
-    wfm.nChannels       = Channels; 
+	ZeroMemory(&wfm, sizeof(WAVEFORMATEX));
+    wfm.wFormatTag      = WAVE_FORMAT_PCM;
+    wfm.nChannels       = Channels;
     wfm.nSamplesPerSec  = sample_rate;
-    wfm.wBitsPerSample  = bitCount; 
+    wfm.wBitsPerSample  = bitCount;
     wfm.nBlockAlign     = wfm.wBitsPerSample / 8 * wfm.nChannels;
     wfm.nAvgBytesPerSec = wfm.nSamplesPerSec * wfm.nBlockAlign;
-	
+
     DSBUFFERDESC dsbd;
     ZeroMemory(&dsbd, sizeof(DSBUFFERDESC));
     dsbd.dwSize         = sizeof(DSBUFFERDESC);
     dsbd.dwFlags        = DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME |
-						  DSBCAPS_CTRLFREQUENCY| DSBCAPS_CTRLPOSITIONNOTIFY | 
+						  DSBCAPS_CTRLFREQUENCY| DSBCAPS_CTRLPOSITIONNOTIFY |
                           DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_GLOBALFOCUS;
 
 //    dsbd.dwBufferBytes   = 2 * wfm.nAvgBytesPerSec;		//2s pcm audio data len
@@ -448,7 +448,7 @@ HRESULT CPlayWave::CreateAssistantSoundBuffer(WORD  Channels,
 		return hr;
 
     // Create the notification events, so that we know when to fill
-    // the buffer as the sound plays. 
+    // the buffer as the sound plays.
 
 	return S_OK;
 }

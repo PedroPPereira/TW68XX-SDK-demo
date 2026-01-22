@@ -52,109 +52,109 @@ EndCopyLoop:
 }
 
 static void memcpy_sse(void *dst, void *src, int nQWORDs)
-{   
-#define   CACHEBLOCK   1024   //Ò»¸ö¿éÖÐÓÐ¶àÉÙQWORDs   
-	//ÐÞ¸Ä´ËÖµÓÐ¿ÉÄÜÊµÏÖ¸ü¸ßµÄËÙ¶È   
-	int   n=((int)(nQWORDs/CACHEBLOCK))*CACHEBLOCK;   
-	int   m=nQWORDs-n;   
-	if   (n)   
-	{   
-		_asm   //ÏÂÃæÏÈ¿½±´ÕûÊý¸ö¿é   
-		{   
-			mov   esi,   src   
-			mov   edi,   dst   
-			mov   ecx,   n //Òª¿½±´¶àÉÙ¸ö¿é   
-			lea   esi,   [esi+ecx*8]   
-			lea   edi,   [edi+ecx*8]   
-			neg   ecx   
-mainloop:   
-			mov   eax,   CACHEBLOCK   /   16   
-prefetchloop:   
-			mov   ebx,   [esi+ecx*8]   //Ô¤¶Á´ËÑ­»·   
-			mov   ebx,   [esi+ecx*8+64] //Ô¤¶ÁÏÂÑ­»·   
-			add   ecx,   16   
-			dec   eax   
-			jnz   prefetchloop   
-			sub   ecx,   CACHEBLOCK   
-			mov   eax,   CACHEBLOCK   /   8   
-writeloop:   
-			movq   mm0,   qword   ptr   [esi+ecx*8         ]   
-			movq   mm1,   qword   ptr   [esi+ecx*8+8   ]   
-			movq   mm2,   qword   ptr   [esi+ecx*8+16]   
-			movq   mm3,   qword   ptr   [esi+ecx*8+24]   
-			movq   mm4,   qword   ptr   [esi+ecx*8+32]   
-			movq   mm5,   qword   ptr   [esi+ecx*8+40]   
-			movq   mm6,   qword   ptr   [esi+ecx*8+48]   
-			movq   mm7,   qword   ptr   [esi+ecx*8+56]   
-			
-			movntq   qword   ptr   [edi+ecx*8       ],   mm0   
-			movntq   qword   ptr   [edi+ecx*8+8   ],   mm1   
-			movntq   qword   ptr   [edi+ecx*8+16],   mm2   
-			movntq   qword   ptr   [edi+ecx*8+24],   mm3   
-			movntq   qword   ptr   [edi+ecx*8+32],   mm4   
-			movntq   qword   ptr   [edi+ecx*8+40],   mm5   
-			movntq   qword   ptr   [edi+ecx*8+48],   mm6   
-			movntq   qword   ptr   [edi+ecx*8+56],   mm7   
-			add   ecx,   8   
-			dec   eax   
-			jnz   writeloop   
-			or   ecx,   ecx   
-			jnz   mainloop   
-		}   
-	}   
-	if   (m)   
-	{   
-		_asm   
-		{   
-			mov   esi,   src   
-			mov   edi,   dst   
-			mov   ecx,   m   
-			mov   ebx,   nQWORDs   
-			lea   esi,   [esi+ebx*8]   
-			lea   edi,   [edi+ebx*8]   
-			neg   ecx   
-copyloop:   
-			prefetchnta   [esi+ecx*8+512]     //Ô¤¶Á   
-			movq   mm0,   qword   ptr   [esi+ecx*8       ]   
-			movq   mm1,   qword   ptr   [esi+ecx*8+8   ]   
-			movq   mm2,   qword   ptr   [esi+ecx*8+16]   
-			movq   mm3,   qword   ptr   [esi+ecx*8+24]   
-			movq   mm4,   qword   ptr   [esi+ecx*8+32]   
-			movq   mm5,   qword   ptr   [esi+ecx*8+40]   
-			movq   mm6,   qword   ptr   [esi+ecx*8+48]   
-			movq   mm7,   qword   ptr   [esi+ecx*8+56]   
-			
-			movntq   qword   ptr   [edi+ecx*8       ],   mm0   
-			movntq   qword   ptr   [edi+ecx*8+8   ],   mm1   
-			movntq   qword   ptr   [edi+ecx*8+16],   mm2   
-			movntq   qword   ptr   [edi+ecx*8+24],   mm3   
-			movntq   qword   ptr   [edi+ecx*8+32],   mm4   
-			movntq   qword   ptr   [edi+ecx*8+40],   mm5   
-			movntq   qword   ptr   [edi+ecx*8+48],   mm6   
-			movntq   qword   ptr   [edi+ecx*8+56],   mm7   
-			add   ecx,   8   
-			jnz   copyloop   
-			sfence   
-			emms   
-		}   
-	}   
-	else   
-	{   
-		_asm   
-		{   
-			sfence   
-			emms   
-		}   
-	}   
-} 
+{
+#define   CACHEBLOCK   1024   //Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½ï¿½ï¿½QWORDs
+	//ï¿½Þ¸Ä´ï¿½Öµï¿½Ð¿ï¿½ï¿½ï¿½Êµï¿½Ö¸ï¿½ï¿½ßµï¿½ï¿½Ù¶ï¿½
+	int   n=((int)(nQWORDs/CACHEBLOCK))*CACHEBLOCK;
+	int   m=nQWORDs-n;
+	if   (n)
+	{
+		_asm   //ï¿½ï¿½ï¿½ï¿½ï¿½È¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+		{
+			mov   esi,   src
+			mov   edi,   dst
+			mov   ecx,   n //Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù¸ï¿½ï¿½ï¿½
+			lea   esi,   [esi+ecx*8]
+			lea   edi,   [edi+ecx*8]
+			neg   ecx
+mainloop:
+			mov   eax,   CACHEBLOCK   /   16
+prefetchloop:
+			mov   ebx,   [esi+ecx*8]   //Ô¤ï¿½ï¿½ï¿½ï¿½Ñ­ï¿½ï¿½
+			mov   ebx,   [esi+ecx*8+64] //Ô¤ï¿½ï¿½ï¿½ï¿½Ñ­ï¿½ï¿½
+			add   ecx,   16
+			dec   eax
+			jnz   prefetchloop
+			sub   ecx,   CACHEBLOCK
+			mov   eax,   CACHEBLOCK   /   8
+writeloop:
+			movq   mm0,   qword   ptr   [esi+ecx*8         ]
+			movq   mm1,   qword   ptr   [esi+ecx*8+8   ]
+			movq   mm2,   qword   ptr   [esi+ecx*8+16]
+			movq   mm3,   qword   ptr   [esi+ecx*8+24]
+			movq   mm4,   qword   ptr   [esi+ecx*8+32]
+			movq   mm5,   qword   ptr   [esi+ecx*8+40]
+			movq   mm6,   qword   ptr   [esi+ecx*8+48]
+			movq   mm7,   qword   ptr   [esi+ecx*8+56]
+
+			movntq   qword   ptr   [edi+ecx*8       ],   mm0
+			movntq   qword   ptr   [edi+ecx*8+8   ],   mm1
+			movntq   qword   ptr   [edi+ecx*8+16],   mm2
+			movntq   qword   ptr   [edi+ecx*8+24],   mm3
+			movntq   qword   ptr   [edi+ecx*8+32],   mm4
+			movntq   qword   ptr   [edi+ecx*8+40],   mm5
+			movntq   qword   ptr   [edi+ecx*8+48],   mm6
+			movntq   qword   ptr   [edi+ecx*8+56],   mm7
+			add   ecx,   8
+			dec   eax
+			jnz   writeloop
+			or   ecx,   ecx
+			jnz   mainloop
+		}
+	}
+	if   (m)
+	{
+		_asm
+		{
+			mov   esi,   src
+			mov   edi,   dst
+			mov   ecx,   m
+			mov   ebx,   nQWORDs
+			lea   esi,   [esi+ebx*8]
+			lea   edi,   [edi+ebx*8]
+			neg   ecx
+copyloop:
+			prefetchnta   [esi+ecx*8+512]     //Ô¤ï¿½ï¿½
+			movq   mm0,   qword   ptr   [esi+ecx*8       ]
+			movq   mm1,   qword   ptr   [esi+ecx*8+8   ]
+			movq   mm2,   qword   ptr   [esi+ecx*8+16]
+			movq   mm3,   qword   ptr   [esi+ecx*8+24]
+			movq   mm4,   qword   ptr   [esi+ecx*8+32]
+			movq   mm5,   qword   ptr   [esi+ecx*8+40]
+			movq   mm6,   qword   ptr   [esi+ecx*8+48]
+			movq   mm7,   qword   ptr   [esi+ecx*8+56]
+
+			movntq   qword   ptr   [edi+ecx*8       ],   mm0
+			movntq   qword   ptr   [edi+ecx*8+8   ],   mm1
+			movntq   qword   ptr   [edi+ecx*8+16],   mm2
+			movntq   qword   ptr   [edi+ecx*8+24],   mm3
+			movntq   qword   ptr   [edi+ecx*8+32],   mm4
+			movntq   qword   ptr   [edi+ecx*8+40],   mm5
+			movntq   qword   ptr   [edi+ecx*8+48],   mm6
+			movntq   qword   ptr   [edi+ecx*8+56],   mm7
+			add   ecx,   8
+			jnz   copyloop
+			sfence
+			emms
+		}
+	}
+	else
+	{
+		_asm
+		{
+			sfence
+			emms
+		}
+	}
+}
 */
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
 //-----------------------------------------------------------------------------
-// Name: 
-// Desc: 
+// Name:
+// Desc:
 //-----------------------------------------------------------------------------
 CSurface::CSurface()
 {
@@ -164,8 +164,8 @@ CSurface::CSurface()
 }
 
 //-----------------------------------------------------------------------------
-// Name: 
-// Desc: 
+// Name:
+// Desc:
 //-----------------------------------------------------------------------------
 CSurface::~CSurface()
 {
@@ -176,8 +176,8 @@ CSurface::~CSurface()
 
 
 //-----------------------------------------------------------------------------
-// Name: 
-// Desc: 
+// Name:
+// Desc:
 //-----------------------------------------------------------------------------
 HRESULT CSurface::Create( LPDIRECTDRAWSURFACE7 pdds )
 {
@@ -202,8 +202,8 @@ HRESULT CSurface::Create( LPDIRECTDRAWSURFACE7 pdds )
 
 
 //-----------------------------------------------------------------------------
-// Name: 
-// Desc: 
+// Name:
+// Desc:
 //-----------------------------------------------------------------------------
 HRESULT CSurface::Create( LPDIRECTDRAW7 pDD, DDSURFACEDESC2* pddsd )
 {
@@ -241,16 +241,16 @@ HRESULT CSurface::Create( LPDIRECTDRAW7 pDD, DDSURFACEDESC2* pddsd )
 
 	m_ddsd.ddsCaps.dwCaps = (DDSCAPS_VIDEOMEMORY/*|DDSCAPS_LOCALVIDMEM*/|DDSCAPS_OFFSCREENPLAIN);
 	m_ddsd.dwFlags = DDSD_PITCH|DDSD_CAPS|DDSD_WIDTH|DDSD_HEIGHT|DDSD_PIXELFORMAT;
-		
+
     return S_OK;
 }
 
 
 //-----------------------------------------------------------------------------
-// Name: 
-// Desc: 
+// Name:
+// Desc:
 //-----------------------------------------------------------------------------
-HRESULT CSurface::Create( LPDIRECTDRAW7 pDD, DWORD dwWidth, DWORD dwHeight, 
+HRESULT CSurface::Create( LPDIRECTDRAW7 pDD, DWORD dwWidth, DWORD dwHeight,
 						  int pixel_format, PVOID lpSurface)
 {
 	DDSURFACEDESC2 ddsd;
@@ -258,7 +258,7 @@ HRESULT CSurface::Create( LPDIRECTDRAW7 pDD, DWORD dwWidth, DWORD dwHeight,
 	DWORD caps  = lpSurface ? DDSCAPS_SYSTEMMEMORY : 0;
 
 	ZeroMemory(&ddsd, sizeof(ddsd));
-	if(pixel_format >= 0) { 
+	if(pixel_format >= 0) {
 		flags |= DDSD_PIXELFORMAT | (lpSurface ? DDSD_PITCH : 0);
 		if(!g_pixelformatindex[pixel_format]) {
 			return E_INVALIDARG;
@@ -283,26 +283,26 @@ HRESULT CSurface::Create( LPDIRECTDRAW7 pDD, DWORD dwWidth, DWORD dwHeight,
 }
 
 //-----------------------------------------------------------------------------
-// Name: 
-// Desc: 
+// Name:
+// Desc:
 //-----------------------------------------------------------------------------
 HRESULT CSurface::Destroy()
 {
 	m_ddsd.dwWidth = 0;
 	m_ddsd.dwHeight= 0;
     SAFE_RELEASE( m_pdds );
-	
+
     return S_OK;
 }
 
 
 //-----------------------------------------------------------------------------
 // Name: CSurface::DrawBitmap()
-// Desc: Draws a bitmap over an entire DirectDrawSurface, stretching the 
+// Desc: Draws a bitmap over an entire DirectDrawSurface, stretching the
 //       bitmap if nessasary
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawBitmap( HBITMAP hBMP, 
-                              DWORD dwBMPOriginX, DWORD dwBMPOriginY, 
+HRESULT CSurface::DrawBitmap( HBITMAP hBMP,
+                              DWORD dwBMPOriginX, DWORD dwBMPOriginY,
                               DWORD dwBMPWidth, DWORD dwBMPHeight )
 {
     HDC            hDCImage;
@@ -336,15 +336,15 @@ HRESULT CSurface::DrawBitmap( HBITMAP hBMP,
     GetObject( hBMP, sizeof(bmp), &bmp );
 
     // Use the passed size, unless zero
-    dwBMPWidth  = ( dwBMPWidth  == 0 ) ? bmp.bmWidth  : dwBMPWidth;     
+    dwBMPWidth  = ( dwBMPWidth  == 0 ) ? bmp.bmWidth  : dwBMPWidth;
     dwBMPHeight = ( dwBMPHeight == 0 ) ? bmp.bmHeight : dwBMPHeight;
 
     // Stretch the bitmap to cover this surface
     if( FAILED( hr = m_pdds->GetDC( &hDC ) ) )
         return hr;
 
-    StretchBlt( hDC, 0, 0, 
-                ddsd.dwWidth, ddsd.dwHeight, 
+    StretchBlt( hDC, 0, 0,
+                ddsd.dwWidth, ddsd.dwHeight,
                 hDCImage, dwBMPOriginX, dwBMPOriginY,
                 dwBMPWidth, dwBMPHeight, SRCCOPY );
 
@@ -360,9 +360,9 @@ HRESULT CSurface::DrawBitmap( HBITMAP hBMP,
 //-----------------------------------------------------------------------------
 // Name: CSurface::DrawText()
 // Desc: Draws a text string on a DirectDraw surface using hFont or the default
-//       GDI font if hFont is NULL.  
+//       GDI font if hFont is NULL.
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawText( HFONT hFont, TCHAR* strText, 
+HRESULT CSurface::DrawText( HFONT hFont, TCHAR* strText,
                             DWORD dwOriginX, DWORD dwOriginY,
                             COLORREF crBackground, COLORREF crForeground )
 {
@@ -401,7 +401,7 @@ HRESULT CSurface::DrawText( HFONT hFont, TCHAR* strText,
 // Desc: Load a bitmap from a file or resource into a DirectDraw surface.
 //       normaly used to re-load a surface after a restore.
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawBitmap( TCHAR* strBMP, 
+HRESULT CSurface::DrawBitmap( TCHAR* strBMP,
                               DWORD dwDesiredWidth, DWORD dwDesiredHeight  )
 {
     HBITMAP hBMP;
@@ -411,13 +411,13 @@ HRESULT CSurface::DrawBitmap( TCHAR* strBMP,
         return E_INVALIDARG;
 
     //  Try to load the bitmap as a resource, if that fails, try it as a file
-    hBMP = (HBITMAP) LoadImage( GetModuleHandle(NULL), strBMP, 
-                                IMAGE_BITMAP, dwDesiredWidth, dwDesiredHeight, 
+    hBMP = (HBITMAP) LoadImage( GetModuleHandle(NULL), strBMP,
+                                IMAGE_BITMAP, dwDesiredWidth, dwDesiredHeight,
                                 LR_CREATEDIBSECTION );
     if( hBMP == NULL )
     {
-        hBMP = (HBITMAP) LoadImage( NULL, strBMP, IMAGE_BITMAP, 
-                                    dwDesiredWidth, dwDesiredHeight, 
+        hBMP = (HBITMAP) LoadImage( NULL, strBMP, IMAGE_BITMAP,
+                                    dwDesiredWidth, dwDesiredHeight,
                                     LR_LOADFROMFILE | LR_CREATEDIBSECTION );
         if( hBMP == NULL )
             return E_FAIL;
@@ -437,8 +437,8 @@ HRESULT CSurface::DrawBitmap( TCHAR* strBMP,
 
 
 //-----------------------------------------------------------------------------
-// Name: 
-// Desc: 
+// Name:
+// Desc:
 //-----------------------------------------------------------------------------
 HRESULT CSurface::SetColorKey( DWORD dwColorKey )
 {
@@ -450,15 +450,15 @@ HRESULT CSurface::SetColorKey( DWORD dwColorKey )
     DDCOLORKEY ddck;
     ddck.dwColorSpaceLowValue  = ConvertGDIColor( dwColorKey );
     ddck.dwColorSpaceHighValue = ConvertGDIColor( dwColorKey );
-    
+
     return m_pdds->SetColorKey( DDCKEY_SRCBLT, &ddck );
 }
 
 
 //-----------------------------------------------------------------------------
 // Name: CSurface::ConvertGDIColor()
-// Desc: Converts a GDI color (0x00bbggrr) into the equivalent color on a 
-//       DirectDrawSurface using its pixel format.  
+// Desc: Converts a GDI color (0x00bbggrr) into the equivalent color on a
+//       DirectDrawSurface using its pixel format.
 //-----------------------------------------------------------------------------
 DWORD CSurface::ConvertGDIColor( COLORREF dwGDIColor )
 {
@@ -485,9 +485,9 @@ DWORD CSurface::ConvertGDIColor( COLORREF dwGDIColor )
     hr = m_pdds->Lock( NULL, &ddsd, DDLOCK_WAIT, NULL );
     if( hr == DD_OK)
     {
-        dw = *(DWORD *) ddsd.lpSurface; 
+        dw = *(DWORD *) ddsd.lpSurface;
         if( ddsd.ddpfPixelFormat.dwRGBBitCount < 32 ) // Mask it to bpp
-            dw &= ( 1 << ddsd.ddpfPixelFormat.dwRGBBitCount ) - 1;  
+            dw &= ( 1 << ddsd.ddpfPixelFormat.dwRGBBitCount ) - 1;
         m_pdds->Unlock(NULL);
     }
 
@@ -497,8 +497,8 @@ DWORD CSurface::ConvertGDIColor( COLORREF dwGDIColor )
         SetPixel( hdc, 0, 0, rgbT );
         m_pdds->ReleaseDC(hdc);
     }
-    
-    return dw;    
+
+    return dw;
 }
 
 
@@ -509,7 +509,7 @@ DWORD CSurface::ConvertGDIColor( COLORREF dwGDIColor )
 HRESULT CSurface::GetBitMaskInfo( DWORD dwBitMask, DWORD* pdwShift, DWORD* pdwBits )
 {
     DWORD dwShift = 0;
-    DWORD dwBits  = 0; 
+    DWORD dwBits  = 0;
 
     if( pdwShift == NULL || pdwBits == NULL )
         return E_INVALIDARG;
@@ -539,13 +539,13 @@ HRESULT CSurface::GetBitMaskInfo( DWORD dwBitMask, DWORD* pdwShift, DWORD* pdwBi
 // Name: CSurface::DrawYuy2()
 // Desc: copy the yuy2 data to surface
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawYuy2(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, BOOL isMirror, LONG lPitch)
+HRESULT CSurface::DrawYuy2(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, bool isMirror, LONG lPitch)
 {
 	if(!pddsd || !pddsd->lpSurface)
 		return E_INVALIDARG;
 
 	RECT rcs, rcd;
-	
+
 	if(rcDest)	rcd = *rcDest;
 	else SetRect(&rcd, 0, 0, pddsd->dwWidth, pddsd->dwHeight);
 	if(rcSrc)	rcs = *rcSrc;
@@ -620,13 +620,13 @@ HRESULT CSurface::DrawYuy2(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT
 // Name: CSurface::DrawYv12()
 // Desc: copy the yuv12 - YUV420Planner data to surface
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawYv12(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, BOOL isMirror, LONG lPitch)
+HRESULT CSurface::DrawYv12(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, bool isMirror, LONG lPitch)
 {
 	if(!pddsd || !pddsd->lpSurface)
 		return E_INVALIDARG;
 
 	RECT rcs, rcd;
-	
+
 	if(rcDest)	rcd = *rcDest;
 	else SetRect(&rcd, 0, 0, pddsd->dwWidth, pddsd->dwHeight);
 	if(rcSrc)	rcs = *rcSrc;
@@ -647,7 +647,7 @@ HRESULT CSurface::DrawYv12(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT
 	if(lpSurf)
 	{
 		DWORD i = 0;
-		
+
 		// fill Y data
 		lpY	+= rcs.top*lPitch + rcs.left;
 		lpY1+= rcd.top*pddsd->lPitch + rcd.left;
@@ -662,7 +662,7 @@ HRESULT CSurface::DrawYv12(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT
 			lpY  += lPitch;
 			lpY1 += pddsd->lPitch;
 		}
-		
+
 		// fill V, U data
 		lpV += rcs.top*lPitch/4 + rcs.left / 2;
 		lpV1+= rcd.top*pddsd->lPitch/4 + rcd.left / 2;
@@ -697,7 +697,7 @@ HRESULT CSurface::DrawYv12(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT
 // Name: CSurface::DrawYuy2()
 // Desc: copy the yuy2 data to surface
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawYuy2(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, BOOL isMirror, LONG lPitch)
+HRESULT CSurface::DrawYuy2(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, bool isMirror, LONG lPitch)
 {
 	HRESULT hr;
     DDSURFACEDESC2 ddsd;
@@ -710,7 +710,7 @@ HRESULT CSurface::DrawYuy2(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
     if( hr == DD_OK)
     {
 		RECT rcs, rcd;
-		
+
 		if(rcDest)	rcd = *rcDest;
 		else SetRect(&rcd, 0, 0, ddsd.dwWidth, ddsd.dwHeight);
 		if(rcSrc)	rcs = *rcSrc;
@@ -742,7 +742,7 @@ HRESULT CSurface::DrawYuy2(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
 			pSurface->Unlock(NULL);
 			throw;
 		}
-        
+
 		pSurface->Unlock(NULL);
     }
 
@@ -753,7 +753,7 @@ HRESULT CSurface::DrawYuy2(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
 // Name: CSurface::DrawYv12()
 // Desc: copy the yuv12 - YUV420Planner data to surface
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawYv12(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, BOOL isMirror, LONG lPitch)
+HRESULT CSurface::DrawYv12(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, bool isMirror, LONG lPitch)
 {
 	HRESULT hr;
     DDSURFACEDESC2 ddsd;
@@ -766,7 +766,7 @@ HRESULT CSurface::DrawYv12(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
     if( hr == DD_OK)
     {
 		RECT rcs, rcd;
-		
+
 		if(rcDest)	rcd = *rcDest;
 		else SetRect(&rcd, 0, 0, ddsd.dwWidth, ddsd.dwHeight);
 		if(rcSrc)	rcs = *rcSrc;
@@ -782,12 +782,12 @@ HRESULT CSurface::DrawYv12(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
 		LPBYTE lpV1 = lpY1 + ddsd.lPitch  * ddsd.dwHeight * 5 / 4;
 		DWORD  w = min(rcs.right-rcs.left, rcd.right-rcd.left);
 		DWORD  h = min(rcs.bottom-rcs.top, rcd.bottom-rcd.top);
-	
+
 		// copy data to overlay surface
 		if(lpSurf)
 		{
 			DWORD i = 0;
-			
+
 			// fill Y data
 			lpY	+= rcs.top*lPitch + rcs.left;
 			lpY1+= rcd.top*ddsd.lPitch + rcd.left;
@@ -802,7 +802,7 @@ HRESULT CSurface::DrawYv12(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
 				lpY  += lPitch;
 				lpY1 += ddsd.lPitch;
 			}
-			
+
 			// fill V, U data
 			lpV += rcs.top*lPitch/4 + rcs.left/2;
 			lpV1+= rcd.top*ddsd.lPitch/4 + rcd.left/2;
@@ -829,7 +829,7 @@ HRESULT CSurface::DrawYv12(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
 				lpU1 += ddsd.lPitch / 2;
 			}
 		}
-        
+
 		pSurface->Unlock(NULL);
     }
 
@@ -840,32 +840,32 @@ HRESULT CSurface::DrawYv12(LPDIRECTDRAWSURFACE7 pSurface, PBYTE data, SIZE srcSi
 // Name: CSurface::DrawRgb()
 // Desc: copy the DrawRgb data to surface
 //-----------------------------------------------------------------------------
-HRESULT CSurface::DrawRgb(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, BOOL isMirror, LONG lPitch)
+HRESULT CSurface::DrawRgb(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, bool isMirror, LONG lPitch)
 {
 	if(!pddsd || !pddsd->lpSurface)
 		return E_INVALIDARG;
-	
+
 	RECT rcs, rcd;
-	
+
 	if(rcDest)	rcd = *rcDest;
 	else SetRect(&rcd, 0, 0, pddsd->dwWidth, pddsd->dwHeight);
 	if(rcSrc)	rcs = *rcSrc;
 	else SetRect(&rcs, 0, 0, srcSize.cx, srcSize.cy);
-	
+
 	PBYTE pDest = (PBYTE)pddsd->lpSurface;
 	DWORD dwLine= srcSize.cx*pddsd->ddpfPixelFormat.dwBumpBitCount/8;
 	DWORD  w = min(rcs.right-rcs.left, rcd.right-rcd.left);
 	DWORD  h = min(rcs.bottom-rcs.top, rcd.bottom-rcd.top);
 	lPitch = (lPitch==0) ? dwLine : lPitch;
-	
+
 	pDest += pddsd->lPitch*rcd.top + (rcd.left*pddsd->ddpfPixelFormat.dwBumpBitCount/8);
 	data  += lPitch*rcs.top + (rcs.left*pddsd->ddpfPixelFormat.dwBumpBitCount/8);
-	
+
 	try {
 		if(isMirror) {
 			PWORD pd=NULL, ps=NULL;
 			data  += w*pddsd->ddpfPixelFormat.dwBumpBitCount/8;
-			
+
 			for(DWORD i=0; i<h; i++)
 			{
 				pd = (PWORD)pDest;
@@ -884,7 +884,7 @@ HRESULT CSurface::DrawRgb(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT*
 			for(DWORD i=0; i<h; i++) {
 				//memcpyMMX(pDest, data, w);
 				memcpy(pDest, data, w);
-				
+
 				pDest += pddsd->lPitch;
 				data  += lPitch;
 				//g_Util.memcpyMMX(pDest, buff, dwLine);
@@ -894,11 +894,11 @@ HRESULT CSurface::DrawRgb(DDSURFACEDESC2* pddsd, PBYTE data, SIZE srcSize, RECT*
 	catch(...){
 		throw;
 	}
-	
+
 	return S_OK;
 }
 
-BOOL CSurface::CopyData(PBYTE buff)
+bool CSurface::CopyData(PBYTE buff)
 {
 	HRESULT hr;
     DDSURFACEDESC2 ddsd;
@@ -920,7 +920,7 @@ BOOL CSurface::CopyData(PBYTE buff)
 			m_pdds->Unlock(NULL);
 			throw;
 		}
-        
+
 		m_pdds->Unlock(NULL);
     }
 	else
@@ -951,7 +951,7 @@ PVOID CSurface::GetBuffer(DWORD *pitch)
 	return NULL;
 }
 
-HRESULT CSurface::Draw(PBYTE data, BOOL isMirror, LONG lPitch)
+HRESULT CSurface::Draw(PBYTE data, bool isMirror, LONG lPitch)
 {
 	HRESULT hr = E_FAIL;
 
@@ -1009,7 +1009,7 @@ HRESULT CSurface::SetSurface(PVOID lpSurface, int width, int height)
 	ddsd.dwHeight = height;
 	ddsd.lPitch	  = width * 2;
 	ddsd.lpSurface= lpSurface;
-	
+
 	HRESULT hr = m_pdds->SetSurfaceDesc(&ddsd, 0);
 	if(SUCCEEDED(hr))
 		m_pdds->GetSurfaceDesc(&m_ddsd);
@@ -1017,7 +1017,7 @@ HRESULT CSurface::SetSurface(PVOID lpSurface, int width, int height)
 	return hr;
 }
 
-HRESULT CSurface::Draw(LPDIRECTDRAWSURFACE7 pdds, BOOL isMirror)
+HRESULT CSurface::Draw(LPDIRECTDRAWSURFACE7 pdds, bool isMirror)
 {
 	HRESULT hr = E_FAIL;
 	if( pdds )
@@ -1031,13 +1031,13 @@ HRESULT CSurface::Draw(LPDIRECTDRAWSURFACE7 pdds, BOOL isMirror)
 	return hr;
 }
 
-HRESULT CSurface::Draw(LPDIRECTDRAWSURFACE7 pdds, RECT* rcSrc, RECT* rcDst, BOOL bSrcClkKey)
+HRESULT CSurface::Draw(LPDIRECTDRAWSURFACE7 pdds, RECT* rcSrc, RECT* rcDst, bool bSrcClkKey)
 {
 	HRESULT hr = E_FAIL;
 	if( pdds )
 	{
 		hr = m_pdds->Blt( rcDst, pdds, rcSrc, /*DDBLT_ASYNC |*/ DDBLT_WAIT|(bSrcClkKey?DDBLT_KEYSRC:0), NULL);
 	}
-	
+
 	return hr;
 }

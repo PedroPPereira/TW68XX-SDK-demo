@@ -14,7 +14,7 @@ public:
 
 public:
 	void Create(LPCTSTR filename){lstrcpy(m_filename, filename);}
-	BOOL ReadStruct(LPCTSTR Section, LPCTSTR Key, LPVOID lpStruct, UINT uSizeStruct)
+	bool ReadStruct(LPCTSTR Section, LPCTSTR Key, LPVOID lpStruct, UINT uSizeStruct)
 	{
 		return GetPrivateProfileStruct(Section, Key, lpStruct, uSizeStruct, m_filename);
 	}
@@ -27,15 +27,15 @@ public:
 	{
 		return GetPrivateProfileInt(Section, Key, nDefault, m_filename);
 	}
-	BOOL WriteStruct(LPCTSTR Section, LPCTSTR Key, LPVOID lpStruct, UINT uSizeStruct)
+	bool WriteStruct(LPCTSTR Section, LPCTSTR Key, LPVOID lpStruct, UINT uSizeStruct)
 	{
 		return WritePrivateProfileStruct(Section, Key, lpStruct, uSizeStruct, m_filename);
 	}
-	BOOL WriteString(LPCTSTR Section, LPCTSTR Key, LPCTSTR lpString)
+	bool WriteString(LPCTSTR Section, LPCTSTR Key, LPCTSTR lpString)
 	{
 		return WritePrivateProfileString(Section, Key, lpString, m_filename);
 	}
-	BOOL WriteInt(LPCTSTR Section, LPCTSTR Key, int nValue)
+	bool WriteInt(LPCTSTR Section, LPCTSTR Key, int nValue)
 	{
 		TCHAR strInt[10];
 		wsprintf(strInt, TEXT("%d"), nValue);

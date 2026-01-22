@@ -93,15 +93,15 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CDevicePage message handlers
 
-void CDevicePage::OnOK() 
+void CDevicePage::OnOK()
 {
 }
 
-void CDevicePage::OnCancel() 
+void CDevicePage::OnCancel()
 {
 }
 
-void CDevicePage::OnRadioGpioInput() 
+void CDevicePage::OnRadioGpioInput()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
@@ -112,11 +112,11 @@ void CDevicePage::OnRadioGpioInput()
 	fTwGPIOEnableOutput(m_hGpio, m_nGpio, 1, FALSE);
 }
 
-void CDevicePage::OnRadioGpioOut0() 
+void CDevicePage::OnRadioGpioOut0()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	UpdateData(TRUE);
 
 	TF_TwGPIOEnableOutput fTwGPIOEnableOutput = (TF_TwGPIOEnableOutput)GetProcAddress(hSdk, "TwGPIOEnableOutput");
@@ -127,39 +127,39 @@ void CDevicePage::OnRadioGpioOut0()
 	fTwGPIOSetBits(m_hGpio, m_nGpio, 1, &bitSet);
 }
 
-void CDevicePage::OnRadioGpioOut1() 
+void CDevicePage::OnRadioGpioOut1()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 
 	UpdateData(TRUE);
-	
+
 	TF_TwGPIOEnableOutput fTwGPIOEnableOutput = (TF_TwGPIOEnableOutput)GetProcAddress(hSdk, "TwGPIOEnableOutput");
 	fTwGPIOEnableOutput(m_hGpio, m_nGpio, 1, TRUE);
-	
+
 	TF_TwGPIOSetBits fTwGPIOSetBits = (TF_TwGPIOSetBits)GetProcAddress(hSdk, "TwGPIOSetBits");
 	ULONG bitSet = 1;
 	fTwGPIOSetBits(m_hGpio, m_nGpio, 1, &bitSet);
 }
 
-void CDevicePage::OnBtnGpioRead() 
+void CDevicePage::OnBtnGpioRead()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwGPIOGetBits fTwGPIOGetBits = (TF_TwGPIOGetBits)GetProcAddress(hSdk, "TwGPIOGetBits");
 	fTwGPIOGetBits(m_hGpio, m_nGpio, 1, (PULONG)&m_nGpioBit);
 	UpdateData(FALSE);
 }
 
-void CDevicePage::OnSelchangeComboGpio() 
+void CDevicePage::OnSelchangeComboGpio()
 {
 	UpdateData(TRUE);
 	m_nGpioMode = -1;
 	UpdateData(FALSE);
 }
 
-BOOL CDevicePage::Split(CString line,CString sep,CStringArray &strArr)
+bool CDevicePage::Split(CString line,CString sep,CStringArray &strArr)
 {
 	INT posi(0);
 	CString temp(TEXT(""));
@@ -190,11 +190,11 @@ BYTE CDevicePage::Str2Byte(CString strHex)
 	return ((Char2Hex(strHex[0])<<4) | ((Char2Hex(strHex[1]))&0x0F));
 }
 
-void CDevicePage::OnBtnI2cread() 
+void CDevicePage::OnBtnI2cread()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwI2CRead fTwI2CRead  = (TF_TwI2CRead)GetProcAddress(hSdk, "TwI2CRead");
 	UINT nWriteBytes=1;
 	BYTE Bytes2Write[100];
@@ -227,20 +227,20 @@ void CDevicePage::OnBtnI2cread()
 }
 
 
-void CDevicePage::OnBtnRead24c02() 
+void CDevicePage::OnBtnRead24c02()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwI2CRead fTwI2CRead  = (TF_TwI2CRead)GetProcAddress(hSdk, "TwI2CRead");
 	UINT nWriteBytes=1;
 	BYTE Bytes2Write[100];
 	BYTE Bytes2Read[100];
-	
+
 	UpdateData(TRUE);
 	ZeroMemory(Bytes2Write, 100);
 	ZeroMemory(Bytes2Read, 100);
-	
+
 	CStringArray strBytes;
 	CString		 strSep(BYTES_SEP);
 	UINT i;
@@ -250,7 +250,7 @@ void CDevicePage::OnBtnRead24c02()
 	for(i=0; i<nWriteBytes; i++) {
 		Bytes2Write[i] = Str2Byte(strBytes.GetAt(i));
 	}
-	
+
 	TF_TwI2CWrite fTwI2CWrite  = (TF_TwI2CWrite)GetProcAddress(hSdk, "TwI2CWrite");
 	TF_TwI2CWriteNoStop fTwI2CWriteNoStop  = (TF_TwI2CWriteNoStop)GetProcAddress(hSdk, "TwI2CWriteNoStop");
 
@@ -269,23 +269,23 @@ void CDevicePage::OnBtnRead24c02()
 	UpdateData(FALSE);
 }
 
-void CDevicePage::OnBtnI2cwrite() 
+void CDevicePage::OnBtnI2cwrite()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
-	
+
 	TF_TwI2CWrite fTwI2CWrite  = (TF_TwI2CWrite)GetProcAddress(hSdk, "TwI2CWrite");
 	UINT nWriteBytes=1;
 	BYTE Bytes2Write[100];
-	
+
 	ZeroMemory(Bytes2Write, 100);
-	
+
 	CStringArray strBytes;
 	CString		 strSep(BYTES_SEP);
 	UINT i;
 	Split(m_i2cWriteData, strSep, strBytes);
 	nWriteBytes = (UINT)strBytes.GetSize();
-	
+
 	for(i=0; i<nWriteBytes; i++) {
 		Bytes2Write[i] = Str2Byte(strBytes.GetAt(i));
 	}
@@ -293,7 +293,7 @@ void CDevicePage::OnBtnI2cwrite()
 	fTwI2CWrite(m_hI2C, nWriteBytes, Bytes2Write);
 }
 
-void CDevicePage::OnChangeEditI2cwrite() 
+void CDevicePage::OnChangeEditI2cwrite()
 {
 	CString strOld = m_i2cWriteData;
 	int i, nPos, nPosEnd;
@@ -335,11 +335,11 @@ void CDevicePage::OnChangeEditI2cwrite()
 	((CEdit*)GetDlgItem(IDC_EDIT_I2CWRITE))->SetSel(i, i);
 }
 
-void CDevicePage::OnChangeEditI2creadAddr() 
+void CDevicePage::OnChangeEditI2creadAddr()
 {
 	CString strOld = m_i2cReadAddr;
 	int i, nPos, nPosEnd;
-	
+
 	((CEdit*)GetDlgItem(IDC_EDIT_I2CREAD_ADDR))->GetSel(nPos, nPosEnd);
 	UpdateData(TRUE);
 
@@ -358,26 +358,26 @@ void CDevicePage::OnChangeEditI2creadAddr()
 			break;
 		}
 	}
-	
+
 	for(i=0; i<m_i2cReadAddr.GetLength(); i++) {
 		if(m_i2cReadAddr[i] == BYTES_SEP) {
 			m_i2cReadAddr.Delete(i);
 			i--;
 		}
 	}
-	
+
 	int nSep = (m_i2cReadAddr.GetLength() / 2);
 	for(i=0; i<nSep; i++) {
 		m_i2cReadAddr.Insert((i+1)*2 + i, BYTES_SEP);
 	}
-	
+
 	UpdateData(FALSE);
-	
+
 	i = min(m_i2cReadAddr.GetLength(), nPos+1);
 	((CEdit*)GetDlgItem(IDC_EDIT_I2CREAD_ADDR))->SetSel(i, i);
 }
 
-BOOL CDevicePage::SetId(int nId)
+bool CDevicePage::SetId(int nId)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
@@ -386,7 +386,7 @@ BOOL CDevicePage::SetId(int nId)
 	TF_TwGPIOOpen  fTwGPIOOpen = (TF_TwGPIOOpen)GetProcAddress(hSdk, "TwGPIOOpen");
 	TF_TwGetDeviceHandle fTwGetDeviceHandle = (TF_TwGetDeviceHandle)GetProcAddress(hSdk, "TwGetDeviceHandle");
 	TF_TwGetDeviceAudioHandle fTwGetDeviceAudioHandle = (TF_TwGetDeviceAudioHandle)GetProcAddress(hSdk, "TwGetDeviceAudioHandle");
-	
+
 	if((m_hGpio!=NULL) || (m_hI2C!=NULL)) {
 		TF_TwI2CClose  fTwI2CClose = (TF_TwI2CClose)GetProcAddress(hSdk, "TwI2CClose");
 		TF_TwGPIOClose fTwGPIOClose= (TF_TwGPIOClose)GetProcAddress(hSdk, "TwGPIOClose");
@@ -405,8 +405,8 @@ BOOL CDevicePage::SetId(int nId)
 	m_hGpio = fTwGPIOOpen(m_hDevice);
 	m_hI2C  = fTwI2COpen(m_hDevice);
 
-	BOOL bGpio = (m_hGpio!=NULL);
-	BOOL bI2C  = (m_hI2C!=NULL);
+	bool bGpio = (m_hGpio!=NULL);
+	bool bI2C  = (m_hI2C!=NULL);
 
 	GetDlgItem(IDC_BTN_I2CWRITE)->EnableWindow(bI2C);
 	GetDlgItem(IDC_EDIT_I2CWRITE)->EnableWindow(bI2C);
@@ -421,7 +421,7 @@ BOOL CDevicePage::SetId(int nId)
 	GetDlgItem(IDC_RADIO_GPIO_OUT1)->EnableWindow(bGpio);
 	GetDlgItem(IDC_BTN_GPIO_READ)->EnableWindow(bGpio);
 
-	BOOL bAudioDevice = (m_hDeviceAudio!=NULL);
+	bool bAudioDevice = (m_hDeviceAudio!=NULL);
 	GetDlgItem(IDC_EDIT_AUDIO_REG_ADDR)->EnableWindow(bAudioDevice);
 	GetDlgItem(IDC_EDIT_AUDIO_REG_VALUE)->EnableWindow(bAudioDevice);
 	GetDlgItem(IDC_BTN_AUDIO_REG_WRITE)->EnableWindow(bAudioDevice);
@@ -432,7 +432,7 @@ BOOL CDevicePage::SetId(int nId)
 	return TRUE;
 }
 
-void CDevicePage::OnBtnVideoRegWrite() 
+void CDevicePage::OnBtnVideoRegWrite()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
@@ -455,35 +455,35 @@ void CDevicePage::OnBtnVideoRegWrite()
 	fTwSetDeviceRegDWORD(m_hDevice, uReg, uVal);
 }
 
-void CDevicePage::OnBtnVideoRegRead() 
+void CDevicePage::OnBtnVideoRegRead()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	ULONG uReg=0, uVal=0;
 	int   nLen=0, i;
 	TF_TwGetDeviceRegDWORD fTwGetDeviceRegDWORD  = (TF_TwGetDeviceRegDWORD)GetProcAddress(hSdk, "TwGetDeviceRegDWORD");
-	
+
 	UpdateData(TRUE);
 	nLen = m_regVideo.GetLength();
 	if(nLen == 0) return;
 	for(i=0; i<nLen; i++) {
 		uReg |= (Char2Hex(m_regVideo[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	if(fTwGetDeviceRegDWORD(m_hDevice, uReg, &uVal)) {
 		m_valVideo.Format(TEXT("%08X"), uVal);
 		UpdateData(FALSE);
 	}
 }
 
-void CDevicePage::OnBtnAudioRegWrite() 
+void CDevicePage::OnBtnAudioRegWrite()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	ULONG uReg=0, uVal=0;
 	int   nLen=0, i;
 	TF_TwSetDeviceRegDWORD fTwSetDeviceRegDWORD  = (TF_TwSetDeviceRegDWORD)GetProcAddress(hSdk, "TwSetDeviceRegDWORD");
-	
+
 	UpdateData(TRUE);
 	if(m_regAudio.GetLength() == 0) return;
 	if(m_valAudio.GetLength() == 0) return;
@@ -495,39 +495,39 @@ void CDevicePage::OnBtnAudioRegWrite()
 	for(i=0; i<nLen; i++) {
 		uVal |= (Char2Hex(m_valAudio[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	fTwSetDeviceRegDWORD(m_hDeviceAudio, uReg, uVal);
 }
 
-void CDevicePage::OnBtnAudioRegRead() 
+void CDevicePage::OnBtnAudioRegRead()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	ULONG uReg=0, uVal=0;
 	int   nLen=0, i;
 	TF_TwGetDeviceRegDWORD fTwGetDeviceRegDWORD  = (TF_TwGetDeviceRegDWORD)GetProcAddress(hSdk, "TwGetDeviceRegDWORD");
-	
+
 	UpdateData(TRUE);
 	nLen = m_regAudio.GetLength();
 	if(nLen == 0) return;
 	for(i=0; i<nLen; i++) {
 		uReg |= (Char2Hex(m_regAudio[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	if(fTwGetDeviceRegDWORD(m_hDeviceAudio, uReg, &uVal)) {
 		m_valAudio.Format(TEXT("%08X"), uVal);
 		UpdateData(FALSE);
 	}
 }
 
-void CDevicePage::OnBtnVideoCfgWrite() 
+void CDevicePage::OnBtnVideoCfgWrite()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	ULONG uReg=0, uVal=0;
 	int   nLen=0, i;
 	TF_TwSetDevicePciConfigSpace fTwSetDevicePciConfigSpace  = (TF_TwSetDevicePciConfigSpace)GetProcAddress(hSdk, "TwSetDevicePciConfigSpace");
-	
+
 	UpdateData(TRUE);
 	if(m_regVideo.GetLength() == 0) return;
 	if(m_valVideo.GetLength() == 0) return;
@@ -535,7 +535,7 @@ void CDevicePage::OnBtnVideoCfgWrite()
 	for(i=0; i<min(nLen,2); i++) {
 		uReg |= (Char2Hex(m_regVideo[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	nLen = m_valVideo.GetLength();
 	for(i=0; i<min(nLen,2); i++) {
 		uVal |= (Char2Hex(m_valVideo[i]) << ((nLen-i-1)*4));
@@ -544,35 +544,35 @@ void CDevicePage::OnBtnVideoCfgWrite()
 	fTwSetDevicePciConfigSpace(m_hDevice, uReg, 1, (PBYTE)&uVal);
 }
 
-void CDevicePage::OnBtnVideoCfgRead() 
+void CDevicePage::OnBtnVideoCfgRead()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	ULONG uReg=0, uVal=0;
 	int   nLen=0, i;
 	TF_TwGetDevicePciConfigSpace fTwGetDevicePciConfigSpace  = (TF_TwGetDevicePciConfigSpace)GetProcAddress(hSdk, "TwGetDevicePciConfigSpace");
-	
+
 	UpdateData(TRUE);
 	nLen = m_regVideo.GetLength();
 	if(nLen == 0) return;
 	for(i=0; i<min(nLen,2); i++) {
 		uReg |= (Char2Hex(m_regVideo[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	if(fTwGetDevicePciConfigSpace(m_hDevice, uReg, 1, (PBYTE)&uVal)) {
 		m_valVideo.Format(TEXT("%02X"), uVal);
 		UpdateData(FALSE);
 	}
 }
 
-void CDevicePage::OnBtnAudioCfgWrite() 
+void CDevicePage::OnBtnAudioCfgWrite()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	ULONG uReg=0, uVal=0;
 	int   nLen=0, i;
 	TF_TwSetDevicePciConfigSpace fTwSetDevicePciConfigSpace  = (TF_TwSetDevicePciConfigSpace)GetProcAddress(hSdk, "TwSetDevicePciConfigSpace");
-	
+
 	UpdateData(TRUE);
 	if(m_regAudio.GetLength() == 0) return;
 	if(m_valAudio.GetLength() == 0) return;
@@ -580,30 +580,30 @@ void CDevicePage::OnBtnAudioCfgWrite()
 	for(i=0; i<min(nLen,2); i++) {
 		uReg |= (Char2Hex(m_regAudio[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	nLen = m_valAudio.GetLength();
 	for(i=0; i<min(nLen,2); i++) {
 		uVal |= (Char2Hex(m_valAudio[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	fTwSetDevicePciConfigSpace(m_hDeviceAudio, uReg, 1, (PBYTE)&uVal);
 }
 
-void CDevicePage::OnBtnAudioCfgRead() 
+void CDevicePage::OnBtnAudioCfgRead()
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
 	HMODULE hSdk = pMainDlg->SdkHandle();
 	ULONG uReg=0, uVal=0;
 	int   nLen=0, i;
 	TF_TwGetDevicePciConfigSpace fTwGetDevicePciConfigSpace  = (TF_TwGetDevicePciConfigSpace)GetProcAddress(hSdk, "TwGetDevicePciConfigSpace");
-	
+
 	UpdateData(TRUE);
 	nLen = m_regAudio.GetLength();
 	if(nLen == 0) return;
 	for(i=0; i<min(nLen,2); i++) {
 		uReg |= (Char2Hex(m_regAudio[i]) << ((nLen-i-1)*4));
 	}
-	
+
 	if(fTwGetDevicePciConfigSpace(m_hDeviceAudio, uReg, 1, (PBYTE)&uVal)) {
 		m_valAudio.Format(TEXT("%02X"), uVal);
 		UpdateData(FALSE);

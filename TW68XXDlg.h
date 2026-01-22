@@ -1,4 +1,4 @@
-// TW68XXDlg.h : Í·ÎÄ¼þ
+// TW68XXDlg.h : Í·ï¿½Ä¼ï¿½
 //
 
 #pragma once
@@ -46,14 +46,14 @@ using namespace std;
 
 #define DISPLAY_Y41P_TO_YUY2		1
 
-// CTW68XXDlg ¶Ô»°¿ò
+// CTW68XXDlg ï¿½Ô»ï¿½ï¿½ï¿½
 class CTW68XXDlg : public CDialog
 {
-// ¹¹Ôì
+// ï¿½ï¿½ï¿½ï¿½
 public:
-	CTW68XXDlg(CWnd* pParent = NULL);	// ±ê×¼¹¹Ôìº¯Êý
+	CTW68XXDlg(CWnd* pParent = NULL);	// ï¿½ï¿½×¼ï¿½ï¿½ï¿½ìº¯ï¿½ï¿½
 
-// ¶Ô»°¿òÊý¾Ý
+// ï¿½Ô»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 // Dialog Data
 	//{{AFX_DATA(CTW68XXDlg)
 	enum { IDD = IDD_TW68XX_DIALOG };
@@ -64,16 +64,16 @@ public:
 	CSliderCtrl m_sldSharpness;
 	int		m_nLayout;
 	//}}AFX_DATA
-	
+
 	// Overrides
 	// ClassWizard generated virtual function overrides
 	//{{AFX_VIRTUAL(CTW68XXDlg)
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV Ö§³Ö
+	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV Ö§ï¿½ï¿½
 	//}}AFX_VIRTUAL
 
 
-// ÊµÏÖ
+// Êµï¿½ï¿½
 protected:
 	HICON m_hIcon;
 
@@ -86,13 +86,13 @@ protected:
 	HMODULE				m_hSdk;
 	int					m_nAudio;
 	CField2Dlg			m_fd2Dlg;
-	BOOL				m_bLarge;
-	BOOL				m_bRunning;
+	bool				m_bLarge;
+	bool				m_bRunning;
 	CRect				m_rcNormal;
 
 	TF_TwSetVideoPara	m_fTwSetVideoPara;
 
-	// Éú³ÉµÄÏûÏ¢Ó³Éäº¯Êý
+	// ï¿½ï¿½ï¿½Éµï¿½ï¿½ï¿½Ï¢Ó³ï¿½äº¯ï¿½ï¿½
 	// Generated message map functions
 	//{{AFX_MSG(CTW68XXDlg)
 	virtual BOOL OnInitDialog();
@@ -126,18 +126,18 @@ protected:
 
 	void UpdateVideoWnds();
 	int  MapPixelFormat(int vFormat);
-	BOOL InitLogo();
+	bool InitLogo();
 
 public:
-	BOOL InitSDK();
+	bool InitSDK();
 	void UninitSDK();
-	void SetWatchDog(BOOL bEnable);
-	void FeedWatchDog(BOOL bFeed);
+	void SetWatchDog(bool bEnable);
+	void FeedWatchDog(bool bFeed);
 	HMODULE SdkHandle() { return m_hSdk; }
 	void SetCurrentChannel(int channel);
-	VOID ShowVideoWnds(int channel, BOOL bShow);
-	BOOL StartChannel(int channel, BOOL bAudio, BOOL bDeinterlace);
-	void EnableTitle(BOOL bEnable);
+	VOID ShowVideoWnds(int channel, bool bShow);
+	bool StartChannel(int channel, bool bAudio, bool bDeinterlace);
+	void EnableTitle(bool bEnable);
 	CSurface* LogoSurface() { return &m_sfcLogo; }
 	int	 ChannelIndex(int chlId) {
 		for(ULONG i=0; i<m_chlList.size(); i++) {
@@ -147,14 +147,14 @@ public:
 		}
 		return -1;
 	}
-	void TestAll(BOOL bStart);
+	void TestAll(bool bStart);
 	void OptimizeCIF(LONG iOn);
 
-	int  ProcVideoStream(int nChannel, VOID *DataBuf, int width, int height, BOOL bField2, __int64 pts);
+	int  ProcVideoStream(int nChannel, VOID *DataBuf, int width, int height, bool bField2, __int64 pts);
 	int  ProcAudioStream(int nChannel, VOID *DataBuf, LONG Length,  __int64 pts);
 
 	static void Rgb24_to_Rgb555(PBYTE rgb555, PBYTE rgb24, int width, int height);
 	static LPCTSTR GetModulePath(LPTSTR path, int len);
-	static int __stdcall VideoStreamCallback(int nChannel, VOID *DataBuf, int width, int height, BOOL bField2, void *context, __int64 pts);
+	static int __stdcall VideoStreamCallback(int nChannel, VOID *DataBuf, int width, int height, bool bField2, void *context, __int64 pts);
 	static int __stdcall AudioStreamCallback(int nChannel, VOID *DataBuf, LONG Length, void *Context, __int64 pts);
 };

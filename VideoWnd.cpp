@@ -19,7 +19,7 @@ static char THIS_FILE[] = __FILE__;
 #define ENABLE_BORDER	1
 #define ENABLE_TITLE	1
 
-BOOL CVideoWnd::m_bFull = FALSE;
+bool CVideoWnd::m_bFull = FALSE;
 
 /////////////////////////////////////////////////////////////////////////////
 // CVideoWnd
@@ -52,20 +52,20 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CVideoWnd message handlers
 
-BOOL CVideoWnd::CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex)
+bool CVideoWnd::CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex)
 {
 	m_rcNormal = rc;
 	m_bkBrush.CreateSolidBrush(RGB(10,10,10));
-	BOOL ret = CStatic::CreateEx( /*WS_EX_STATICEDGE|*/WS_EX_NOPARENTNOTIFY, 
-							  _T("STATIC"), 
-							  NULL, 
-							  WS_CHILD|WS_VISIBLE|SS_NOTIFY, 
-							  rc, 
+	bool ret = CStatic::CreateEx( /*WS_EX_STATICEDGE|*/WS_EX_NOPARENTNOTIFY,
+							  _T("STATIC"),
+							  NULL,
+							  WS_CHILD|WS_VISIBLE|SS_NOTIFY,
+							  rc,
 							  pParentWnd,
-							  IDC_VIDEO+nIndex, 
+							  IDC_VIDEO+nIndex,
 							  NULL);
 
-#if(ENABLE_BORDER)	
+#if(ENABLE_BORDER)
 	m_bdLeft.CreateWnd(pParentWnd, CBorder::bsLeft, RGB(0,0,255));
 	m_bdRight.CreateWnd(pParentWnd, CBorder::bsRight, RGB(0,0,255));
 	m_bdTop.CreateWnd(pParentWnd, CBorder::bsTop, RGB(0,0,255));
@@ -80,7 +80,7 @@ BOOL CVideoWnd::CreateWnd(CRect& rc, CWnd* pParentWnd, int nIndex)
 		ShowTitle(TRUE);
 	}
 #endif
-	
+
 	return ret;
 }
 
@@ -96,7 +96,7 @@ void CVideoWnd::MoveVideo(CRect rc)
 
 void CVideoWnd::MoveTitle()
 {
-#if(ENABLE_TITLE)	
+#if(ENABLE_TITLE)
 	CRect rcClient, rcTitle;
 	GetWindowRect(&rcClient);
 	m_Title.GetWindowRect(&rcTitle);
@@ -109,25 +109,25 @@ void CVideoWnd::MoveTitle()
 #endif
 }
 
-void CVideoWnd::UpdateTitle(CString strTitle) 
-{ 
+void CVideoWnd::UpdateTitle(CString strTitle)
+{
 #if(ENABLE_TITLE)
-	m_Title.UpdateTitle(strTitle); 
+	m_Title.UpdateTitle(strTitle);
 #endif
 }
 
-void CVideoWnd::ShowTitle(BOOL bShow, BOOL bForce) 
-{ 
+void CVideoWnd::ShowTitle(bool bShow, bool bForce)
+{
 #if(ENABLE_TITLE)
 	if(m_bTitle || bForce) {
-		m_Title.ShowWindow(bShow?SW_SHOW:SW_HIDE); 
+		m_Title.ShowWindow(bShow?SW_SHOW:SW_HIDE);
 	}
 #endif
 }
 
 void CVideoWnd::MoveBorder()
 {
-#if(ENABLE_BORDER)	
+#if(ENABLE_BORDER)
 	CRect rcClient, rcBorder;
 	GetWindowRect(&rcClient);
 	m_bdLeft.MoveTo(rcClient);
@@ -141,9 +141,9 @@ void CVideoWnd::MoveBorder()
 #endif
 }
 
-void CVideoWnd::ShowBorder(BOOL bShow)
+void CVideoWnd::ShowBorder(bool bShow)
 {
-#if(ENABLE_BORDER)	
+#if(ENABLE_BORDER)
 	int nShow = bShow ? SW_SHOW : SW_HIDE;
 	m_bdBottom.ShowWindow(nShow);
 	m_bdTop.ShowWindow(nShow);
@@ -156,7 +156,7 @@ void CVideoWnd::OnShowNormal()
 {
 	CRect rcPos, rcTemp;
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
-	
+
 	pMainDlg->ShowVideoWnds(-2, FALSE);
 	pMainDlg->ShowVideoWnds(-1, TRUE);
 }
@@ -165,7 +165,7 @@ void CVideoWnd::OnShowLarge()
 {
 	CRect rcPos, rcTemp;
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
-	
+
  	pMainDlg->ShowVideoWnds(-1, FALSE);
 	pMainDlg->ShowVideoWnds(ChannelId(), TRUE);
 }
@@ -174,14 +174,14 @@ void CVideoWnd::OnShowFull()
 {
 	CRect rcPos, rcTemp;
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)AfxGetMainWnd();
-	
+
 	pMainDlg->ShowVideoWnds(-3, m_bFull);
 }
 
-void CVideoWnd::OnLButtonDblClk(UINT nFlags, CPoint point) 
+void CVideoWnd::OnLButtonDblClk(UINT nFlags, CPoint point)
 {
 	m_nState = (m_nState+1) % VShow_full;
-	switch(m_nState)		
+	switch(m_nState)
 	{
 	case VShow_normal:
 		OnShowNormal();
@@ -192,11 +192,11 @@ void CVideoWnd::OnLButtonDblClk(UINT nFlags, CPoint point)
 	default:
 		break;
 	}
-	
+
 	CStatic::OnLButtonDblClk(nFlags, point);
 }
 
-void CVideoWnd::OnRButtonDblClk(UINT nFlags, CPoint point) 
+void CVideoWnd::OnRButtonDblClk(UINT nFlags, CPoint point)
 {
 	m_bFull = !m_bFull;
 
@@ -205,14 +205,14 @@ void CVideoWnd::OnRButtonDblClk(UINT nFlags, CPoint point)
 	CStatic::OnRButtonDblClk(nFlags, point);
 }
 
-void CVideoWnd::OnLButtonDown(UINT nFlags, CPoint point) 
+void CVideoWnd::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	OnSetCurrent();
 
 	CStatic::OnLButtonDown(nFlags, point);
 }
 
-HBRUSH CVideoWnd::CtlColor(CDC* pDC, UINT nCtlColor) 
+HBRUSH CVideoWnd::CtlColor(CDC* pDC, UINT nCtlColor)
 {
 	return m_bkBrush;
 }
@@ -223,11 +223,11 @@ void CVideoWnd::Y41PToYuv420p(PBYTE y41p, PBYTE yuv420p, int w, int h)
 	PBYTE u = NULL;
 	PBYTE v = NULL;
 	int   i, j, pitch = 0;
-	
+
 	u = yuv420p + (h*w);
 	v = u + (h*w/4);
 	pitch = w*3/2;
-	
+
 	for(i=0; i<h/2; i++) {
 		for(j=0; j<pitch/12; j++) {
 			*u++ = *y41p;
@@ -236,31 +236,31 @@ void CVideoWnd::Y41PToYuv420p(PBYTE y41p, PBYTE yuv420p, int w, int h)
 			*v++ = *y41p;
 			*v++ = *y41p++;
 			*y++ = *y41p++;
-			
+
 			*u++ = *y41p;
 			*u++ = *y41p++;
 			*y++ = *y41p++;
 			*v++ = *y41p;
 			*v++ = *y41p++;
 			*y++ = *y41p++;
-			
+
 			*y++ = *y41p++;
 			*y++ = *y41p++;
 			*y++ = *y41p++;
 			*y++ = *y41p++;
 		}
-		
+
 		for(j=0; j<pitch/12; j++) {
 			y41p++;
 			*y++ = *y41p++;
 			y41p++;
 			*y++ = *y41p++;
-			
+
 			y41p++;
 			*y++ = *y41p++;
 			y41p++;
 			*y++ = *y41p++;
-			
+
 			*y++ = *y41p++;
 			*y++ = *y41p++;
 			*y++ = *y41p++;
@@ -273,7 +273,7 @@ void CVideoWnd::Y41PToYuy2(PBYTE y41p, PBYTE yuy2, int w, int h)
 {
 	int i, j;
 	int pitch = w*3/2;
-	
+
 	for(i=0; i<h; i++) {
 		for(j=0; j<pitch/12; j++) {
 			yuy2[0] = y41p[1];	//Y0
@@ -281,8 +281,8 @@ void CVideoWnd::Y41PToYuy2(PBYTE y41p, PBYTE yuy2, int w, int h)
 			yuy2[2] = y41p[3];	//Y1
 			yuy2[3] = y41p[2];	//V0
 
-			yuy2[4] = y41p[5];	
-			yuy2[5] = y41p[0];	
+			yuy2[4] = y41p[5];
+			yuy2[5] = y41p[0];
 			yuy2[6] = y41p[7];
 			yuy2[7] = y41p[2];
 
@@ -308,14 +308,14 @@ void CVideoWnd::Yuv420pToYuy2(PBYTE yuv420p, PBYTE yuy2, int w, int h)
 	PBYTE y = yuv420p;
 	PBYTE u = yuv420p + w*h;
 	PBYTE v = u + w*h/4;
-	
+
 	for(i=0; i<h; i++) {
 		for(j=0; j<w/2; j++) {
 			yuy2[0]	= y[0];			//Y
 			yuy2[1] = u[j];	//U0
 			yuy2[2] = y[1];			//Y1
 			yuy2[3] = v[j];	//V0
-			
+
 			yuy2 += 4;
 			y += 2;
 		}

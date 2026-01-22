@@ -38,7 +38,7 @@ DDPIXELFORMAT	g_pixelformat[] =
 const DDPIXELFORMAT* g_pixelformatindex[]=
 {
 	&g_pixelformat[0],	//PIX_FMT_YUV420P,   ///< Planar YUV 4:2:0 (1 Cr & Cb sample per 2x2 Y samples)
-	&g_pixelformat[1],	//PIX_FMT_YUV422,    ///< Packed pixel, Y0 Cb Y1 Cr 
+	&g_pixelformat[1],	//PIX_FMT_YUV422,    ///< Packed pixel, Y0 Cb Y1 Cr
 	&g_pixelformat[8],	//PIX_FMT_RGB24,     ///< Packed pixel, 3 bytes per pixel, RGBRGB...
 	&g_pixelformat[9],	//PIX_FMT_BGR24,     ///< Packed pixel, 3 bytes per pixel, BGRBGR...
 	NULL,				//PIX_FMT_YUV422P,   ///< Planar YUV 4:2:2 (1 Cr & Cb sample per 2x1 Y samples)
@@ -46,24 +46,24 @@ const DDPIXELFORMAT* g_pixelformatindex[]=
 	&g_pixelformat[5],	//PIX_FMT_RGBA32,    ///< Packed pixel, 4 bytes per pixel, BGRABGRA..., stored in cpu endianness
 	NULL,				//PIX_FMT_YUV410P,   ///< Planar YUV 4:1:0 (1 Cr & Cb sample per 4x4 Y samples)
 	&g_pixelformat[0],	//PIX_FMT_YUV411P,   ///< Planar YUV 4:1:1 (1 Cr & Cb sample per 4x1 Y samples)
-	&g_pixelformat[2],	//PIX_FMT_RGB565,    ///< always stored in cpu endianness 
-	&g_pixelformat[3],	//PIX_FMT_RGB555,    ///< always stored in cpu endianness, most significant bit to 1 
+	&g_pixelformat[2],	//PIX_FMT_RGB565,    ///< always stored in cpu endianness
+	&g_pixelformat[3],	//PIX_FMT_RGB555,    ///< always stored in cpu endianness, most significant bit to 1
 	NULL,				//PIX_FMT_GRAY8,
-	NULL,				//PIX_FMT_MONOWHITE, ///< 0 is white 
-	NULL,				//PIX_FMT_MONOBLACK, ///< 0 is black 
-	NULL,				//PIX_FMT_PAL8,      ///< 8 bit with RGBA palette 
+	NULL,				//PIX_FMT_MONOWHITE, ///< 0 is white
+	NULL,				//PIX_FMT_MONOBLACK, ///< 0 is black
+	NULL,				//PIX_FMT_PAL8,      ///< 8 bit with RGBA palette
 	NULL,				//PIX_FMT_YUVJ420P,  ///< Planar YUV 4:2:0 full scale (jpeg)
 	NULL,				//PIX_FMT_YUVJ422P,  ///< Planar YUV 4:2:2 full scale (jpeg)
 	NULL,				//PIX_FMT_YUVJ444P,  ///< Planar YUV 4:4:4 full scale (jpeg)
 	NULL,				//PIX_FMT_XVMC_MPEG2_MC,///< XVideo Motion Acceleration via common packet passing(xvmc_render.h)
 	NULL,				//PIX_FMT_XVMC_MPEG2_IDCT,
-	&g_pixelformat[4],	//PIX_FMT_UYVY422,   ///< Packed pixel, Cb Y0 Cr Y1 
+	&g_pixelformat[4],	//PIX_FMT_UYVY422,   ///< Packed pixel, Cb Y0 Cr Y1
 	&g_pixelformat[6],	//PIX_FMT_UYVY411,   ///< Packed pixel, Cb Y0 Y1 Cr Y2 Y3 Cb Y4 Y5 Cr Y6 Y7
 	&g_pixelformat[7],	//PIX_FMT_UYVY41P,	 ///< Packed pixel, Cb Y0 Cr Y1 Cb Y2 Cr Y3 Y4 Y5 Y6 Y7
 	&g_pixelformat[5]	//PIX_FMT_NB,
 };
 
-BOOL CVideoOut::m_bBltSystemToVideo = TRUE;
+bool CVideoOut::m_bBltSystemToVideo = TRUE;
 
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
@@ -114,7 +114,7 @@ void CVideoOut::Uninit()
 	SAFE_RELEASE(m_pDDraw);
 }
 
-int CVideoOut::InitDibDraw() 
+int CVideoOut::InitDibDraw()
 {
 	if(m_hDDib == NULL) {
 		m_hDDib = DrawDibOpen();
@@ -123,11 +123,11 @@ int CVideoOut::InitDibDraw()
 	if(m_pBuff[0] == NULL) {
 		m_pBuff[0] = new BYTE[720*576*3];
 	}
-	
+
 	if(m_pBuff[1] == NULL) {
 		m_pBuff[1] = new BYTE[720*576*3];
 	}
-	
+
 	return (m_hDDib!=NULL) ? S_OK : S_FALSE;
 }
 
@@ -136,16 +136,16 @@ int CVideoOut::InitDDraw(HWND hWnd)
 	if(m_pDDraw) {
 		return S_OK;
 	}
-	
+
 	HRESULT        ddrval;
 	DDSURFACEDESC2 ddsd;
 
 	// Create the main DirectDraw Object
 	ddrval = DirectDrawCreateEx(NULL, (void **) &m_pDDraw, IID_IDirectDraw7, NULL);
-	if(FAILED(ddrval)) 
+	if(FAILED(ddrval))
 		return ddrval;
 	ddrval = m_pDDraw->SetCooperativeLevel(hWnd, DDSCL_NORMAL);
-	if(FAILED(ddrval)) 
+	if(FAILED(ddrval))
 	{
 		ddrval = DDERR_INVALIDOBJECT;
 		Uninit();
@@ -157,13 +157,13 @@ int CVideoOut::InitDDraw(HWND hWnd)
 	ddsd.dwFlags           = DDSD_CAPS;
 	ddsd.ddsCaps.dwCaps    = DDSCAPS_PRIMARYSURFACE;// | DDSCAPS_VIDEOMEMORY;
 	ddrval = m_pDDraw->CreateSurface(&ddsd, &m_pPrimary, NULL);
-	if(FAILED(ddrval)) 
+	if(FAILED(ddrval))
 	{
 		Uninit();
 		return ddrval;
 	}
 
-	//Ö÷±íÃæÏñËØ¸ñÊ½
+	//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ø¸ï¿½Ê½
 	m_pPrimary->GetSurfaceDesc(&ddsd);
 	g_pixelformat[5] = ddsd.ddpfPixelFormat;
 
@@ -213,7 +213,7 @@ int CVideoOut::Draw(LPDIRECTDRAWSURFACE7 pdds, RECT rcDest, HWND hWnd)
 				rcDest.bottom = m_ddover.dwHeight;
 
 			hr = m_pOverlay->Blt( &rcDest, pdds, &rcSrc, /*DDBLT_ASYNC |*/ DDBLT_WAIT, NULL);
-			
+
 /*	IDirectDrawColorControl* pCCtrl = NULL;
 	m_pOverlay->QueryInterface(IID_IDirectDrawColorControl, (void**)&pCCtrl);
 	if(pCCtrl)
@@ -272,7 +272,7 @@ int CVideoOut::Draw(LPDIRECTDRAWSURFACE7 pdds, RECT rcDest, HWND hWnd)
 			return hr;
 		}
 	}
-	
+
 	return S_OK;
 }
 
@@ -331,7 +331,7 @@ int CVideoOut::Draw(LPDIRECTDRAWSURFACE7 pdds, HWND hWnd, RECT rcDest, RECT* rcS
 			return hr;
 		}
 	}
-	
+
 	return S_OK;
 }
 
@@ -359,9 +359,9 @@ DWORD CVideoOut::ConvertGDIColor(LPDIRECTDRAWSURFACE7 pdds, COLORREF dwGDIColor)
     hr = pdds->Lock( NULL, &ddsd, DDLOCK_WAIT, NULL );
     if( hr == DD_OK)
     {
-        dw = *(DWORD *) ddsd.lpSurface; 
+        dw = *(DWORD *) ddsd.lpSurface;
         if( ddsd.ddpfPixelFormat.dwRGBBitCount < 32 ) // Mask it to bpp
-            dw &= ( 1 << ddsd.ddpfPixelFormat.dwRGBBitCount ) - 1;  
+            dw &= ( 1 << ddsd.ddpfPixelFormat.dwRGBBitCount ) - 1;
         pdds->Unlock(NULL);
     }
 
@@ -371,8 +371,8 @@ DWORD CVideoOut::ConvertGDIColor(LPDIRECTDRAWSURFACE7 pdds, COLORREF dwGDIColor)
         SetPixel( hdc, 0, 0, rgbT );
         pdds->ReleaseDC(hdc);
     }
-    
-    return dw;    
+
+    return dw;
 }
 
 #ifndef WIN64
@@ -440,7 +440,7 @@ int CVideoOut::Draw(PBYTE data, SIZE srcSize, RECT* rcDest, RECT* rcSrc, LONG lP
 {
 	if(!m_pOverlay)
 		return S_FALSE;
-	
+
 	HRESULT hr = E_FAIL;
 	CrScopedLock autoLock(&m_csLock);
 
@@ -483,12 +483,12 @@ int CVideoOut::SetOverlayColorKey(COLORREF clrKey)
 	return hr;
 }
 
-int CVideoOut::EnableOverlayEx(BOOL bEnable, int pixel_format, int width, int height)
+int CVideoOut::EnableOverlayEx(bool bEnable, int pixel_format, int width, int height)
 {
 	return EnableOverlay(bEnable, pixel_format, m_clrKey, width, height);
 }
 
-int CVideoOut::EnableOverlay(BOOL bEnable, int pixel_format, COLORREF clrKey, int width, int height)
+int CVideoOut::EnableOverlay(bool bEnable, int pixel_format, COLORREF clrKey, int width, int height)
 {
 	if(!bEnable)
 	{
@@ -519,12 +519,12 @@ int CVideoOut::EnableOverlay(BOOL bEnable, int pixel_format, COLORREF clrKey, in
 		return S_FALSE;
 	if(!(capsDrv.dwCaps & DDCAPS_OVERLAYSTRETCH))
 		return S_FALSE;
- 
+
 	memset(&m_ddover,0,sizeof(DDSURFACEDESC2));
 	m_ddover.dwSize = sizeof(DDSURFACEDESC2);
 	m_ddover.dwFlags           = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
 	m_ddover.ddsCaps.dwCaps    = DDSCAPS_OVERLAY|DDSCAPS_VIDEOMEMORY/*|DDSCAPS_LIVEVIDEO|DDSCAPS_LOCALVIDMEM*/;
-//|DDSCAPS_VIDEOMEMORY | DDSCAPS_OVERLAY |DDSCAPS_COMPLEX| DDSCAPS_FLIP 
+//|DDSCAPS_VIDEOMEMORY | DDSCAPS_OVERLAY |DDSCAPS_COMPLEX| DDSCAPS_FLIP
 	m_ddover.dwWidth           = dwWidth;
 	m_ddover.dwHeight          = dwHeight;
 	memcpy(&m_ddover.ddpfPixelFormat, g_pixelformatindex[pixel_format], sizeof(DDPIXELFORMAT));
@@ -541,7 +541,7 @@ int CVideoOut::EnableOverlay(BOOL bEnable, int pixel_format, COLORREF clrKey, in
 		return hr;
 	pData = (BYTE*) m_ddover.lpSurface;
 	oversize  = m_ddover.dwWidth * m_ddover.dwHeight * m_ddover.ddpfPixelFormat.dwRGBBitCount / 8;
-	
+
 	if(pData)
 		//ZeroMemory(pData,oversize);
 		memset(pData, 128, oversize);
@@ -575,7 +575,7 @@ int CVideoOut::CopyBitmapToYUVSurface(HBITMAP hbm)
     DWORD               dwBytesInRow;
     COLORREF            color;
     BYTE                R,G,B, Y0,Y1,U,V;
-    BOOL                bRet = FALSE;
+    bool                bRet = FALSE;
 
     if (hbm == NULL || m_pOverlay == NULL)
         return FALSE;
@@ -609,7 +609,7 @@ int CVideoOut::CopyBitmapToYUVSurface(HBITMAP hbm)
     {
     	for(x=0; x<dwWidth; x+=2)
 		{
-            // The equations for color conversion used here, probably aren't 
+            // The equations for color conversion used here, probably aren't
             // exact, but they seem to do an OK job.
 			color=GetPixel(hdcImage, x,y);
 			R=GetRValue(color);
@@ -627,24 +627,24 @@ int CVideoOut::CopyBitmapToYUVSurface(HBITMAP hbm)
 
 			switch (ddsd.ddpfPixelFormat.dwFourCC)
 			{
-				case MAKEFOURCC('Y','U','Y','2'): 
+				case MAKEFOURCC('Y','U','Y','2'):
 					*(pSurf++) = Y0;
 					*(pSurf++) = U;
 					*(pSurf++) = Y1;
 					*(pSurf++) = V;
 					break;
-				case MAKEFOURCC('U','Y','V','Y'): 
+				case MAKEFOURCC('U','Y','V','Y'):
 					*(pSurf++) = U;
 					*(pSurf++) = Y0;
 					*(pSurf++) = V;
 					*(pSurf++) = Y1;
 					break;
-			}                       
+			}
 		}
 		pSurf+=(lPitch-dwBytesInRow);
     }
 
-    m_pOverlay->Unlock(NULL);     
+    m_pOverlay->Unlock(NULL);
 
 CleanUp:
     if(hdcImage)
@@ -653,9 +653,9 @@ CleanUp:
 	return TRUE;
 }
 
-BOOL CVideoOut::Restore()
+bool CVideoOut::Restore()
 {
-	BOOL restored = FALSE;
+	bool restored = FALSE;
 	if(m_pPrimary->IsLost() == DDERR_SURFACELOST) {
 		m_pDDraw->RestoreAllSurfaces();
 		m_pPrimary->Restore();
@@ -728,7 +728,7 @@ void CVideoOut::RefreshOverlay(RECT* rcSrc, RECT* rcDst)
 	}
 }
 
-BOOL CVideoOut::HideOverlay()
+bool CVideoOut::HideOverlay()
 {
 	if(m_pOverlay) {
 		DWORD OverlayFlags= DDOVER_HIDE | DDOVER_DDFX | DDOVER_KEYDESTOVERRIDE;
@@ -781,7 +781,7 @@ void CVideoOut::FillOverlayRect(RECT* rc, BYTE val)
 	}
 }
 
-BOOL CVideoOut::TestBltSystemToVideo(LPDIRECTDRAWSURFACE7 pdds, HWND hWnd)
+bool CVideoOut::TestBltSystemToVideo(LPDIRECTDRAWSURFACE7 pdds, HWND hWnd)
 {
 	if(pdds) {
 		HRESULT hr = DDERR_UNSUPPORTED;
@@ -820,19 +820,19 @@ BOOL CVideoOut::TestBltSystemToVideo(LPDIRECTDRAWSURFACE7 pdds, HWND hWnd)
 
 
 //now only for yuy2
-BOOL CVideoOut::CopyData(PBYTE buff, RECT* rect)
+bool CVideoOut::CopyData(PBYTE buff, RECT* rect)
 {
-	if(m_pOverlay==NULL) 
+	if(m_pOverlay==NULL)
 		return FALSE;
 
-	int   w,h; 
+	int   w,h;
 	RECT  rc;
 	PBYTE pSrc = (PBYTE)m_ddover.lpSurface;
 	DWORD dwLine= 0;
 
 	if(rect)
 		rc = *rect;
-	else 
+	else
 		SetRect(&rc, 0, 0, m_ddover.dwWidth, m_ddover.dwHeight);
 	w = rc.right-rc.left;
 	h = rc.bottom-rc.top;
@@ -851,11 +851,11 @@ BOOL CVideoOut::CopyData(PBYTE buff, RECT* rect)
 		pSrc += m_ddover.lPitch;
 		buff -= dwLine;
 	}
-        
+
 	return TRUE;
 }
 
-int CVideoOut::DrawRGB24(PBYTE data, SIZE srcSize, HWND hWnd, RECT* rcDest/* =NULL */, RECT* rcSrc/* =NULL */, BOOL isMIrror, LONG lPitch)
+int CVideoOut::DrawRGB24(PBYTE data, SIZE srcSize, HWND hWnd, RECT* rcDest/* =NULL */, RECT* rcSrc/* =NULL */, bool isMIrror, LONG lPitch)
 {
 	if(m_hDDib == NULL)
 		return -1;
@@ -916,10 +916,10 @@ int CVideoOut::DrawRGB24(PBYTE data, SIZE srcSize, HWND hWnd, RECT* rcDest/* =NU
 	}
 
 	CrScopedLock autoLock(&m_csLock);
-	DrawDibBegin(m_hDDib, hDC, rcTo.right-rcTo.left, rcTo.bottom-rcTo.top, &bmih, 
+	DrawDibBegin(m_hDDib, hDC, rcTo.right-rcTo.left, rcTo.bottom-rcTo.top, &bmih,
 				 rcFrom.right-rcFrom.left, rcFrom.bottom-rcFrom.top, DDF_SAME_HDC);
 	DrawDibDraw(m_hDDib, hDC, rcTo.left, rcTo.top, rcTo.right-rcTo.left,
-				rcTo.bottom-rcTo.top, &bmih, data, rcFrom.left, rcFrom.top, 
+				rcTo.bottom-rcTo.top, &bmih, data, rcFrom.left, rcFrom.top,
 				rcFrom.right-rcFrom.left, rcFrom.bottom-rcFrom.top, DDF_SAME_HDC|DDF_SAME_DRAW);
 	DrawDibEnd(m_hDDib);
 
@@ -928,7 +928,7 @@ int CVideoOut::DrawRGB24(PBYTE data, SIZE srcSize, HWND hWnd, RECT* rcDest/* =NU
 	return 0;
 }
 
-int CVideoOut::DrawYUY2(PBYTE data, SIZE srcSize, HWND hWnd, RECT* rcDest/* =NULL */, RECT* rcSrc/* =NULL */, BOOL isMIrror, LONG lPitch)
+int CVideoOut::DrawYUY2(PBYTE data, SIZE srcSize, HWND hWnd, RECT* rcDest/* =NULL */, RECT* rcSrc/* =NULL */, bool isMIrror, LONG lPitch)
 {
 	if(m_hDDib == NULL)
 		return -1;
@@ -1001,10 +1001,10 @@ int CVideoOut::DrawYUY2(PBYTE data, SIZE srcSize, HWND hWnd, RECT* rcDest/* =NUL
 		}
 	}
 
-	DrawDibBegin(m_hDDib, hDC, rcTo.right-rcTo.left, rcTo.bottom-rcTo.top, &bmih, 
+	DrawDibBegin(m_hDDib, hDC, rcTo.right-rcTo.left, rcTo.bottom-rcTo.top, &bmih,
 				 rcFrom.right-rcFrom.left, rcFrom.bottom-rcFrom.top, DDF_SAME_HDC);
 	DrawDibDraw(m_hDDib, hDC, rcTo.left, rcTo.top, rcTo.right-rcTo.left,
-				rcTo.bottom-rcTo.top, &bmih, data, rcFrom.left, rcFrom.top, 
+				rcTo.bottom-rcTo.top, &bmih, data, rcFrom.left, rcFrom.top,
 				rcFrom.right-rcFrom.left, rcFrom.bottom-rcFrom.top, DDF_SAME_HDC|DDF_SAME_DRAW);
 	DrawDibEnd(m_hDDib);
 
@@ -1024,7 +1024,7 @@ void CVideoOut::ReverseBGR888(PBYTE src, PBYTE dst, UINT widthbytes, UINT height
 	}
 }
 
-BOOL CVideoOut::CanBltYuv2Primary()
+bool CVideoOut::CanBltYuv2Primary()
 {
 	DDCAPS DDDriverCaps, DDHELCaps;
 
@@ -1044,31 +1044,31 @@ BOOL CVideoOut::CanBltYuv2Primary()
 	return ((DDHELCaps.dwCaps&DDCAPS_BLTFOURCC) || (DDDriverCaps.dwCaps&DDCAPS_BLTFOURCC));
 }
 
-static BOOL BmpFromDib(LPCTSTR szFile, HANDLE hDIB, long size)
+static bool BmpFromDib(LPCTSTR szFile, HANDLE hDIB, long size)
 {
 	BITMAPFILEHEADER hdr;
 	LPBITMAPINFOHEADER lpbi;
 	if(!hDIB)
 		return FALSE;
 	DWORD  dwWriten;
-	HANDLE hFile = CreateFile(szFile, GENERIC_WRITE|GENERIC_READ, FILE_SHARE_WRITE, 
+	HANDLE hFile = CreateFile(szFile, GENERIC_WRITE|GENERIC_READ, FILE_SHARE_WRITE,
 			NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
 	if(hFile == INVALID_HANDLE_VALUE) {
 		return FALSE;
 	}
 	lpbi = (LPBITMAPINFOHEADER)hDIB;
-	
-	int nColors = 1 << lpbi->biBitCount; //  note!!!!! 1<< 
+
+	int nColors = 1 << lpbi->biBitCount; //  note!!!!! 1<<
 	if(nColors > 256)
 		nColors = 0;
-	
+
 	// Fill header
 	hdr.bfType = ((WORD)('M'<<8)|'B');
 	hdr.bfSize = size + sizeof(hdr);
 	hdr.bfReserved1 = 0;
 	hdr.bfReserved2 = 0;
 	hdr.bfOffBits = (DWORD)(sizeof(hdr) + lpbi->biSize + nColors*sizeof(RGBQUAD));
-	
+
 	WriteFile(hFile, &hdr, sizeof(hdr), &dwWriten, NULL);
 	WriteFile(hFile, lpbi, (DWORD)size, &dwWriten, NULL);
 	CloseHandle(hFile);
@@ -1076,17 +1076,17 @@ static BOOL BmpFromDib(LPCTSTR szFile, HANDLE hDIB, long size)
 }
 
 //------------------------------------------------------------------------
-// ½«yuv¸ñÊ½µÄÊý¾Ý±£´æÎªbmpÎÄ¼þ
+// ï¿½ï¿½yuvï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½Ý±ï¿½ï¿½ï¿½Îªbmpï¿½Ä¼ï¿½
 //------------------------------------------------------------------------
-BOOL CVideoOut::SaveYUVToBmpFile(LPCTSTR FileName, PBYTE yuv, int Width, int Height)
+bool CVideoOut::SaveYUVToBmpFile(LPCTSTR FileName, PBYTE yuv, int Width, int Height)
 {
-	if(NULL==FileName || NULL==yuv) 
+	if(NULL==FileName || NULL==yuv)
 		return FALSE;
-	
+
 	DWORD dwLen = Width*Height*3 + sizeof(BITMAPINFOHEADER);
 	PBYTE buff = new BYTE[dwLen];
 	int	  stride = (Width*2);
-	
+
 	ZeroMemory(buff, dwLen);
 #ifdef _VC6
 	asm_convert_yuy2_bgr24(buff+sizeof(BITMAPINFOHEADER), yuv, Width/2, Height, 0, 0);
@@ -1107,7 +1107,7 @@ BOOL CVideoOut::SaveYUVToBmpFile(LPCTSTR FileName, PBYTE yuv, int Width, int Hei
 	pHeader->biYPelsPerMeter = 0;
 	pHeader->biClrUsed = 0;
 	pHeader->biClrImportant = 0;
-	
+
 	BmpFromDib(FileName, buff, dwLen);
 	delete []buff;
 
@@ -1115,20 +1115,20 @@ BOOL CVideoOut::SaveYUVToBmpFile(LPCTSTR FileName, PBYTE yuv, int Width, int Hei
 }
 
 //------------------------------------------------------------------------
-// ½«RGB¸ñÊ½µÄÊý¾Ý±£´æÎªbmpÎÄ¼þ
+// ï¿½ï¿½RGBï¿½ï¿½Ê½ï¿½ï¿½ï¿½ï¿½ï¿½Ý±ï¿½ï¿½ï¿½Îªbmpï¿½Ä¼ï¿½
 //------------------------------------------------------------------------
-BOOL CVideoOut::SaveRGBToBmpFile(LPCTSTR FileName, PBYTE rgb, int Width, int Height, int bitCount)
+bool CVideoOut::SaveRGBToBmpFile(LPCTSTR FileName, PBYTE rgb, int Width, int Height, int bitCount)
 {
-	if(NULL==FileName || NULL==rgb) 
+	if(NULL==FileName || NULL==rgb)
 		return FALSE;
-	
+
 	DWORD dwLen = Width*Height*bitCount/8 + sizeof(BITMAPINFOHEADER);
 	PBYTE buff = new BYTE[dwLen];
 	BITMAPINFOHEADER * pHeader = (BITMAPINFOHEADER *) buff;
-	
+
 	ZeroMemory(buff, dwLen);
 	memcpy(buff+sizeof(BITMAPINFOHEADER), rgb, Width*Height*bitCount/8);
-	
+
 	pHeader->biSize = sizeof(BITMAPINFOHEADER);
 	pHeader->biBitCount = bitCount;
 	pHeader->biWidth = Width;
@@ -1140,10 +1140,10 @@ BOOL CVideoOut::SaveRGBToBmpFile(LPCTSTR FileName, PBYTE rgb, int Width, int Hei
 	pHeader->biYPelsPerMeter = 0;
 	pHeader->biClrUsed = 0;
 	pHeader->biClrImportant = 0;
-	
+
 	BmpFromDib(FileName, buff, dwLen);
 	delete []buff;
-	
+
 	return TRUE;
 }
 
@@ -1183,10 +1183,10 @@ void CVideoOut::FuckSB(PBYTE data, HWND hWnd)
 	bmih.biClrUsed = 0;
 	bmih.biClrImportant = 0;
 
-	DrawDibBegin(m_hDDib, hDC, rcTo.right-rcTo.left, rcTo.bottom-rcTo.top, &bmih, 
+	DrawDibBegin(m_hDDib, hDC, rcTo.right-rcTo.left, rcTo.bottom-rcTo.top, &bmih,
 				 rcFrom.right-rcFrom.left, rcFrom.bottom-rcFrom.top, DDF_SAME_HDC);
 	DrawDibDraw(m_hDDib, hDC, rcTo.left, rcTo.top, rcTo.right-rcTo.left,
-				rcTo.bottom-rcTo.top, &bmih, data, rcFrom.left, rcFrom.top, 
+				rcTo.bottom-rcTo.top, &bmih, data, rcFrom.left, rcFrom.top,
 				rcFrom.right-rcFrom.left, rcFrom.bottom-rcFrom.top, DDF_SAME_HDC|DDF_SAME_DRAW);
 	DrawDibEnd(m_hDDib);
 #endif

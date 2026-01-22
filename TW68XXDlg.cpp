@@ -1,4 +1,4 @@
-// TW68XXDlg.cpp : ÊµÏÖÎÄ¼þ
+// TW68XXDlg.cpp : Êµï¿½ï¿½ï¿½Ä¼ï¿½
 //
 
 #include "stdafx.h"
@@ -14,7 +14,7 @@
 #define new DEBUG_NEW
 #endif
 
-//½Ó¿ÚÁÁ¶ÈµÈÖµµÄ·¶Î§
+//ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½Èµï¿½Öµï¿½Ä·ï¿½Î§
 #define B_MAX	255
 #define B_MIN	0
 #define C_MAX	127
@@ -32,7 +32,7 @@
 #define DEFAULT_H		128
 #define DEFAULT_SH		3
 #define DEFAULT_WIDTH	352
-#define DEFAULT_HEIGHT	240	
+#define DEFAULT_HEIGHT	240
 #define DEFAULT_FRAMES	30
 #define DEFAULT_FIELD2	0
 #define DEFAULT_COMPOSITE1	1
@@ -49,14 +49,14 @@
 #define TIMER_CHECKSIGNAL	1998
 #define TIMER_UPDATESTATUS	1999
 
-// ÓÃÓÚÓ¦ÓÃ³ÌÐò¡°¹ØÓÚ¡±²Ëµ¥ÏîµÄ CAboutDlg ¶Ô»°¿ò
+// ï¿½ï¿½ï¿½ï¿½Ó¦ï¿½Ã³ï¿½ï¿½ò¡°¹ï¿½ï¿½Ú¡ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ CAboutDlg ï¿½Ô»ï¿½ï¿½ï¿½
 
 class CAboutDlg : public CDialog
 {
 public:
 	CAboutDlg();
 
-// ¶Ô»°¿òÊý¾Ý
+// ï¿½Ô»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 // Dialog Data
 	//{{AFX_DATA(CAboutDlg)
 	enum { IDD = IDD_ABOUTBOX };
@@ -67,10 +67,10 @@ public:
 	// ClassWizard generated virtual function overrides
 	//{{AFX_VIRTUAL(CAboutDlg)
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§ï¿½ï¿½
 	//}}AFX_VIRTUAL
 
-// ÊµÏÖ
+// Êµï¿½ï¿½
 protected:
 	// Generated message map functions
 	//{{AFX_MSG(CAboutDlg)
@@ -99,7 +99,7 @@ BEGIN_MESSAGE_MAP(CAboutDlg, CDialog)
 END_MESSAGE_MAP()
 
 
-// CTW68XXDlg ¶Ô»°¿ò
+// CTW68XXDlg ï¿½Ô»ï¿½ï¿½ï¿½
 
 CTW68XXDlg::CTW68XXDlg(CWnd* pParent /*=NULL*/)
 	: CDialog(CTW68XXDlg::IDD, pParent),
@@ -164,11 +164,11 @@ LPCTSTR CTW68XXDlg::GetModulePath(LPTSTR path, int len)
 {
 	if(path == NULL)
 		return NULL;
-	
+
 	GetModuleFileName(NULL, path, len);
-	
+
 	int   nPathLen = lstrlen(path);
-	
+
 	for(int i=nPathLen-1; i>=0; i--)
 	{
 		if(path[i] == _T('\\'))
@@ -177,19 +177,19 @@ LPCTSTR CTW68XXDlg::GetModulePath(LPTSTR path, int len)
 			break;
 		}
 	}
-	
+
 	return path;
 }
 
-// CTW68XXDlg ÏûÏ¢´¦Àí³ÌÐò
+// CTW68XXDlg ï¿½ï¿½Ï¢ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 BOOL CTW68XXDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	// ½«¡°¹ØÓÚ...¡±²Ëµ¥ÏîÌí¼Óµ½ÏµÍ³²Ëµ¥ÖÐ¡£
+	// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½...ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ÏµÍ³ï¿½Ëµï¿½ï¿½Ð¡ï¿½
 
-	// IDM_ABOUTBOX ±ØÐëÔÚÏµÍ³ÃüÁî·¶Î§ÄÚ¡£
+	// IDM_ABOUTBOX ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ÏµÍ³ï¿½ï¿½ï¿½î·¶Î§ï¿½Ú¡ï¿½
 	ASSERT((IDM_ABOUTBOX & 0xFFF0) == IDM_ABOUTBOX);
 	ASSERT(IDM_ABOUTBOX < 0xF000);
 
@@ -205,10 +205,10 @@ BOOL CTW68XXDlg::OnInitDialog()
 		}
 	}
 
-	// ÉèÖÃ´Ë¶Ô»°¿òµÄÍ¼±ê¡£µ±Ó¦ÓÃ³ÌÐòÖ÷´°¿Ú²»ÊÇ¶Ô»°¿òÊ±£¬¿ò¼Ü½«×Ô¶¯
-	//  Ö´ÐÐ´Ë²Ù×÷
-	SetIcon(m_hIcon, TRUE);			// ÉèÖÃ´óÍ¼±ê
-	SetIcon(m_hIcon, FALSE);		// ÉèÖÃÐ¡Í¼±ê
+	// ï¿½ï¿½ï¿½Ã´Ë¶Ô»ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ê¡£ï¿½ï¿½Ó¦ï¿½Ã³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú²ï¿½ï¿½Ç¶Ô»ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½Ü½ï¿½ï¿½Ô¶ï¿½
+	//  Ö´ï¿½Ð´Ë²ï¿½ï¿½ï¿½
+	SetIcon(m_hIcon, TRUE);			// ï¿½ï¿½ï¿½Ã´ï¿½Í¼ï¿½ï¿½
+	SetIcon(m_hIcon, FALSE);		// ï¿½ï¿½ï¿½ï¿½Ð¡Í¼ï¿½ï¿½
 
 	ShowWindow(SW_MAXIMIZE);
 	m_fd2Dlg.Create(CField2Dlg::IDD, GetDesktopWindow());
@@ -229,13 +229,13 @@ BOOL CTW68XXDlg::OnInitDialog()
 		return FALSE;
 	}
 
-	return TRUE;  // ³ý·Ç½«½¹µãÉèÖÃµ½¿Ø¼þ£¬·ñÔò·µ»Ø TRUE
+	return TRUE;  // ï¿½ï¿½ï¿½Ç½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ãµï¿½ï¿½Ø¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ò·µ»ï¿½ TRUE
 }
 
-void CTW68XXDlg::OnSize(UINT nType, int cx, int cy) 
+void CTW68XXDlg::OnSize(UINT nType, int cx, int cy)
 {
 	CDialog::OnSize(nType, cx, cy);
-	
+
 	if(nType==SIZE_MINIMIZED) {
 		return;
 	}
@@ -249,7 +249,7 @@ void CTW68XXDlg::OnSize(UINT nType, int cx, int cy)
 		nLeft = rcClient.left + 10;
 		nTop  = rcClient.bottom - 50;
 #define BTN_WIDTH	80
-		
+
 		GetDlgItem(IDC_BTN_BLACKSTRIPE)->MoveWindow(rcClient.right-BTN_WIDTH*3-3, nTop-9, BTN_WIDTH, 26);
 		GetDlgItem(IDC_BTN_FIELD2)->MoveWindow(rcClient.right-BTN_WIDTH*3-3, nTop+18, BTN_WIDTH, 27);
 
@@ -266,13 +266,13 @@ void CTW68XXDlg::OnSize(UINT nType, int cx, int cy)
 		GetDlgItem(IDC_STATIC_SATURATION)->MoveWindow(nLeft+70, nTop, 10, 10);
 		GetDlgItem(IDC_STATIC_HUE)->MoveWindow(nLeft+70, nTop+20, 10, 10);
 		GetDlgItem(IDC_STATIC_SHARPNESS)->MoveWindow(nLeft+137, nTop, 15, 10);
-		
+
 		m_sldBright.MoveWindow(nLeft+7, nTop, 60, 20);
 		m_sldContrast.MoveWindow(nLeft+7, nTop+20, 60, 20);
 		m_sldSaturation.MoveWindow(nLeft+77, nTop, 60, 20);
 		m_sldHue.MoveWindow(nLeft+77, nTop+20, 60, 20);
 		m_sldSharpness.MoveWindow(nLeft+150, nTop, 60, 20);
-		
+
 		GetDlgItem(IDC_BTN_DEFAULT)->MoveWindow(nLeft+210, nTop-2, 52, 19);
 		GetDlgItem(IDC_BTN_APPLY2ALL)->MoveWindow(nLeft+210, nTop+20, 52, 19);
 		GetDlgItem(IDC_RADIO_4VIDEO)->MoveWindow(nLeft+300, nTop, 65, 19);
@@ -281,7 +281,7 @@ void CTW68XXDlg::OnSize(UINT nType, int cx, int cy)
 		GetDlgItem(IDC_RADIO_25VIDEO)->MoveWindow(nLeft+300, nTop+20, 65, 19);
 		GetDlgItem(IDC_RADIO_36VIDEO)->MoveWindow(nLeft+380, nTop+20, 65, 19);
 		GetDlgItem(IDC_BTN_2SRCSIZE)->MoveWindow(nLeft+460, nTop+20, 65, 19);
-		
+
 		rcClient.top = nTop-9;
 		InvalidateRect(&rcClient);
 
@@ -290,7 +290,7 @@ void CTW68XXDlg::OnSize(UINT nType, int cx, int cy)
 }
 
 
-void CTW68XXDlg::OnMove(int x, int y) 
+void CTW68XXDlg::OnMove(int x, int y)
 {
 	CDialog::OnMove(x, y);
 
@@ -308,25 +308,25 @@ void CTW68XXDlg::OnSysCommand(UINT nID, LPARAM lParam)
 		CAboutDlg dlgAbout;
 		dlgAbout.DoModal();
 	}
-	else 
+	else
 	{
 		CDialog::OnSysCommand(nID, lParam);
 	}
 }
 
-// Èç¹ûÏò¶Ô»°¿òÌí¼Ó×îÐ¡»¯°´Å¥£¬ÔòÐèÒªÏÂÃæµÄ´úÂë
-//  À´»æÖÆ¸ÃÍ¼±ê¡£¶ÔÓÚÊ¹ÓÃÎÄµµ/ÊÓÍ¼Ä£ÐÍµÄ MFC Ó¦ÓÃ³ÌÐò£¬
-//  Õâ½«ÓÉ¿ò¼Ü×Ô¶¯Íê³É¡£
+// ï¿½ï¿½ï¿½ï¿½ï¿½Ô»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¡ï¿½ï¿½ï¿½ï¿½Å¥ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½Ä´ï¿½ï¿½ï¿½
+//  ï¿½ï¿½ï¿½ï¿½ï¿½Æ¸ï¿½Í¼ï¿½ê¡£ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½ï¿½Äµï¿½/ï¿½ï¿½Í¼Ä£ï¿½Íµï¿½ MFC Ó¦ï¿½Ã³ï¿½ï¿½ï¿½
+//  ï¿½â½«ï¿½É¿ï¿½ï¿½ï¿½Ô¶ï¿½ï¿½ï¿½É¡ï¿½
 
 void CTW68XXDlg::OnPaint()
 {
 	if (IsIconic())
 	{
-		CPaintDC dc(this); // ÓÃÓÚ»æÖÆµÄÉè±¸ÉÏÏÂÎÄ
+		CPaintDC dc(this); // ï¿½ï¿½ï¿½Ú»ï¿½ï¿½Æµï¿½ï¿½è±¸ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 		SendMessage(WM_ICONERASEBKGND, reinterpret_cast<WPARAM>(dc.GetSafeHdc()), 0);
 
-		// Ê¹Í¼±êÔÚ¹¤×÷Çø¾ØÐÎÖÐ¾ÓÖÐ
+		// Ê¹Í¼ï¿½ï¿½ï¿½Ú¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð¾ï¿½ï¿½ï¿½
 		int cxIcon = GetSystemMetrics(SM_CXICON);
 		int cyIcon = GetSystemMetrics(SM_CYICON);
 		CRect rect;
@@ -334,7 +334,7 @@ void CTW68XXDlg::OnPaint()
 		int x = (rect.Width() - cxIcon + 1) / 2;
 		int y = (rect.Height() - cyIcon + 1) / 2;
 
-		// »æÖÆÍ¼±ê
+		// ï¿½ï¿½ï¿½ï¿½Í¼ï¿½ï¿½
 		dc.DrawIcon(x, y, m_hIcon);
 	}
 	else
@@ -343,17 +343,17 @@ void CTW68XXDlg::OnPaint()
 	}
 }
 
-//µ±ÓÃ»§ÍÏ¶¯×îÐ¡»¯´°¿ÚÊ±ÏµÍ³µ÷ÓÃ´Ëº¯ÊýÈ¡µÃ¹â±ê
-//ÏÔÊ¾¡£
+//ï¿½ï¿½ï¿½Ã»ï¿½ï¿½Ï¶ï¿½ï¿½ï¿½Ð¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ÏµÍ³ï¿½ï¿½ï¿½Ã´Ëºï¿½ï¿½ï¿½È¡ï¿½Ã¹ï¿½ï¿½
+//ï¿½ï¿½Ê¾ï¿½ï¿½
 HCURSOR CTW68XXDlg::OnQueryDragIcon()
 {
 	return static_cast<HCURSOR>(m_hIcon);
 }
 
-VOID CTW68XXDlg::ShowVideoWnds(int channel, BOOL bShow)
+VOID CTW68XXDlg::ShowVideoWnds(int channel, bool bShow)
 {
 	CRect rcClient;
-	
+
 	if(channel==-1) {
 		for(UINT i=0; i<m_chlShow.size(); i++)
 		{
@@ -370,7 +370,7 @@ VOID CTW68XXDlg::ShowVideoWnds(int channel, BOOL bShow)
 		if(bShow) {
 			int cxScreen = GetSystemMetrics(SM_CXSCREEN);
 			int cyScreen = GetSystemMetrics(SM_CYSCREEN);
-			
+
 			GetWindowRect(&rc);
 			m_rcNormal= rc;
 			rc.top	  = -30;
@@ -400,7 +400,7 @@ VOID CTW68XXDlg::ShowVideoWnds(int channel, BOOL bShow)
 }
 
 //----------------------------------
-// ÉèÖÃµ±Ç°Í¨µÀ
+// ï¿½ï¿½ï¿½Ãµï¿½Ç°Í¨ï¿½ï¿½
 //----------------------------------
 VOID CTW68XXDlg::SetCurrentChannel(int channel)
 {
@@ -424,10 +424,10 @@ VOID CTW68XXDlg::SetCurrentChannel(int channel)
 	if(fTwGetVideoPara == NULL) {
 		return;
 	}
-	
+
 	LONG nValue = 0;
 	HANDLE hChannel = m_chlList[m_current]->ChannelHandle();
-	
+
 	fTwGetVideoPara(hChannel, vpBrightness, &nValue);
 	m_sldBright.SetPos(nValue);
 	fTwGetVideoPara(hChannel, vpContrast, &nValue);
@@ -439,7 +439,7 @@ VOID CTW68XXDlg::SetCurrentChannel(int channel)
 	fTwGetVideoPara(hChannel, vpSharpness, &nValue);
 	m_sldSharpness.SetPos(nValue);
 	fTwGetVideoPara(hChannel, vpPixelFormat, &nValue);
-	
+
 	if(nValue != vpfYUV422Interspersed) {
 		((CButton*)GetDlgItem(IDC_CHECK_SAVE))->SetCheck(FALSE);
 		((CButton*)GetDlgItem(IDC_CHECK_SAVE))->EnableWindow(FALSE);
@@ -459,16 +459,16 @@ VOID CTW68XXDlg::SetCurrentChannel(int channel)
 }
 
 //----------------------------------
-// ÊÓÆµRaw data»Øµ÷º¯Êý
+// ï¿½ï¿½ÆµRaw dataï¿½Øµï¿½ï¿½ï¿½ï¿½ï¿½
 //----------------------------------
-int __stdcall CTW68XXDlg::VideoStreamCallback(int nChannel, VOID *DataBuf, int width, int height, BOOL bField2, void *context, __int64 pts)
+int __stdcall CTW68XXDlg::VideoStreamCallback(int nChannel, VOID *DataBuf, int width, int height, bool bField2, void *context, __int64 pts)
 {
 	CTW68XXDlg* pMainDlg = (CTW68XXDlg*)context;
 	return pMainDlg->ProcVideoStream(nChannel, DataBuf, width, height, bField2, pts);
 }
 
 //----------------------------------
-// PCMÊý¾Ý»Øµ÷º¯Êý
+// PCMï¿½ï¿½ï¿½Ý»Øµï¿½ï¿½ï¿½ï¿½ï¿½
 //----------------------------------
 int __stdcall CTW68XXDlg::AudioStreamCallback(int nChannel, VOID *DataBuf, LONG Length, void *context, __int64 pts)
 {
@@ -476,7 +476,7 @@ int __stdcall CTW68XXDlg::AudioStreamCallback(int nChannel, VOID *DataBuf, LONG 
 	return pMainDlg->ProcAudioStream(nChannel, DataBuf, Length, pts);
 }
 
-int CTW68XXDlg::ProcVideoStream(int nChannel, VOID *DataBuf, int width, int height, BOOL bField2, __int64 pts)
+int CTW68XXDlg::ProcVideoStream(int nChannel, VOID *DataBuf, int width, int height, bool bField2, __int64 pts)
 {
 	m_bRunning = TRUE;
 	try {
@@ -521,9 +521,9 @@ int CTW68XXDlg::ProcAudioStream(int nChannel, VOID *DataBuf, LONG Length,  __int
 }
 
 //----------------------------------
-// ³õÊ¼»¯SDK
+// ï¿½ï¿½Ê¼ï¿½ï¿½SDK
 //----------------------------------
-BOOL CTW68XXDlg::InitSDK()
+bool CTW68XXDlg::InitSDK()
 {
 	CString	 strInfo;
 	CString  strPath;
@@ -591,7 +591,7 @@ BOOL CTW68XXDlg::InitSDK()
 	if(fTwGetDeviceHandle == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetDeviceDetail fTwGetDeviceDetail = (TF_TwGetDeviceDetail)GetProcAddress(m_hSdk, "TwGetDeviceDetail");
 	if(fTwGetDeviceDetail == NULL) {
 		AfxMessageBox(IDS_ERR_SDKFILE);
@@ -608,7 +608,7 @@ BOOL CTW68XXDlg::InitSDK()
 	if(fTwGetSubDeviceHandle == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwGetSubDeviceDetail fTwGetSubDeviceDetail = (TF_TwGetSubDeviceDetail)GetProcAddress(m_hSdk, "TwGetSubDeviceDetail");
 	if(fTwGetSubDeviceDetail == NULL) {
 		AfxMessageBox(IDS_ERR_SDKFILE);
@@ -620,22 +620,22 @@ BOOL CTW68XXDlg::InitSDK()
 		AfxMessageBox(IDS_ERR_SDKFILE);
 		return FALSE;
 	}
-	
+
 	TF_TwEnableVideoField2 fTwEnableVideoField2 = (TF_TwEnableVideoField2)GetProcAddress(m_hSdk, "TwEnableVideoField2");
 	if(fTwEnableVideoField2 == NULL) {
 		AfxMessageBox(IDS_ERR_SDKFILE);
 		return FALSE;
 	}
-	
+
 	iniFile.Create(strPath + OPTION_FILE);
 
 	int  iReorder	 = iniFile.ReadInt(SECTION_DEFAULT, KEY_REORDER, 0);
-	BOOL bFiled2D    = iniFile.ReadInt(SECTION_DEFAULT, KEY_FIELD2, DEFAULT_FIELD2);
-	BOOL bComposite1D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE1, DEFAULT_COMPOSITE1);
-	BOOL bComposite2D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE2, DEFAULT_COMPOSITE2);
-	BOOL bComposite3D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE3, DEFAULT_COMPOSITE3);
-	BOOL bComposite4D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE4, DEFAULT_COMPOSITE4);
-	BOOL bField2, bComposite1, bComposite2, bComposite3, bComposite4;
+	bool bFiled2D    = iniFile.ReadInt(SECTION_DEFAULT, KEY_FIELD2, DEFAULT_FIELD2);
+	bool bComposite1D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE1, DEFAULT_COMPOSITE1);
+	bool bComposite2D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE2, DEFAULT_COMPOSITE2);
+	bool bComposite3D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE3, DEFAULT_COMPOSITE3);
+	bool bComposite4D= iniFile.ReadInt(SECTION_DEFAULT, KEY_COMPOSITE4, DEFAULT_COMPOSITE4);
+	bool bField2, bComposite1, bComposite2, bComposite3, bComposite4;
 	TSubDeviceDesc subDesc;
 	TDeviceDesc	   devDesc;
 	HANDLE hSubDev = NULL;
@@ -672,7 +672,7 @@ BOOL CTW68XXDlg::InitSDK()
 	}
 
 	TF_TwChangeChannelId fTwChangeChannelId = (TF_TwChangeChannelId)GetProcAddress(m_hSdk, "TwChangeChannelId");
-	
+
 	TF_TwRegisterVideoStreamCallback fTwRegisterVideoStreamCallback = (TF_TwRegisterVideoStreamCallback)GetProcAddress(m_hSdk, "TwRegisterVideoStreamCallback");
 	if(fTwRegisterVideoStreamCallback == NULL) {
 		AfxMessageBox(IDS_ERR_SDKFILE);
@@ -734,34 +734,34 @@ BOOL CTW68XXDlg::InitSDK()
 	int nSaturationD = iniFile.ReadInt(SECTION_DEFAULT, KEY_SATURATION, DEFAULT_S);
 	int nHueD = iniFile.ReadInt(SECTION_DEFAULT, KEY_HUE, DEFAULT_H);
 	int nSharpnessD = iniFile.ReadInt(SECTION_DEFAULT, KEY_SHARPNESS, DEFAULT_SH);
-	BOOL bAudioD = iniFile.ReadInt(SECTION_DEFAULT, KEY_AUDIO, DEFAULT_AUDIO);
-	BOOL bTitle  = iniFile.ReadInt(SECTION_DEFAULT, KEY_TITLE, DEFAULT_TITLE);
+	bool bAudioD = iniFile.ReadInt(SECTION_DEFAULT, KEY_AUDIO, DEFAULT_AUDIO);
+	bool bTitle  = iniFile.ReadInt(SECTION_DEFAULT, KEY_TITLE, DEFAULT_TITLE);
 	int  nAudioPacketLength = iniFile.ReadInt(SECTION_DEFAULT, KEY_AUDIO_PACKET, DEFAULT_AUDIO_PACKET);
-	BOOL bOptimizeCIFD = iniFile.ReadInt(SECTION_DEFAULT, KEY_OPTIMIZE_CIF, DEFAULT_OPTIMIZE_CIF);
-	BOOL bDeinterlaceD = iniFile.ReadInt(SECTION_DEFAULT, KEY_DEINTERLACE, DEFAULT_DEINTERLACE);
+	bool bOptimizeCIFD = iniFile.ReadInt(SECTION_DEFAULT, KEY_OPTIMIZE_CIF, DEFAULT_OPTIMIZE_CIF);
+	bool bDeinterlaceD = iniFile.ReadInt(SECTION_DEFAULT, KEY_DEINTERLACE, DEFAULT_DEINTERLACE);
 
 	int  vStandard, vFrameRate, vFormat, vWidth, vHeight;
 	int  nBright, nContrast, nSaturation, nHue, nSharpness;
-	BOOL bAudio, bOptimizeCIF, bDeinterlace;
+	bool bAudio, bOptimizeCIF, bDeinterlace;
 
 	TF_TwGetChannelDetail fTwGetChannelDetail = (TF_TwGetChannelDetail)GetProcAddress(m_hSdk, "TwGetChannelDetail");
 	if(fTwGetChannelDetail == NULL) {
 		return FALSE;
 	}
 	TF_TwSetAudioPara fTwSetAudioPara = (TF_TwSetAudioPara)GetProcAddress(m_hSdk, "TwSetAudioPara");
-	
+
 	TChannelDesc   chlDesc;
 	CField2*	   field2=NULL;
-	
+
 	bField2 = FALSE;
 	CChannel::InitSound();
 
 	if(fTwSetAudioPara) {
 		fTwSetAudioPara(NULL, apPacketLength, nAudioPacketLength);
 	}
-	
+
 	if((iReorder==2) && fTwChangeChannelId) {
-		//ÖØÐÂÅÅÁÐÍ¨µÀË³Ðò:·ÇÊµÊ±ÇÐ»»Ä£Ê½ÓÐÐ§
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¨ï¿½ï¿½Ë³ï¿½ï¿½:ï¿½ï¿½ÊµÊ±ï¿½Ð»ï¿½Ä£Ê½ï¿½ï¿½Ð§
 		TBoardDesc	 bodDesc;
 		int n, m = 0, vi=0, vc, vd, vid;
 		vector<int>	 vComposite[viCompositeMax];
@@ -774,7 +774,7 @@ BOOL CTW68XXDlg::InitSDK()
 				continue;
 			}
 
-			//Ö»Õë¶ÔTW6816¿¨ÅÅÐò
+			//Ö»ï¿½ï¿½ï¿½TW6816ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 			vd = devDesc.DeviceNumber;
 			vid = -1;
 			for(n=bodDesc.nFirstDevice; n<bodDesc.nFirstDevice+bodDesc.nDeviceCount; n++) {
@@ -819,20 +819,20 @@ BOOL CTW68XXDlg::InitSDK()
 		for(m=0; m<4; m++) {
 			for(j=0; j<(ULONG)nDevice; j++) {
 				ZeroMemory(&subDesc, sizeof(TSubDeviceDesc));
-				
+
 				hSubDev = fTwGetSubDeviceHandle(j);
 				fTwGetSubDeviceDetail(hSubDev, &subDesc);
 				if((subDesc.VideoInputMask & (1<<m)) == 0) {
 					continue;
 				}
 				i = subDesc.nFirstChannel + m;
-				
+
 				hChannel = fTwChannelOpen(i);
 				channel = new CChannel();
 				m_chlList.push_back(channel);
 				m_chlShow.push_back(channel);
 				channel->Init(hChannel, i);
-				
+
 				field2 = NULL;
 				ZeroMemory(&chlDesc, sizeof(chlDesc));
 				if(fTwGetChannelDetail(hChannel, &chlDesc)) {
@@ -857,7 +857,7 @@ BOOL CTW68XXDlg::InitSDK()
 			m_chlList.push_back(channel);
 			m_chlShow.push_back(channel);
 			channel->Init(hChannel, i);
-			
+
 			field2 = NULL;
 			ZeroMemory(&chlDesc, sizeof(chlDesc));
 			if(fTwGetChannelDetail(hChannel, &chlDesc)) {
@@ -924,7 +924,7 @@ BOOL CTW68XXDlg::InitSDK()
 		rcClient.top   = 1 + nHeight*(j/k);
 		rcClient.right = min(rcClient.left + nWidth - 1, nRightMax);
 		rcClient.bottom= rcClient.top + nHeight - 1;
-		
+
 		m_chlList[j]->CreateWnd(rcClient, this, i);
 
 		if(field2 != NULL) {
@@ -951,13 +951,13 @@ BOOL CTW68XXDlg::InitSDK()
 			rcClient.top   = 1 + nHeight*(i/k);
 			rcClient.right = min(rcClient.left + nWidth - 1, nRightMax);
 			rcClient.bottom= rcClient.top + nHeight - 1;
-			
+
 			wndLogo = new CLogoWnd();
 			wndLogo->CreateWnd(rcClient, this, 0);
 			m_wndLogo.push_back(wndLogo);
 		}
 	}
-		
+
 	m_bLarge = FALSE;
 	m_fd2Dlg.Init();
 	GetDlgItem(IDC_BTN_FIELD2)->EnableWindow(bField2);
@@ -1003,13 +1003,13 @@ inline int CTW68XXDlg::MapPixelFormat(int vFormat)
 	return vFormat;
 }
 
-BOOL CTW68XXDlg::StartChannel(int channel, BOOL bAudio, BOOL bDeinterlace)
+bool CTW68XXDlg::StartChannel(int channel, bool bAudio, bool bDeinterlace)
 {
 	TF_TwStartVideoCapture fTwStartVideoCapture = (TF_TwStartVideoCapture)GetProcAddress(m_hSdk, "TwStartVideoCapture");
 	if(fTwStartVideoCapture == NULL) {
 		return FALSE;
 	}
-	
+
 	TF_TwStartAudioCapture fTwStartAudioCapture = (TF_TwStartAudioCapture)GetProcAddress(m_hSdk, "TwStartAudioCapture");
 	if(fTwStartAudioCapture == NULL) {
 		return FALSE;
@@ -1019,17 +1019,17 @@ BOOL CTW68XXDlg::StartChannel(int channel, BOOL bAudio, BOOL bDeinterlace)
 	if(fTwGetVideoPara == NULL) {
 		return FALSE;
 	}
-	
+
 	channel = ChannelIndex(channel);
 	if(channel < 0) {
 		return FALSE;
 	}
-	
+
 	LONG vWidth = DEFAULT_WIDTH;
 	LONG vHeight= DEFAULT_HEIGHT;
 	HANDLE hChannel = m_chlList[channel]->ChannelHandle();
 	LONG vFormat= 0,  vStandard=vsStandardPAL, vOptimizeCIF=0;
-	BOOL bY41P = FALSE;
+	bool bY41P = FALSE;
 
 	fTwGetVideoPara(hChannel, vpWidth, &vWidth);
 	fTwGetVideoPara(hChannel, vpHeight, &vHeight);
@@ -1066,12 +1066,12 @@ BOOL CTW68XXDlg::StartChannel(int channel, BOOL bAudio, BOOL bDeinterlace)
 			m_fd2List[channel]->Run(TRUE);
 		}
 	}
-	
+
 	return fTwStartVideoCapture(hChannel);
 }
 
 //----------------------------------
-// ·´³õÊ¼»¯SDK
+// ï¿½ï¿½ï¿½ï¿½Ê¼ï¿½ï¿½SDK
 //----------------------------------
 void CTW68XXDlg::UninitSDK()
 {
@@ -1108,7 +1108,7 @@ void CTW68XXDlg::UninitSDK()
 		TRACE(TEXT("uninit ....%d\n"), nCount);
 		nCount++;
 	}
-	
+
 	fTwUninitSDK();
 
 	while(m_chlList.size() > 0) {
@@ -1152,15 +1152,15 @@ void CTW68XXDlg::OnClose()
 	CDialog::OnOK();
 }
 
-void CTW68XXDlg::OnCancel() 
+void CTW68XXDlg::OnCancel()
 {
 }
 
-void CTW68XXDlg::OnOK() 
+void CTW68XXDlg::OnOK()
 {
 }
 
-void CTW68XXDlg::OnCheckAudio() 
+void CTW68XXDlg::OnCheckAudio()
 {
 	if(m_chlList.size() <= 0) {
 		return;
@@ -1168,8 +1168,8 @@ void CTW68XXDlg::OnCheckAudio()
 
 	CString  strPath, strTemp;
 	CIniFile iniFile;
-	BOOL bAudio = FALSE;
-	
+	bool bAudio = FALSE;
+
 	GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 	strPath.ReleaseBuffer();
 	iniFile.Create(strPath + OPTION_FILE);
@@ -1182,7 +1182,7 @@ void CTW68XXDlg::OnCheckAudio()
 		AfxMessageBox(IDS_ERR_SDKFILE);
 		return;
 	}
-	
+
 	if(m_nAudio >= 0) {
 		m_chlShow[m_nAudio]->EnableSound(FALSE);
 		if(!bAudio) {
@@ -1203,21 +1203,21 @@ void CTW68XXDlg::OnCheckAudio()
 	}
 }
 
-void CTW68XXDlg::OnBtnOption() 
+void CTW68XXDlg::OnBtnOption()
 {
 	COptionDlg dlgOption;
 	dlgOption.DoModal();
 	SetCurrentChannel(m_chlList[m_current]->ChannelId());
 }
 
-void CTW68XXDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar) 
+void CTW68XXDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	if(m_fTwSetVideoPara != NULL) {
 		if(m_chlShow.size() >0) {
 			HANDLE hChannel = m_chlList[m_current]->ChannelHandle();
 			CString  strPath;
 			CIniFile iniFile;
-			
+
 			GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 			strPath.ReleaseBuffer();
 			iniFile.Create(strPath + OPTION_FILE);
@@ -1249,12 +1249,12 @@ void CTW68XXDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }
 
-void CTW68XXDlg::OnBtnDefault() 
+void CTW68XXDlg::OnBtnDefault()
 {
 	if(m_chlList.size() >0) {
 		CString  strPath;
 		CIniFile iniFile;
-		
+
 		GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 		strPath.ReleaseBuffer();
 		iniFile.Create(strPath + OPTION_FILE);
@@ -1264,7 +1264,7 @@ void CTW68XXDlg::OnBtnDefault()
 		LONG   S = iniFile.ReadInt(SECTION_DEFAULT, KEY_SATURATION, DEFAULT_S);
 		LONG   H = iniFile.ReadInt(SECTION_DEFAULT, KEY_HUE, DEFAULT_H);
 		LONG   SH= iniFile.ReadInt(SECTION_DEFAULT, KEY_SHARPNESS, DEFAULT_SH);
-		
+
 		HANDLE hChannel = m_chlList[m_current]->ChannelHandle();
 		m_fTwSetVideoPara(hChannel, vpBrightness, B);
 		m_fTwSetVideoPara(hChannel, vpContrast, C);
@@ -1288,7 +1288,7 @@ void CTW68XXDlg::OnBtnDefault()
 	}
 }
 
-void CTW68XXDlg::OnBtnApply2all() 
+void CTW68XXDlg::OnBtnApply2all()
 {
 	int nBright = m_sldBright.GetPos();
 	int nContrast = m_sldContrast.GetPos();
@@ -1306,7 +1306,7 @@ void CTW68XXDlg::OnBtnApply2all()
 	}
 }
 
-void CTW68XXDlg::OnGetMinMaxInfo(MINMAXINFO FAR* lpMMI) 
+void CTW68XXDlg::OnGetMinMaxInfo(MINMAXINFO FAR* lpMMI)
 {
 	int cxScreen = GetSystemMetrics(SM_CXSCREEN);
 	int cyScreen = GetSystemMetrics(SM_CYSCREEN);
@@ -1317,7 +1317,7 @@ void CTW68XXDlg::OnGetMinMaxInfo(MINMAXINFO FAR* lpMMI)
 	lpMMI->ptMaxSize.y		= cyScreen + 90;
 	lpMMI->ptMaxTrackSize.x = cxScreen + 120;
 	lpMMI->ptMaxTrackSize.y = cyScreen + 120;
-	
+
 	CDialog::OnGetMinMaxInfo(lpMMI);
 }
 
@@ -1342,7 +1342,7 @@ void CTW68XXDlg::UpdateVideoWnds()
 		int nWidth = rcClient.Width() / k;
 		int nHeight= (rcClient.Height()-65) / k;
 		int nRightMax = rcClient.right-1;
-		
+
 		for(i=0; i<nChannel; i++) {
 			rcClient.left  = 1 + nWidth*(i%k);
 			rcClient.top   = 1 + nHeight*(i/k);
@@ -1378,17 +1378,17 @@ void CTW68XXDlg::UpdateVideoWnds()
 	}
 }
 
-void CTW68XXDlg::OnRadio4video() 
+void CTW68XXDlg::OnRadio4video()
 {
 	UINT i;
 	UINT nOut = 4;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		m_chlList[i]->ShowVideo(FALSE);
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -1419,17 +1419,17 @@ void CTW68XXDlg::OnRadio4video()
 	m_chlList[m_current]->ShowBorder(TRUE);
 }
 
-void CTW68XXDlg::OnRadio9video() 
+void CTW68XXDlg::OnRadio9video()
 {
 	UINT i;
 	UINT nOut = 9;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		m_chlList[i]->ShowVideo(FALSE);
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -1455,22 +1455,22 @@ void CTW68XXDlg::OnRadio9video()
 
 	m_nLayout = 1;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	m_chlList[m_current]->ShowBorder(TRUE);
 }
 
-void CTW68XXDlg::OnRadio16video() 
+void CTW68XXDlg::OnRadio16video()
 {
 	UINT i;
 	UINT nOut = 16;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		m_chlList[i]->ShowVideo(FALSE);
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -1496,22 +1496,22 @@ void CTW68XXDlg::OnRadio16video()
 
 	m_nLayout = 2;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	m_chlList[m_current]->ShowBorder(TRUE);
 }
 
-void CTW68XXDlg::OnRadio25video() 
+void CTW68XXDlg::OnRadio25video()
 {
 	UINT i;
 	UINT nOut = 25;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		m_chlList[i]->ShowVideo(FALSE);
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -1534,25 +1534,25 @@ void CTW68XXDlg::OnRadio25video()
 			m_chlList[i]->ShowVideo(TRUE);
 		}
 	}
-	
+
 	m_nLayout = 3;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	m_chlList[m_current]->ShowBorder(TRUE);
 }
 
-void CTW68XXDlg::OnRadio36video() 
+void CTW68XXDlg::OnRadio36video()
 {
 	UINT i;
 	UINT nOut = 36;
 	UINT nCurrent = (UINT)m_current;
-	
+
 	m_chlShow.clear();
 	for(i=0; i<m_chlList.size(); i++) {
 		m_chlList[i]->ShowVideo(FALSE);
 	}
-	
+
 	if((m_chlList.size()-nCurrent) >= nOut) {
 		for(i=0; i<min(nOut, m_chlList.size()); i++) {
 			m_chlShow.push_back(m_chlList[nCurrent+i]);
@@ -1578,17 +1578,17 @@ void CTW68XXDlg::OnRadio36video()
 
 	m_nLayout = 4;
 	m_bLarge  = FALSE;
-	
+
 	UpdateVideoWnds();
 	m_chlList[m_current]->ShowBorder(TRUE);
 }
 
-void CTW68XXDlg::OnBtnField2() 
+void CTW68XXDlg::OnBtnField2()
 {
 	m_fd2Dlg.Show();
 }
 
-void CTW68XXDlg::OnTimer(UINT_PTR nIDEvent) 
+void CTW68XXDlg::OnTimer(UINT_PTR nIDEvent)
 {
 	if(nIDEvent == (UINT_PTR)TIMER_UPDATESTATUS) {
 		UINT i=0;
@@ -1614,12 +1614,12 @@ void CTW68XXDlg::OnTimer(UINT_PTR nIDEvent)
 	CDialog::OnTimer(nIDEvent);
 }
 
-void CTW68XXDlg::OnCheckSave() 
+void CTW68XXDlg::OnCheckSave()
 {
 	if(m_chlList.size() <= 0) {
 		return;
 	}
-	
+
 	CCopyToDlg dlg(ITEM_CHANNEL, (int)m_chlList.size());
 	ULONG  i = 0;
 	for(i=0; i<m_chlList.size(); i++) {
@@ -1633,9 +1633,9 @@ void CTW68XXDlg::OnCheckSave()
 	((CButton*)GetDlgItem(IDC_CHECK_SAVE))->SetCheck(m_chlList[m_current]->IsSaving());
 }
 
-void CTW68XXDlg::EnableTitle(BOOL bEnable)
+void CTW68XXDlg::EnableTitle(bool bEnable)
 {
-	UINT i=0; 
+	UINT i=0;
 
 	for(i=0; i<m_chlList.size(); i++) {
 		m_chlList[i]->EnableTitle(bEnable);
@@ -1650,12 +1650,12 @@ void CTW68XXDlg::EnableTitle(BOOL bEnable)
 	m_fd2Dlg.EnableTitle(bEnable);
 }
 
-void CTW68XXDlg::OnBtnSnap() 
+void CTW68XXDlg::OnBtnSnap()
 {
 	if(m_chlList.size() <= 0) {
 		return;
 	}
-	
+
 	m_chlList[m_current]->Snap();
 }
 
@@ -1675,7 +1675,7 @@ void CTW68XXDlg::Rgb24_to_Rgb555(PBYTE rgb555, PBYTE rgb24, int width, int heigh
 	}
 }
 
-BOOL CTW68XXDlg::InitLogo()
+bool CTW68XXDlg::InitLogo()
 {
 	CString  strPath;
 	HBITMAP  hBitmap = NULL;
@@ -1685,18 +1685,18 @@ BOOL CTW68XXDlg::InitLogo()
 	GetModulePath(strPath.GetBuffer(MAX_PATH), MAX_PATH);
 	strPath.ReleaseBuffer();
 
-	hBitmap = (HBITMAP)LoadImage(AfxGetInstanceHandle(), 
-		strPath + TEXT("logo.bmp"), IMAGE_BITMAP, 0, 0, 
+	hBitmap = (HBITMAP)LoadImage(AfxGetInstanceHandle(),
+		strPath + TEXT("logo.bmp"), IMAGE_BITMAP, 0, 0,
 		LR_LOADFROMFILE|LR_CREATEDIBSECTION);
 	if(!hBitmap) {
 		return FALSE;
 	}
-	
+
 	if(!GetObject((HGDIOBJ)hBitmap, sizeof(BITMAP), &bm)) {
 		DeleteObject((HGDIOBJ)hBitmap);
 		return FALSE;
 	}
-	
+
 	try {
 		if(FAILED(m_sfcLogo.Create(CField2::m_vOut->GetDDraw(), bm.bmWidth, bm.bmHeight, PIX_FMT_RGB555))) {
 			DeleteObject((HGDIOBJ)hBitmap);
@@ -1705,7 +1705,7 @@ BOOL CTW68XXDlg::InitLogo()
 
 		bufLogo = new BYTE[bm.bmWidth*bm.bmHeight*2];
 		Rgb24_to_Rgb555(bufLogo, (PBYTE)bm.bmBits, bm.bmWidth, bm.bmHeight);
-	
+
 		if(FAILED(m_sfcLogo.Draw(bufLogo))) {
 			DeleteObject((HGDIOBJ)hBitmap);
 			delete[] bufLogo;
@@ -1727,7 +1727,7 @@ BOOL CTW68XXDlg::InitLogo()
 	return TRUE;
 }
 
-void CTW68XXDlg::OnBtn2srcsize() 
+void CTW68XXDlg::OnBtn2srcsize()
 {
 	CRect rcClient;
 
@@ -1742,11 +1742,11 @@ void CTW68XXDlg::OnBtn2srcsize()
 	fTwGetVideoPara(m_chlList[m_current]->ChannelHandle(), vpHeight, &rcClient.bottom);
 	rcClient.right+= rcClient.left;
 	rcClient.bottom+=rcClient.top;
-		
+
 	m_chlList[m_current]->MoveVideo(rcClient);
 }
 
-void CTW68XXDlg::OnBtnBlackstripe() 
+void CTW68XXDlg::OnBtnBlackstripe()
 {
 	CBlackStripeDlg dlg;
 
@@ -1754,19 +1754,19 @@ void CTW68XXDlg::OnBtnBlackstripe()
 	dlg.DoModal();
 }
 
-void CTW68XXDlg::TestAll(BOOL bStart)
+void CTW68XXDlg::TestAll(bool bStart)
 {
-	UINT i=0; 
+	UINT i=0;
 	TF_TwStartVideoCapture fTwStartVideoCapture = (TF_TwStartVideoCapture)GetProcAddress(m_hSdk, "TwStartVideoCapture");
 	if(fTwStartVideoCapture == NULL) {
 		return;
 	}
-	
+
 	TF_TwStopVideoCapture fTwStopVideoCapture = (TF_TwStopVideoCapture)GetProcAddress(m_hSdk, "TwStopVideoCapture");
 	if(fTwStopVideoCapture == NULL) {
 		return;
 	}
-	
+
 	if(bStart) {
 		for(i=0; i<m_chlList.size(); i++) {
 			fTwStartVideoCapture(m_chlList[i]->ChannelHandle());
@@ -1781,12 +1781,12 @@ void CTW68XXDlg::TestAll(BOOL bStart)
 
 void CTW68XXDlg::OptimizeCIF(LONG iOn)
 {
-	UINT i=0; 
+	UINT i=0;
 	TF_TwSetVideoPara fTwSetVideoPara = (TF_TwSetVideoPara)GetProcAddress(m_hSdk, "TwSetVideoPara");
 	if(fTwSetVideoPara == NULL) {
 		return;
 	}
-	
+
 	for(i=0; i<m_chlList.size(); i++) {
 		fTwSetVideoPara(m_chlList[i]->ChannelHandle(), vpOptimizedCIF1, iOn);
 	}
@@ -1798,9 +1798,9 @@ void CTW68XXDlg::OptimizeCIF(LONG iOn)
 #define RST_RUN		2
 #define RST_STOP	4
 
-void CTW68XXDlg::SetWatchDog(BOOL bEnable)
+void CTW68XXDlg::SetWatchDog(bool bEnable)
 {
-	int i=0; 
+	int i=0;
 	TF_TwGetDeviceCount fTwGetDeviceCount = (TF_TwGetDeviceCount)GetProcAddress(m_hSdk, "TwGetDeviceCount");
 	if(fTwGetDeviceCount == NULL) {
 		AfxMessageBox(IDS_ERR_SDKFILE);
@@ -1870,9 +1870,9 @@ void CTW68XXDlg::SetWatchDog(BOOL bEnable)
 	}
 }
 
-void CTW68XXDlg::FeedWatchDog(BOOL bFeed)
+void CTW68XXDlg::FeedWatchDog(bool bFeed)
 {
-	int i=0; 
+	int i=0;
 	TF_TwGetDeviceCount fTwGetDeviceCount = (TF_TwGetDeviceCount)GetProcAddress(m_hSdk, "TwGetDeviceCount");
 	if(fTwGetDeviceCount == NULL) {
 		AfxMessageBox(IDS_ERR_SDKFILE);

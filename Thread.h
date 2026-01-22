@@ -11,15 +11,15 @@ enum {EVT_DATA=0, EVT_EXIT, EVT_NUM};
 #include "ScopedLock.h"
 
 //------------------
-//Ïß³ÌÀà
+//ï¿½ß³ï¿½ï¿½ï¿½
 //------------------
-class CThread  
+class CThread
 {
 public:
 	CThread();
 	virtual ~CThread();
 
-	virtual BOOL Create();
+	virtual bool Create();
 	virtual void Exit(ULONG maxWait=INFINITE);
 	virtual void Clear() {}
 	HANDLE	DataEvent(){return m_hEvt[EVT_DATA];}
@@ -27,16 +27,16 @@ public:
 	static UINT CALLBACK ThreadProc(LPVOID pParam);
 
 protected:
-	HANDLE	m_hThread;			//Ïß³Ì¾ä±ú
-	HANDLE	m_hEvt[EVT_NUM];	//ÊÂ¼þ
-	BOOL	m_bExit;
+	HANDLE	m_hThread;			//ï¿½ß³Ì¾ï¿½ï¿½
+	HANDLE	m_hEvt[EVT_NUM];	//ï¿½Â¼ï¿½
+	bool	m_bExit;
 
 	virtual void OnCreate(){};
-	virtual BOOL PrepareRun();
+	virtual bool PrepareRun();
 	virtual UINT Run();
 	virtual UINT DoWork();
 	virtual UINT OnExit();
-	virtual BOOL IsExit(){CrScopedLock autoLock(&m_lockExit); return m_bExit;}
+	virtual bool IsExit(){CrScopedLock autoLock(&m_lockExit); return m_bExit;}
 
 private:
 	CrLockCS	m_lockExit;

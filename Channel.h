@@ -13,20 +13,20 @@ public:
 	CChannel();
 	virtual ~CChannel(void);
 
-	BOOL   Open(int width, int height, int pxlFormat=1, BOOL bY41P=FALSE, BOOL bDeinterlace=FALSE);
+	bool   Open(int width, int height, int pxlFormat=1, bool bY41P=FALSE, bool bDeinterlace=FALSE);
 	void   Close();
-	BOOL   OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts, PVOID ctx);
-	BOOL   OnAudioStream(VOID *DataBuf, LONG Length, __int64 pts);
-	void   ShowVideo(BOOL bShow);
-	void   EnableSound(BOOL bEnable) { m_bSound=bEnable; }
-	void   EnableDeinterlace(BOOL bEnable);
+	bool   OnVideoStream(VOID *DataBuf, int width, int height, __int64 pts, PVOID ctx);
+	bool   OnAudioStream(VOID *DataBuf, LONG Length, __int64 pts);
+	void   ShowVideo(bool bShow);
+	void   EnableSound(bool bEnable) { m_bSound=bEnable; }
+	void   EnableDeinterlace(bool bEnable);
 	void   UpdateStatus();
-	BOOL   Save(BOOL bSave, ULONG nFrameRate=25);
-	BOOL   IsSaving() { return m_bSaving; }
+	bool   Save(bool bSave, ULONG nFrameRate=25);
+	bool   IsSaving() { return m_bSaving; }
 	void   Snap();
 	void   CheckSignal();
 
-	virtual BOOL IsVisible(){ return m_bVisible;}
+	virtual bool IsVisible(){ return m_bVisible;}
 
 	static CVideoOut* InitRender();
 	static void UninitRender();
@@ -44,14 +44,14 @@ protected:
 	virtual UINT Run();
 
 protected:
-	BOOL   m_bSound;
-	BOOL   m_bSaving;
+	bool   m_bSound;
+	bool   m_bSaving;
 	ULONG  m_vDuration;
 	int	   m_nSnap;
 	PBYTE  m_bufTemp[2];
 	int    m_nPixelFormat;
-	BOOL   m_bSignal;
-	BOOL   m_bDeinterlace;
+	bool   m_bSignal;
+	bool   m_bDeinterlace;
 
 	TFrameData	m_vFrameData;
 	TFrameData	m_aFrameData;
